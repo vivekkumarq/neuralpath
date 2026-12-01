@@ -217,7 +217,7 @@ export const Flow = (() => {
           });
         });
         const wait = total + (opts.auto ? Math.max(2600, (s.s.length + s.t.length) * 28) : DWELL);
-        timer = setTimeout(() => { if (my !== token) return; opts.auto ? show(cur + 1) : cycle(); }, motion ? wait : 4000);
+        timer = setTimeout(() => { if (my !== token) return; if (opts.auto) show(cur + 1); else cycle(); }, motion ? wait : 4000);
       };
       cycle();
     }
