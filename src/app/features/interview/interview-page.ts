@@ -133,8 +133,7 @@ import { InlineMarkdown } from '../../shared/markdown.pipe';
               </div>
             } @else {
               <p class="dim prompt">
-                Answer out loud, in full sentences, before revealing. Saying it is the exercise —
-                recognising it is not.
+                Answer out loud, in full sentences, before revealing. Saying it is the exercise: recognising it is not.
               </p>
             }
 

@@ -15,7 +15,7 @@ import { Icon } from '../../shared/icon';
         <p class="lede">
           The curriculum is stable; the tooling is not. This page is deliberately dated, and every
           item links to a primary source so you can check it yourself. Read it as
-          <em>true when reviewed</em>, not as a permanent claim — and if the review date is old,
+          <em>true when reviewed</em>, not as a permanent claim, and if the review date is old,
           trust the linked source over this page.
         </p>
       </header>

@@ -6,7 +6,7 @@ export const mlopsModule: Module = {
   short: 'MLOps',
   stage: 17,
   level: 'advanced',
-  tagline: 'Experiment tracking, pipelines, CI/CD, drift monitoring — and which role is which.',
+  tagline: 'Experiment tracking, pipelines, CI/CD, drift monitoring, and which role is which.',
   description:
     'MLOps is the operational discipline that keeps models working after the first deploy. This ' +
     'stage also maps the roles in the field, because "AI engineer", "ML engineer" and "data ' +
@@ -35,7 +35,7 @@ export const mlopsModule: Module = {
         },
         {
           kind: 'text',
-          body: 'The failure this prevents is specific and extremely common. A model is in production. Someone asks why it behaves oddly on a segment. Nobody can say which data it was trained on, which parameters won, or what else was tried and rejected. The only remaining option is to retrain from scratch and hope — which is expensive and may not reproduce.',
+          body: 'The failure this prevents is specific and extremely common. A model is in production. Someone asks why it behaves oddly on a segment. Nobody can say which data it was trained on, which parameters won, or what else was tried and rejected. The only remaining option is to retrain from scratch and hope, which is expensive and may not reproduce.',
         },
         {
           kind: 'heading',
@@ -45,10 +45,10 @@ export const mlopsModule: Module = {
           kind: 'list',
           items: [
             '**The git commit** of the training code, and whether the tree was dirty.',
-            '**The data version** — a snapshot id, a hash, or a query with a timestamp. "The customers table" is not a version.',
+            '**The data version**: a snapshot id, a hash, or a query with a timestamp. "The customers table" is not a version.',
             '**Every hyperparameter**, including the ones left at their defaults, because defaults change between library versions.',
             '**Metrics over time**, not only the final number, so you can see whether it converged or was stopped early.',
-            '**The artefact** — the weights plus the fitted preprocessing, versioned together, since a mismatch between them produces silently wrong predictions.',
+            '**The artefact**: the weights plus the fitted preprocessing, versioned together, since a mismatch between them produces silently wrong predictions.',
             '**The environment**, as a lockfile or an image digest.',
           ],
         },
@@ -69,10 +69,10 @@ export const mlopsModule: Module = {
         {
           kind: 'list',
           items: [
-            '**Parameters** — every hyperparameter, the feature list, the random seed.',
-            '**Metrics** — training and validation curves, final test numbers, timing.',
-            '**Artefacts** — the model file, the preprocessing objects, plots, the confusion matrix.',
-            '**Provenance** — git commit, data snapshot id, library versions, who ran it and when.',
+            '**Parameters**: every hyperparameter, the feature list, the random seed.',
+            '**Metrics**: training and validation curves, final test numbers, timing.',
+            '**Artefacts**: the model file, the preprocessing objects, plots, the confusion matrix.',
+            '**Provenance**: git commit, data snapshot id, library versions, who ran it and when.',
           ],
         },
         {
@@ -105,7 +105,7 @@ with mlflow.start_run(run_name="hgb-lr005"):
           kind: 'note',
           tone: 'tip',
           title: 'Version the data too',
-          body: 'A model is a function of code *and* data. Tools such as DVC, LakeFS or a dated snapshot in object storage give you a reference you can pin in the run record — without it, reproducibility is a fiction.',
+          body: 'A model is a function of code *and* data. Tools such as DVC, LakeFS or a dated snapshot in object storage give you a reference you can pin in the run record, without it, reproducibility is a fiction.',
         },
         {
           kind: 'quiz',
@@ -155,7 +155,7 @@ with mlflow.start_run(run_name="hgb-lr005"):
 
         {
           kind: 'text',
-          body: 'Continuous integration for software asks one question: does the code still work? For machine learning there are three, because a model has three inputs that can each break independently — the code, the data and the trained artefact. A pipeline that only tests the first will ship a broken model with every test passing.',
+          body: 'Continuous integration for software asks one question: does the code still work? For machine learning there are three, because a model has three inputs that can each break independently. The code, the data and the trained artefact. A pipeline that only tests the first will ship a broken model with every test passing.',
         },
         {
           kind: 'heading',
@@ -163,7 +163,7 @@ with mlflow.start_run(run_name="hgb-lr005"):
         },
         {
           kind: 'text',
-          body: 'Test the **code** as normal: unit tests on transformations, a smoke test that trains on a tiny sample so the pipeline itself is exercised on every commit. Test the **data** with schema and distribution checks — column types, allowed ranges, null rates, category sets — because upstream changes are the most common cause of a model quietly degrading and they arrive without a pull request. Test the **model** by comparing it against the version currently in production on a fixed evaluation set, and refuse to promote it if it is worse.',
+          body: 'Test the **code** as normal: unit tests on transformations, a smoke test that trains on a tiny sample so the pipeline itself is exercised on every commit. Test the **data** with schema and distribution checks (column types, allowed ranges, null rates, category sets) because upstream changes are the most common cause of a model quietly degrading and they arrive without a pull request. Test the **model** by comparing it against the version currently in production on a fixed evaluation set, and refuse to promote it if it is worse.',
         },
         {
           kind: 'text',
@@ -175,7 +175,7 @@ with mlflow.start_run(run_name="hgb-lr005"):
         },
         {
           kind: 'text',
-          body: 'Getting a model onto a server and sending it live traffic are two different decisions, and separating them is what makes rollback possible. **Shadow mode** runs the new model alongside the old on real requests, logging its predictions without using them — the cheapest way to find out whether it behaves on production data. **Canary** releases send it a small share of traffic and watch the metrics before widening.',
+          body: 'Getting a model onto a server and sending it live traffic are two different decisions, and separating them is what makes rollback possible. **Shadow mode** runs the new model alongside the old on real requests, logging its predictions without using them. The cheapest way to find out whether it behaves on production data. **Canary** releases send it a small share of traffic and watch the metrics before widening.',
         },
         {
           kind: 'note',
@@ -224,7 +224,7 @@ with mlflow.start_run(run_name="hgb-lr005"):
             ],
             answer: 1,
             explanation:
-              'Offline metrics are a proxy. Only a controlled rollout against the real objective tells you whether the proxy held — which is why model deployment is a measurement exercise, not a release step.',
+              'Offline metrics are a proxy. Only a controlled rollout against the real objective tells you whether the proxy held, which is why model deployment is a measurement exercise, not a release step.',
           },
         },
       ],
@@ -250,6 +250,7 @@ with mlflow.start_run(run_name="hgb-lr005"):
       ],
       tags: ['drift', 'monitoring', 'retraining'],
       blocks: [
+        { kind: 'flow', id: 'monitoring-and-drift' },
         {
           kind: 'table',
           head: ['Kind', 'What changed', 'Example'],
@@ -262,7 +263,7 @@ with mlflow.start_run(run_name="hgb-lr005"):
         },
         {
           kind: 'text',
-          body: 'Labels usually arrive late — sometimes months late — so you cannot monitor accuracy directly. Monitor proxies instead: input feature distributions against training, the distribution of predicted scores, the null and default rate per feature, and any immediate behavioural signal such as click-through or override rate.',
+          body: 'Labels usually arrive late, sometimes months late, so you cannot monitor accuracy directly. Monitor proxies instead: input feature distributions against training, the distribution of predicted scores, the null and default rate per feature, and any immediate behavioural signal such as click-through or override rate.',
         },
         {
           kind: 'visual',
@@ -293,9 +294,9 @@ print(round(psi(train_scores, last_week_scores), 3))`,
         {
           kind: 'list',
           items: [
-            '**Scheduled retraining** — weekly or monthly. Simple, predictable, sometimes wasteful.',
-            '**Triggered retraining** — when drift or a performance proxy crosses a threshold. Efficient, needs monitoring you trust.',
-            '**Continuous** — an online pipeline. Powerful and the hardest to operate safely.',
+            '**Scheduled retraining**: weekly or monthly. Simple, predictable, sometimes wasteful.',
+            '**Triggered retraining**: when drift or a performance proxy crosses a threshold. Efficient, needs monitoring you trust.',
+            '**Continuous**: an online pipeline. Powerful and the hardest to operate safely.',
             '**Whichever you choose**, the new model goes through the same evaluation gate. Automatic retraining without a gate automates shipping a worse model.',
           ],
         },
@@ -306,7 +307,7 @@ print(round(psi(train_scores, last_week_scores), 3))`,
             prompt: 'Input distributions are unchanged but accuracy is falling. What kind of drift?',
             options: [
               'Data drift',
-              'Concept drift — the relationship between inputs and the target changed',
+              'Concept drift: the relationship between inputs and the target changed',
               'Label drift',
               'No drift; it is a bug',
             ],
@@ -328,7 +329,7 @@ print(round(psi(train_scores, last_week_scores), 3))`,
       module: 'mlops',
       level: 'beginner',
       minutes: 10,
-      summary: 'Data scientist, ML engineer, AI engineer, LLM engineer, ML platform engineer — and what each interviews for.',
+      summary: 'Data scientist, ML engineer, AI engineer, LLM engineer, ML platform engineer, and what each interviews for.',
       why: 'These titles are used loosely and the day-to-day work differs substantially. Knowing which one you are aiming at tells you which parts of this curriculum to go deep on.',
       prerequisites: ['ml-fundamentals'],
       outcomes: [
@@ -353,11 +354,11 @@ print(round(psi(train_scores, last_week_scores), 3))`,
         },
         {
           kind: 'text',
-          body: 'A **data analyst** answers questions with existing data — SQL, statistics, visualisation — and the output is a decision. A **data scientist** adds modelling and experiment design; much of the value is framing a vague business question into something measurable. A **machine learning engineer** builds and ships models, and is a software engineer first: the hard parts are pipelines, serving and reliability. A **data engineer** makes the data exist and keep existing, which is why they are usually the first hire that unblocks everyone else.',
+          body: 'A **data analyst** answers questions with existing data (SQL, statistics, visualisation) and the output is a decision. A **data scientist** adds modelling and experiment design; much of the value is framing a vague business question into something measurable. A **machine learning engineer** builds and ships models, and is a software engineer first: the hard parts are pipelines, serving and reliability. A **data engineer** makes the data exist and keep existing, which is why they are usually the first hire that unblocks everyone else.',
         },
         {
           kind: 'text',
-          body: 'An **AI engineer** is the newest and most ambiguous title. It usually means building applications on top of models you did not train — prompting, retrieval, agents, evaluation, cost and latency. The skill set overlaps far more with backend engineering than with research. A **research scientist** creates new methods and usually needs a doctorate; this is a small fraction of the jobs and the one most people overestimate.',
+          body: 'An **AI engineer** is the newest and most ambiguous title. It usually means building applications on top of models you did not train: prompting, retrieval, agents, evaluation, cost and latency. The skill set overlaps far more with backend engineering than with research. A **research scientist** creates new methods and usually needs a doctorate; this is a small fraction of the jobs and the one most people overestimate.',
         },
         {
           kind: 'note',
@@ -381,7 +382,7 @@ print(round(psi(train_scores, last_week_scores), 3))`,
           kind: 'note',
           tone: 'info',
           title: 'AI engineering is the widest current on-ramp',
-          body: 'It rewards software engineering skill plus applied LLM knowledge, and needs less mathematical depth than research or core ML roles. If you are a developer moving into AI, this is usually the shortest credible path — and the RAG, agents and production stages here are the ones to master.',
+          body: 'It rewards software engineering skill plus applied LLM knowledge, and needs less mathematical depth than research or core ML roles. If you are a developer moving into AI, this is usually the shortest credible path, and the RAG, agents and production stages here are the ones to master.',
         },
         {
           kind: 'list',
@@ -398,13 +399,13 @@ print(round(psi(train_scores, last_week_scores), 3))`,
             prompt: 'You are a backend developer wanting the fastest credible route into AI work. Which role fits best?',
             options: [
               'Research engineer',
-              'AI engineer — it builds directly on software engineering skill plus applied LLM knowledge',
+              'AI engineer: it builds directly on software engineering skill plus applied LLM knowledge',
               'Data scientist',
               'ML platform engineer',
             ],
             answer: 1,
             explanation:
-              'AI engineering reuses your existing strengths — APIs, systems, testing, deployment — and adds prompting, retrieval, agents and evaluation on top, rather than requiring a research-level mathematics foundation first.',
+              'AI engineering reuses your existing strengths (APIs, systems, testing, deployment) and adds prompting, retrieval, agents and evaluation on top, rather than requiring a research-level mathematics foundation first.',
           },
         },
       ],

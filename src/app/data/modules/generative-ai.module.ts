@@ -19,7 +19,7 @@ export const generativeAiModule: Module = {
       module: 'generative-ai',
       level: 'intermediate',
       minutes: 11,
-      summary: 'Pretraining, instruction tuning and preference alignment — the three stages behind an assistant.',
+      summary: 'Pretraining, instruction tuning and preference alignment. The three stages behind an assistant.',
       why: 'Model behaviour makes sense once you know which training stage produced it. Refusals, formatting habits, sycophancy and knowledge cutoffs are all artefacts of a specific stage.',
       prerequisites: ['transformer-architecture'],
       outcomes: [
@@ -36,7 +36,7 @@ export const generativeAiModule: Module = {
         },
         {
           kind: 'text',
-          body: 'What makes this possible is self-supervision. Predicting the next token needs no annotation, so the training set is as large as the text you can gather — and at that scale the model has to learn syntax, facts, reasoning patterns and style simply to predict well. Capability emerges as a side effect of compression.',
+          body: 'What makes this possible is self-supervision. Predicting the next token needs no annotation, so the training set is as large as the text you can gather, and at that scale the model has to learn syntax, facts, reasoning patterns and style simply to predict well. Capability emerges as a side effect of compression.',
         },
         {
           kind: 'heading',
@@ -44,7 +44,7 @@ export const generativeAiModule: Module = {
         },
         {
           kind: 'text',
-          body: 'Performance improves predictably with parameters, data and compute — smoothly enough that the curve can be extrapolated before a run starts. What was not predictable is that some abilities appear abruptly: arithmetic, instruction following and in-context learning are near-absent below a certain scale and then present above it. **In-context learning** is the most consequential of these, because it is what lets you steer a model with examples in the prompt instead of gradient updates.',
+          body: 'Performance improves predictably with parameters, data and compute, smoothly enough that the curve can be extrapolated before a run starts. What was not predictable is that some abilities appear abruptly: arithmetic, instruction following and in-context learning are near-absent below a certain scale and then present above it. **In-context learning** is the most consequential of these, because it is what lets you steer a model with examples in the prompt instead of gradient updates.',
         },
         {
           kind: 'heading',
@@ -52,19 +52,19 @@ export const generativeAiModule: Module = {
         },
         {
           kind: 'text',
-          body: 'The practical consequence is that most AI work is no longer training. It is selecting a model, giving it the right context, constraining its output, evaluating it and running it affordably. The stages that follow — prompting, retrieval, fine-tuning, agents, serving — are all forms of adaptation, and they exist because the pretraining step is now something you buy rather than do.',
+          body: 'The practical consequence is that most AI work is no longer training. It is selecting a model, giving it the right context, constraining its output, evaluating it and running it affordably. The stages that follow (prompting, retrieval, fine-tuning, agents, serving) are all forms of adaptation, and they exist because the pretraining step is now something you buy rather than do.',
         },
         {
           kind: 'note',
           tone: 'info',
           title: 'The limits come from the same source',
-          body: 'A model trained to predict likely text produces likely text, which is not the same as true text — that is hallucination, and it is intrinsic rather than a bug to be patched. Its knowledge stops at its training cutoff, it absorbed the biases of its corpus, and it has no way to tell you which parts it is confident about. Every one of those is a direct consequence of how it was made.',
+          body: 'A model trained to predict likely text produces likely text, which is not the same as true text, that is hallucination, and it is intrinsic rather than a bug to be patched. Its knowledge stops at its training cutoff, it absorbed the biases of its corpus, and it has no way to tell you which parts it is confident about. Every one of those is a direct consequence of how it was made.',
         },
         {
           kind: 'steps',
           items: [
             { title: 'Pretraining', body: 'Next-token prediction over a very large text corpus. This is where the vast majority of compute goes and where knowledge and language competence come from. The output is a base model: a strong text continuer, not an assistant.' },
-            { title: 'Supervised fine-tuning', body: 'Training on curated instruction/response pairs. This teaches the format of being helpful — answering rather than continuing.' },
+            { title: 'Supervised fine-tuning', body: 'Training on curated instruction/response pairs. This teaches the format of being helpful: answering rather than continuing.' },
             { title: 'Preference alignment', body: 'Humans (or a model standing in for them) rank candidate responses; RLHF or a direct method such as DPO pushes the model towards the preferred ones. This is where tone, refusals and safety behaviour are shaped.' },
           ],
         },
@@ -83,7 +83,7 @@ export const generativeAiModule: Module = {
           kind: 'note',
           tone: 'info',
           title: 'Model size is not the only axis',
-          body: 'Capability comes from parameters, data quality, training compute and post-training. A smaller, well-post-trained model frequently beats a larger, older one on real tasks — and costs a fraction to serve. Benchmark on your own task before assuming bigger is better.',
+          body: 'Capability comes from parameters, data quality, training compute and post-training. A smaller, well-post-trained model frequently beats a larger, older one on real tasks, and costs a fraction to serve. Benchmark on your own task before assuming bigger is better.',
         },
         {
           kind: 'quiz',
@@ -92,7 +92,7 @@ export const generativeAiModule: Module = {
             prompt: 'Why does a base (non-instruction-tuned) model respond oddly to a question?',
             options: [
               'It has fewer parameters',
-              'It was trained to continue text, not to answer — so it may continue with more questions',
+              'It was trained to continue text, not to answer, so it may continue with more questions',
               'Its context window is smaller',
               'It has no tokenizer',
             ],
@@ -125,6 +125,7 @@ export const generativeAiModule: Module = {
       ],
       tags: ['prompting', 'few-shot', 'chain of thought'],
       blocks: [
+        { kind: 'flow', id: 'prompt-engineering' },
 
         {
           kind: 'text',
@@ -140,7 +141,7 @@ export const generativeAiModule: Module = {
         },
         {
           kind: 'text',
-          body: '**Zero-shot** is an instruction alone, and it is enough for anything common. **Few-shot** adds two to five worked examples, which is the fastest way to pin down an output *format* — far more reliable than describing the format in words. **Chain of thought** asks for reasoning before the answer; it works because the intermediate tokens are themselves computation, giving the model somewhere to do work before committing. **Decomposition** splits a task into several calls, which beats one elaborate prompt whenever a step can fail independently.',
+          body: '**Zero-shot** is an instruction alone, and it is enough for anything common. **Few-shot** adds two to five worked examples, which is the fastest way to pin down an output *format*: far more reliable than describing the format in words. **Chain of thought** asks for reasoning before the answer; it works because the intermediate tokens are themselves computation, giving the model somewhere to do work before committing. **Decomposition** splits a task into several calls, which beats one elaborate prompt whenever a step can fail independently.',
         },
         {
           kind: 'note',
@@ -154,16 +155,16 @@ export const generativeAiModule: Module = {
         },
         {
           kind: 'text',
-          body: 'A prompt that is tuned by hand until the three examples you tried look right is not engineering. Keep a file of cases with expected properties, run it on every change, and version the prompt alongside the application. Prompts regress exactly like code — and they also regress when the provider updates the model underneath you, which is the failure mode nobody plans for.',
+          body: 'A prompt that is tuned by hand until the three examples you tried look right is not engineering. Keep a file of cases with expected properties, run it on every change, and version the prompt alongside the application. Prompts regress exactly like code, and they also regress when the provider updates the model underneath you, which is the failure mode nobody plans for.',
         },
         {
           kind: 'list',
           items: [
-            '**Role** — the perspective to answer from. Short and concrete; a paragraph of persona rarely helps.',
-            '**Task** — one unambiguous instruction. Two tasks in one prompt means one of them gets done badly.',
-            '**Context** — the material to use, clearly delimited from the instruction.',
-            '**Constraints** — length, tone, what to do when the answer is not in the context.',
-            '**Output format** — the exact shape expected, with an example if it is non-trivial.',
+            '**Role**: the perspective to answer from. Short and concrete; a paragraph of persona rarely helps.',
+            '**Task**: one unambiguous instruction. Two tasks in one prompt means one of them gets done badly.',
+            '**Context**: the material to use, clearly delimited from the instruction.',
+            '**Constraints**: length, tone, what to do when the answer is not in the context.',
+            '**Output format**: the exact shape expected, with an example if it is non-trivial.',
           ],
         },
         {
@@ -200,7 +201,7 @@ Respond as JSON:
           kind: 'note',
           tone: 'warn',
           title: 'Few-shot examples teach more than format',
-          body: 'If all your examples have short answers, answers will be short. If they share a bias, the output inherits it. Examples are training data at inference time — choose them as carefully as you would a labelled set.',
+          body: 'If all your examples have short answers, answers will be short. If they share a bias, the output inherits it. Examples are training data at inference time: choose them as carefully as you would a labelled set.',
         },
         {
           kind: 'note',
@@ -221,7 +222,7 @@ Respond as JSON:
             ],
             answer: 1,
             explanation:
-              'Format drift is almost always an under-specified prompt. Enumerating the labels with a couple of examples fixes it at zero marginal cost — and where the API supports it, a schema removes the failure entirely.',
+              'Format drift is almost always an under-specified prompt. Enumerating the labels with a couple of examples fixes it at zero marginal cost, and where the API supports it, a schema removes the failure entirely.',
           },
         },
       ],
@@ -255,7 +256,7 @@ Respond as JSON:
         {
           kind: 'code',
           lang: 'python',
-          caption: 'Validate, then repair once — never trust the first parse',
+          caption: 'Validate, then repair once, never trust the first parse',
           code: `import json
 
 from pydantic import BaseModel, ValidationError
@@ -285,7 +286,7 @@ def extract(text: str, attempts: int = 2) -> Extraction:
         {
           kind: 'steps',
           items: [
-            { title: 'Declare', body: 'Send tool definitions — name, description, JSON schema for arguments — with the request.' },
+            { title: 'Declare', body: 'Send tool definitions (name, description, JSON schema for arguments) with the request.' },
             { title: 'Model decides', body: 'It replies either with an answer or with a request to call a tool, arguments filled in.' },
             { title: 'You execute', body: 'Your code runs the function. The model never touches your systems directly; this boundary is where authorisation and validation belong.' },
             { title: 'Return the result', body: 'Append the tool result to the conversation and call the model again.' },
@@ -311,7 +312,7 @@ def extract(text: str, attempts: int = 2) -> Extraction:
             prompt: 'Who executes a tool call?',
             options: [
               'The model, in a sandbox',
-              'Your application — the model only requests a call and receives the result',
+              'Your application: the model only requests a call and receives the result',
               'The API provider',
               'The tool registry',
             ],
@@ -335,7 +336,7 @@ def extract(text: str, attempts: int = 2) -> Extraction:
       level: 'advanced',
       minutes: 10,
       summary: 'Building an eval set, using a model as judge, and measuring hallucination honestly.',
-      why: 'Without evaluation you are shipping vibes. Generative output has no single correct answer, so you need a deliberate measurement strategy — and it is the main thing that separates a demo from a product.',
+      why: 'Without evaluation you are shipping vibes. Generative output has no single correct answer, so you need a deliberate measurement strategy, and it is the main thing that separates a demo from a product.',
       prerequisites: ['prompt-engineering'],
       outcomes: [
         'Assemble a small, high-signal evaluation set',
@@ -352,7 +353,7 @@ def extract(text: str, attempts: int = 2) -> Extraction:
             ['Reference overlap (BLEU, ROUGE)', 'Translation, summarisation, historically', 'Barely correlates with quality'],
             ['Embedding similarity', 'Semantic closeness to a reference', 'Rewards paraphrase, ignores factual errors'],
             ['LLM as judge', 'Free-form quality at scale', 'Position and verbosity bias; needs its own validation'],
-            ['Human review', 'Ground truth', 'Slow and expensive — spend it on a sample'],
+            ['Human review', 'Ground truth', 'Slow and expensive: spend it on a sample'],
             ['Task success', 'Agents and pipelines', 'Needs a checkable end state'],
           ],
         },
@@ -360,7 +361,7 @@ def extract(text: str, attempts: int = 2) -> Extraction:
           kind: 'steps',
           items: [
             { title: 'Collect real inputs', body: 'Twenty to fifty genuine cases beat a thousand invented ones. Include the awkward ones that caused complaints.' },
-            { title: 'Define what good means per case', body: 'Not a golden string — a property. "Cites a real document id", "declines when the answer is absent", "returns valid JSON".' },
+            { title: 'Define what good means per case', body: 'Not a golden string. A property. "Cites a real document id", "declines when the answer is absent", "returns valid JSON".' },
             { title: 'Automate the check', body: 'Assertions where possible, a judge prompt where not.' },
             { title: 'Validate the judge', body: 'Have a human grade a sample of the judge’s verdicts. If they disagree often, fix the rubric before trusting any number.' },
             { title: 'Run it in CI', body: 'Every prompt or model change runs the suite. This is the only thing that catches a silent regression.' },
@@ -374,10 +375,10 @@ def extract(text: str, attempts: int = 2) -> Extraction:
         {
           kind: 'list',
           items: [
-            '**Ground the answer** — supply the source material and require citations to it.',
-            '**Allow refusal** — explicitly permit "not in the provided context" and reward it in evaluation, or the model will invent something rather than decline.',
-            '**Verify mechanically** — check that quoted ids, numbers and dates exist in the source.',
-            '**Constrain scope** — a narrow task has fewer opportunities to drift than an open one.',
+            '**Ground the answer**: supply the source material and require citations to it.',
+            '**Allow refusal**: explicitly permit "not in the provided context" and reward it in evaluation, or the model will invent something rather than decline.',
+            '**Verify mechanically**: check that quoted ids, numbers and dates exist in the source.',
+            '**Constrain scope**: a narrow task has fewer opportunities to drift than an open one.',
           ],
         },
         {
@@ -387,18 +388,18 @@ def extract(text: str, attempts: int = 2) -> Extraction:
             prompt: 'Your LLM judge rates every long answer highly. What is happening?',
             options: [
               'Long answers are genuinely better',
-              'Verbosity bias — the judge rubric needs explicit criteria and a human-validated sample',
+              'Verbosity bias: the judge rubric needs explicit criteria and a human-validated sample',
               'The judge model is too small',
               'The temperature is too low',
             ],
             answer: 1,
             explanation:
-              'Judges systematically prefer longer, more confident text. A rubric naming the specific properties to score — with a human check on a sample — is what makes the numbers mean anything.',
+              'Judges systematically prefer longer, more confident text. A rubric naming the specific properties to score (with a human check on a sample) is what makes the numbers mean anything.',
           },
         },
       ],
       resources: [
-        { label: 'Ragas — RAG evaluation framework', url: 'https://docs.ragas.io/', kind: 'tool' },
+        { label: 'Ragas, RAG evaluation framework', url: 'https://docs.ragas.io/', kind: 'tool' },
         { label: 'Judging LLM-as-a-Judge (MT-Bench paper)', url: 'https://arxiv.org/abs/2306.05685', kind: 'paper' },
         { label: 'OpenAI Evals', url: 'https://github.com/openai/evals', kind: 'repo' },
       ],
@@ -412,7 +413,7 @@ def extract(text: str, attempts: int = 2) -> Extraction:
       minutes: 10,
       summary:
         'Images as model input, speech to text and back, and how diffusion models generate pictures.',
-      why: 'Most real documents are not plain text — they are scans, screenshots, recordings and photographs. Handling them is often the difference between a demo on clean data and a system that works on what the business actually has.',
+      why: 'Most real documents are not plain text. They are scans, screenshots, recordings and photographs. Handling them is often the difference between a demo on clean data and a system that works on what the business actually has.',
       prerequisites: ['foundation-models', 'transfer-learning-and-vits'],
       outcomes: [
         'Send an image to a vision-language model and know what it can and cannot read',
@@ -424,7 +425,7 @@ def extract(text: str, attempts: int = 2) -> Extraction:
         { kind: 'heading', text: 'Images as input' },
         {
           kind: 'text',
-          body: 'A vision-language model encodes an image into the same token space as text, so a picture and a question about it sit in one context. That makes document understanding, screenshot debugging and chart reading possible without a bespoke pipeline — and it is the practical replacement for a lot of traditional OCR work.',
+          body: 'A vision-language model encodes an image into the same token space as text, so a picture and a question about it sit in one context. That makes document understanding, screenshot debugging and chart reading possible without a bespoke pipeline, and it is the practical replacement for a lot of traditional OCR work.',
         },
         {
           kind: 'table',
@@ -467,9 +468,9 @@ summary = llm(f"Summarise the decisions in this transcript:\\n{result['text']}")
         {
           kind: 'list',
           items: [
-            '**Word error rate** is the metric — substitutions, insertions and deletions over reference words. Below about 10% is usable for summarising; below 5% for quoting.',
+            '**Word error rate** is the metric: substitutions, insertions and deletions over reference words. Below about 10% is usable for summarising; below 5% for quoting.',
             '**Domain vocabulary** is where it fails: product names, drug names, acronyms. Bias the decoder with a prompt containing the expected terms.',
-            '**Diarisation** — who spoke when — is a separate model, not a Whisper feature.',
+            '**Diarisation**, who spoke when, is a separate model, not a Whisper feature.',
             '**Text to speech** is the return path, and the same rule applies: the voice you clone needs consent.',
           ],
         },
@@ -548,11 +549,11 @@ summary = llm(f"Summarise the decisions in this transcript:\\n{result['text']}")
         { kind: 'heading', text: 'The spectrogram' },
         {
           kind: 'text',
-          body: 'A raw waveform is a long, unhelpful sequence — 30 seconds at 16kHz is 480,000 numbers, and the information is in the *frequencies*, not the individual samples. So the signal is cut into short overlapping windows (20–25ms) and each is passed through a Fourier transform, giving the energy at each frequency in that instant.',
+          body: 'A raw waveform is a long, unhelpful sequence, 30 seconds at 16kHz is 480,000 numbers, and the information is in the *frequencies*, not the individual samples. So the signal is cut into short overlapping windows (20–25ms) and each is passed through a Fourier transform, giving the energy at each frequency in that instant.',
         },
         {
           kind: 'text',
-          body: 'Stack those windows side by side and you have a **spectrogram**: time along one axis, frequency along the other, loudness as intensity. A **mel** spectrogram warps the frequency axis to match human hearing, which is finer at low frequencies. This is what a speech model actually consumes — an image, effectively, which is why convolutional and transformer architectures transferred to audio so readily.',
+          body: 'Stack those windows side by side and you have a **spectrogram**: time along one axis, frequency along the other, loudness as intensity. A **mel** spectrogram warps the frequency axis to match human hearing, which is finer at low frequencies. This is what a speech model actually consumes. An image, effectively, which is why convolutional and transformer architectures transferred to audio so readily.',
         },
         {
           kind: 'code',
@@ -561,7 +562,7 @@ summary = llm(f"Summarise the decisions in this transcript:\\n{result['text']}")
           code: `import librosa
 import numpy as np
 
-# Resample to 16kHz mono on load — do not leave this to chance.
+# Resample to 16kHz mono on load: do not leave this to chance.
 audio, sr = librosa.load("standup.m4a", sr=16_000, mono=True)
 print(audio.shape, sr, f"{len(audio) / sr:.1f}s")
 # (480000,) 16000 30.0s
@@ -571,7 +572,7 @@ mel = librosa.feature.melspectrogram(y=audio, sr=sr, n_mels=80,
                                      hop_length=160) # 10ms step
 log_mel = librosa.power_to_db(mel, ref=np.max)
 
-print(log_mel.shape)   # (80, 3001) — 80 frequency bands x ~3000 time steps
+print(log_mel.shape)   # (80, 3001): 80 frequency bands x ~3000 time steps
 # 480,000 samples became a 80x3001 picture. That is the model's input.`,
         },
         { kind: 'heading', text: 'The pipeline in practice' },
@@ -579,7 +580,7 @@ print(log_mel.shape)   # (80, 3001) — 80 frequency bands x ~3000 time steps
           kind: 'steps',
           items: [
             { title: 'Normalise the input', body: 'Resample to 16kHz mono, and trim leading silence. Loudness-normalise if recordings vary.' },
-            { title: 'Segment long audio', body: 'Models have a fixed window — 30 seconds for Whisper. Split on silence rather than a fixed clock so words are not cut in half.' },
+            { title: 'Segment long audio', body: 'Models have a fixed window, 30 seconds for Whisper. Split on silence rather than a fixed clock so words are not cut in half.' },
             { title: 'Transcribe with timestamps', body: 'Keep them. They are what lets you link a claim back to the moment it was said.' },
             { title: 'Bias the vocabulary', body: 'Pass expected product names and acronyms in the decoder prompt. This fixes the single most common class of error.' },
             { title: 'Diarise if you need speakers', body: '"Who spoke when" is a separate model, not a Whisper feature. Run it alongside and merge on the timestamps.' },
@@ -590,7 +591,7 @@ print(log_mel.shape)   # (80, 3001) — 80 frequency bands x ~3000 time steps
           kind: 'note',
           tone: 'tip',
           title: 'Judge it with word error rate, on your own audio',
-          body: 'WER counts substitutions, insertions and deletions against a reference transcript. Below ~10% is fine for summarising, below ~5% before you quote anyone. Benchmark numbers come from clean read speech — a meeting recorded on a laptop in a room with air conditioning will be far worse, and that is the number you need.',
+          body: 'WER counts substitutions, insertions and deletions against a reference transcript. Below ~10% is fine for summarising, below ~5% before you quote anyone. Benchmark numbers come from clean read speech. A meeting recorded on a laptop in a room with air conditioning will be far worse, and that is the number you need.',
         },
         {
           kind: 'quiz',
@@ -599,13 +600,13 @@ print(log_mel.shape)   # (80, 3001) — 80 frequency bands x ~3000 time steps
             prompt: 'Why do speech models take a mel spectrogram rather than the raw waveform?',
             options: [
               'Spectrograms are smaller files',
-              'The information is in how frequencies change over time, and a spectrogram presents that compactly — like an image',
+              'The information is in how frequencies change over time, and a spectrogram presents that compactly, like an image',
               'Waveforms cannot be loaded in Python',
               'It removes all background noise',
             ],
             answer: 1,
             explanation:
-              '30 seconds of 16kHz audio is 480,000 samples; the mel spectrogram is roughly 80x3000 and puts the linguistically meaningful structure — frequency against time — directly in front of the model.',
+              '30 seconds of 16kHz audio is 480,000 samples; the mel spectrogram is roughly 80x3000 and puts the linguistically meaningful structure, frequency against time, directly in front of the model.',
           },
         },
       ],

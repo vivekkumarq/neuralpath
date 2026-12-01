@@ -18,7 +18,7 @@ import { Icon } from '../../shared/icon';
         <h1>The whole path, in dependency order</h1>
         <p class="lede">
           {{ stats.modules }} stages and {{ stats.topics }} topics. Each stage exists because the one
-          before it runs out — the mathematics stage is here because you cannot debug a model
+          before it runs out: the mathematics stage is here because you cannot debug a model
           without it, and the transformers stage is here because sequence models could not be
           parallelised.
         </p>
@@ -270,7 +270,7 @@ import { Icon } from '../../shared/icon';
     }
 
     /* A bare text node is an anonymous flex item, and an anonymous flex item
-       cannot take min-width — so the title collapsed to a one-character
+       cannot take min-width, so the title collapsed to a one-character
        column. The span is what gives it something to size. */
     .topics a .t {
       min-width: 0;

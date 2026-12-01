@@ -35,7 +35,7 @@ export const fineTuningModule: Module = {
         },
         {
           kind: 'text',
-          body: 'The single most useful rule: **fine-tuning teaches behaviour, not facts.** If the model does not know something, fine-tuning is the wrong tool — you want retrieval, which puts the fact in the context where the model can read it. If the model knows plenty but does not respond in the shape you need, that is behaviour, and that is what fine-tuning is for.',
+          body: 'The single most useful rule: **fine-tuning teaches behaviour, not facts.** If the model does not know something, fine-tuning is the wrong tool. You want retrieval, which puts the fact in the context where the model can read it. If the model knows plenty but does not respond in the shape you need, that is behaviour, and that is what fine-tuning is for.',
         },
         {
           kind: 'heading',
@@ -49,7 +49,7 @@ export const fineTuningModule: Module = {
             '**Few-shot examples.** Five examples in the context often match what a fine-tune on a few hundred would achieve, and you can change them in seconds.',
             '**Retrieval.** If the gap is knowledge, this is the answer, and it updates the moment the source does.',
             '**A larger model.** Frequently cheaper in total than fine-tuning a small one, once your engineering time is counted.',
-            '**Then fine-tune** — when the above are exhausted and you have the data.',
+            '**Then fine-tune**: when the above are exhausted and you have the data.',
           ],
         },
         {
@@ -71,7 +71,7 @@ export const fineTuningModule: Module = {
           kind: 'table',
           head: ['', 'Prompting', 'RAG', 'Fine-tuning'],
           rows: [
-            ['Adds knowledge', 'A little, per call', 'Yes — and it stays current', 'Poorly and expensively'],
+            ['Adds knowledge', 'A little, per call', 'Yes, and it stays current', 'Poorly and expensively'],
             ['Changes style / format', 'Yes', 'No', 'Yes, most reliably'],
             ['Setup time', 'Minutes', 'Days', 'Weeks'],
             ['Per-call cost', 'Low', 'Moderate (more input tokens)', 'Low (shorter prompts)'],
@@ -86,7 +86,7 @@ export const fineTuningModule: Module = {
             { title: 'Start with prompting', body: 'A clear instruction, a few examples, a schema. This resolves a surprising share of problems for the cost of an afternoon.' },
             { title: 'Add retrieval if the gap is knowledge', body: 'Private, changing or too-large-to-prompt information belongs in an index, not in weights.' },
             { title: 'Fine-tune if the gap is behaviour', body: 'A consistent output format, a domain tone, a narrow classification, or shorter prompts at very high volume.' },
-            { title: 'Combine', body: 'A fine-tuned model that follows your format, retrieving current facts at query time, is the strongest configuration — and the most work.' },
+            { title: 'Combine', body: 'A fine-tuned model that follows your format, retrieving current facts at query time, is the strongest configuration, and the most work.' },
           ],
         },
         {
@@ -102,7 +102,7 @@ export const fineTuningModule: Module = {
             prompt: 'You need answers in a strict internal report format, every time, at high volume. Best tool?',
             options: [
               'RAG',
-              'Fine-tuning — format consistency is exactly its strength, and it shortens every prompt',
+              'Fine-tuning: format consistency is exactly its strength, and it shortens every prompt',
               'A larger model',
               'Higher temperature',
             ],
@@ -137,7 +137,7 @@ export const fineTuningModule: Module = {
 
         {
           kind: 'text',
-          body: 'Supervised fine-tuning continues training a pretrained model on your own examples of input and desired output. Mechanically it is ordinary training — the same loss, the same gradients — but at a far smaller learning rate, because the aim is to adjust behaviour rather than rebuild knowledge.',
+          body: 'Supervised fine-tuning continues training a pretrained model on your own examples of input and desired output. Mechanically it is ordinary training (the same loss, the same gradients) but at a far smaller learning rate, because the aim is to adjust behaviour rather than rebuild knowledge.',
         },
         {
           kind: 'text',
@@ -162,7 +162,7 @@ export const fineTuningModule: Module = {
         },
         {
           kind: 'text',
-          body: 'Training loss falling while validation loss rises is overfitting, and with small datasets it arrives within one or two epochs — far sooner than people expect. One to three epochs is typical; more usually memorises. The subtler risk is **catastrophic forgetting**: tune hard on a narrow task and general ability degrades, so the model gets better at your format and worse at everything around it. Evaluating only on your task hides this completely, which is why a general benchmark belongs in the loop too.',
+          body: 'Training loss falling while validation loss rises is overfitting, and with small datasets it arrives within one or two epochs, far sooner than people expect. One to three epochs is typical; more usually memorises. The subtler risk is **catastrophic forgetting**: tune hard on a narrow task and general ability degrades, so the model gets better at your format and worse at everything around it. Evaluating only on your task hides this completely, which is why a general benchmark belongs in the loop too.',
         },
         {
           kind: 'note',
@@ -173,7 +173,7 @@ export const fineTuningModule: Module = {
         {
           kind: 'code',
           lang: 'json',
-          caption: 'The standard chat format — one JSON object per line',
+          caption: 'The standard chat format. One JSON object per line',
           code: `{"messages": [
   {"role": "system", "content": "You classify support tickets."},
   {"role": "user", "content": "The checkout page returns a 502 on mobile."},
@@ -225,7 +225,7 @@ export const fineTuningModule: Module = {
             ],
             answer: 1,
             explanation:
-              'Narrow, aggressive training overwrites general capability. LoRA, fewer epochs and a mixed dataset all reduce it — and only a general eval alongside your task eval will catch it.',
+              'Narrow, aggressive training overwrites general capability. LoRA, fewer epochs and a mixed dataset all reduce it, and only a general eval alongside your task eval will catch it.',
           },
         },
       ],
@@ -251,14 +251,15 @@ export const fineTuningModule: Module = {
       ],
       tags: ['lora', 'qlora', 'peft', 'quantisation'],
       blocks: [
+        { kind: 'flow', id: 'peft-lora-and-qlora' },
         {
           kind: 'text',
-          body: 'Full fine-tuning updates every weight, which needs memory for the parameters, their gradients and the optimiser state — roughly a dozen bytes per parameter. LoRA freezes the base model and learns a small additive update, factorised into two thin matrices.',
+          body: 'Full fine-tuning updates every weight, which needs memory for the parameters, their gradients and the optimiser state, roughly a dozen bytes per parameter. LoRA freezes the base model and learns a small additive update, factorised into two thin matrices.',
         },
         {
           kind: 'math',
           expr: 'W_effective = W_frozen + (B · A) · (α / r)',
-          note: 'For a 4096x4096 layer at rank 8, A and B hold 65,536 trainable values instead of 16.7 million — about 0.4%.',
+          note: 'For a 4096x4096 layer at rank 8, A and B hold 65,536 trainable values instead of 16.7 million, about 0.4%.',
         },
         {
           kind: 'visual',
@@ -304,9 +305,9 @@ model.print_trainable_parameters()
         {
           kind: 'list',
           items: [
-            '**Adapters are small and swappable** — tens of megabytes, so one served base model can host many task adapters.',
-            '**Merging** — a LoRA can be folded into the base weights for inference, removing any adapter overhead.',
-            '**QLoRA** — quantise the frozen base to 4-bit and train adapters in higher precision. Fits far larger models on one GPU, at some cost in throughput and a little quality.',
+            '**Adapters are small and swappable**: tens of megabytes, so one served base model can host many task adapters.',
+            '**Merging**: a LoRA can be folded into the base weights for inference, removing any adapter overhead.',
+            '**QLoRA**: quantise the frozen base to 4-bit and train adapters in higher precision. Fits far larger models on one GPU, at some cost in throughput and a little quality.',
             '**Quantisation for serving** is a separate decision: 8-bit is usually nearly lossless, 4-bit is a measurable trade you should benchmark on your own task.',
           ],
         },

@@ -144,14 +144,14 @@ export const PROJECTS: Project[] = [
       'Pretrained ResNet or ConvNeXt backbone from torchvision',
       'Stage one: freeze the backbone, train a new head',
       'Stage two: unfreeze the last block at a tenth of the learning rate',
-      'Augmentation: flips, crops, colour jitter — label-preserving only',
+      'Augmentation: flips, crops, colour jitter, label-preserving only',
     ],
     steps: [
       { title: 'Organise the data', body: 'Class-per-directory, with a held-out test split fixed before any training.' },
       { title: 'Train the head', body: 'Frozen backbone, AdamW, early stopping on validation accuracy.' },
       { title: 'Unfreeze carefully', body: 'A much lower learning rate for pretrained layers than for the new head.' },
       { title: 'Read the confusion matrix', body: 'Which classes are confused, and whether the labels themselves are consistent.' },
-      { title: 'Export', body: 'Save weights plus the exact preprocessing transform — a mismatch here silently ruins inference.' },
+      { title: 'Export', body: 'Save weights plus the exact preprocessing transform. A mismatch here silently ruins inference.' },
     ],
     outcome:
       'A classifier trained on a few thousand images with per-class metrics, a confusion matrix, and an inference script that reproduces training-time preprocessing exactly.',
@@ -185,7 +185,7 @@ export const PROJECTS: Project[] = [
       { title: 'Tabulate the trade-offs', body: 'Accuracy, p95 latency and cost per thousand predictions, side by side.' },
     ],
     outcome:
-      'A decision table showing what each approach costs for what accuracy — the artefact an engineering manager actually wants.',
+      'A decision table showing what each approach costs for what accuracy. The artefact an engineering manager actually wants.',
     extensions: [
       'Add aspect-based sentiment rather than a single polarity',
       'Test robustness on sarcasm and negation cases',
@@ -248,7 +248,7 @@ export const PROJECTS: Project[] = [
       { title: 'Serve and version', body: 'The API returns its model version; rollback is redeploying the previous one.' },
     ],
     outcome:
-      'One command that goes from raw data to a versioned, served model — plus a CI run that refuses to promote a worse one.',
+      'One command that goes from raw data to a versioned, served model, plus a CI run that refuses to promote a worse one.',
     extensions: [
       'Add a shadow deployment comparing old and new on live traffic',
       'Add drift monitoring with a weekly PSI report',
@@ -327,7 +327,7 @@ export const PROJECTS: Project[] = [
     level: 'advanced',
     effort: '3 weeks',
     summary:
-      'A multi-step agent that searches, reads, synthesises and cites — with budgets and a trajectory evaluation.',
+      'A multi-step agent that searches, reads, synthesises and cites, with budgets and a trajectory evaluation.',
     prerequisites: ['what-is-an-agent', 'tool-calling', 'agent-reliability'],
     concepts: ['Orchestrator and workers', 'Tool design', 'Source attribution', 'Budget limits', 'Trajectory evaluation'],
     stack: ['Python', 'a model API with tool calling', 'a search API', 'a vector store'],
@@ -391,7 +391,7 @@ export const PROJECTS: Project[] = [
     level: 'expert',
     effort: '3–4 weeks',
     summary:
-      'A harness that runs prompt and model changes against test cases and reports whether quality moved — the tool every LLM team needs and few build.',
+      'A harness that runs prompt and model changes against test cases and reports whether quality moved. The tool every LLM team needs and few build.',
     prerequisites: ['genai-evaluation', 'prompt-infrastructure', 'observability-and-evals'],
     concepts: ['Eval sets', 'Assertions vs judges', 'Judge validation', 'Regression gates', 'Cost tracking'],
     stack: ['Python', 'a model API', 'PostgreSQL', 'GitHub Actions', 'a small web UI'],
@@ -404,7 +404,7 @@ export const PROJECTS: Project[] = [
       'CI gate: block a change that regresses any high-severity case',
     ],
     steps: [
-      { title: 'Model the case', body: 'Expected properties, not golden strings — "cites a real id", "returns valid JSON", "declines".' },
+      { title: 'Model the case', body: 'Expected properties, not golden strings, "cites a real id", "returns valid JSON", "declines".' },
       { title: 'Write deterministic scorers first', body: 'They are free, fast and unambiguous. Use a judge only for what they cannot check.' },
       { title: 'Validate the judge', body: 'Grade a sample by hand and report agreement. An unvalidated judge is a number with no meaning.' },
       { title: 'Diff runs', body: 'Which cases changed verdict is the useful output, not the aggregate score.' },
@@ -436,7 +436,7 @@ export const PROJECTS: Project[] = [
       'Never apply to the working tree without explicit approval',
     ],
     steps: [
-      { title: 'Chunk along syntax', body: 'Function and class boundaries, never a fixed character count — a half function retrieves as noise.' },
+      { title: 'Chunk along syntax', body: 'Function and class boundaries, never a fixed character count. A half function retrieves as noise.' },
       { title: 'Add symbol search', body: 'Exact identifier lookup is what embeddings are worst at and developers need most.' },
       { title: 'Answer with citations', body: 'File path and line range for every claim, so the answer is checkable.' },
       { title: 'Generate patches as diffs', body: 'A diff is reviewable; a rewritten file is not.' },
@@ -476,7 +476,7 @@ export const PROJECTS: Project[] = [
       { title: 'Write the governance rules down', body: 'Approved models, permitted data classes, retention periods, and who approves an exception.' },
     ],
     outcome:
-      'A platform several features depend on, with a single place to see spend, quality and latency — and to change a model without touching every consumer.',
+      'A platform several features depend on, with a single place to see spend, quality and latency, and to change a model without touching every consumer.',
     extensions: [
       'Self-service onboarding for a new feature',
       'Automatic rollback when an eval gate fails post-deploy',

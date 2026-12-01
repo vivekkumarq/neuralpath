@@ -12,7 +12,7 @@ const COMMON = new Set([
 /**
  * An approximation of subword tokenisation.
  *
- * This is not a real BPE vocabulary — it splits on whitespace, punctuation and
+ * This is not a real BPE vocabulary: it splits on whitespace, punctuation and
  * a list of common affixes. The point of the figure is the *shape* of the
  * result: common words are one token, longer or rarer words break into pieces,
  * and the count is not the word count.
@@ -83,7 +83,7 @@ function tokenise(text: string): string[] {
 
     <p class="dim">
       An approximation of subword behaviour, not a real vocabulary: common words stay whole, longer
-      ones split at affixes. Note that the token count is never the word count — which is why cost
+      ones split at affixes. Note that the token count is never the word count, which is why cost
       estimates based on words are wrong.
     </p>
   `,
@@ -234,7 +234,7 @@ const POINTS: Point[] = [
 
     <p class="dim">
       A real embedding has hundreds of dimensions; this is a projection to two so it can be drawn.
-      Neighbourhoods are what retrieval exploits — and the reason unrelated groups sit far apart.
+      Neighbourhoods are what retrieval exploits, and the reason unrelated groups sit far apart.
     </p>
   `,
   styles: `
@@ -573,7 +573,7 @@ export class TransformerVisual {
     {
       label: 'Token + positional embedding',
       detail:
-        'Each token id becomes a learned vector, and position is injected — additively for sinusoidal and learned schemes, or by rotating queries and keys for RoPE. Without this step the block would treat the input as an unordered set.',
+        'Each token id becomes a learned vector, and position is injected: additively for sinusoidal and learned schemes, or by rotating queries and keys for RoPE. Without this step the block would treat the input as an unordered set.',
     },
     {
       label: 'Layer norm (pre-norm)',
@@ -765,7 +765,7 @@ export class SamplingVisual {
     const t = this.temperature();
     if (t <= 0.2) return 'Near-deterministic: the top token wins almost every time.';
     if (t >= 1.4) return 'Very flat: unlikely tokens become reachable, and output drifts.';
-    return 'A usable balance for prose — too random for extraction.';
+    return 'A usable balance for prose: too random for extraction.';
   });
 
   protected setTemp(event: Event): void {

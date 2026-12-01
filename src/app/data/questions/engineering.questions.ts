@@ -56,7 +56,7 @@ export const engineeringQuestions: InterviewQuestion[] = [
   },
   {
     id: 'eng-serving-choice',
-    question: 'Hosted model API or self-hosted inference — how do you decide?',
+    question: 'Hosted model API or self-hosted inference. How do you decide?',
     category: 'AI Engineering',
     difficulty: 'advanced',
     kind: 'scenario',
@@ -81,7 +81,7 @@ export const engineeringQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'scenario',
     answer:
-      'Per-request token logs first: which endpoints and which tenants dominate. Then trim input — oversized retrieval context, full history resent each turn, repeated instructions. Then caching (exact and prefix), then routing easy tasks to a smaller model, then batching offline work.',
+      'Per-request token logs first: which endpoints and which tenants dominate. Then trim input: oversized retrieval context, full history resent each turn, repeated instructions. Then caching (exact and prefix), then routing easy tasks to a smaller model, then batching offline work.',
     mistake: 'Starting with a provider or model swap before knowing where the tokens go.',
     followUps: ['What four fields must every request log?', 'When is a semantic cache a bad idea?'],
   },
@@ -92,7 +92,7 @@ export const engineeringQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'conceptual',
     answer:
-      'Time to first token, at p95 — that is what users perceive as responsiveness. Total completion time matters for cost and for non-streaming consumers, and the two are optimised differently.',
+      'Time to first token, at p95: that is what users perceive as responsiveness. Total completion time matters for cost and for non-streaming consumers, and the two are optimised differently.',
     followUps: ['How does prompt length affect TTFT?', 'Why report p95 rather than the mean?'],
   },
   {
@@ -102,7 +102,7 @@ export const engineeringQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'debugging',
     answer:
-      'A trace id, the retrieved chunk ids and scores, which chunks reached the prompt, the prompt name and version, the model and parameters, token counts and latency, and enough input to reproduce — with PII redacted and a retention policy.',
+      'A trace id, the retrieved chunk ids and scores, which chunks reached the prompt, the prompt name and version, the model and parameters, token counts and latency, and enough input to reproduce, with PII redacted and a retention policy.',
     followUps: ['How do you redact without losing reproducibility?', 'How does user feedback become an eval case?'],
   },
   {
@@ -112,7 +112,7 @@ export const engineeringQuestions: InterviewQuestion[] = [
     difficulty: 'expert',
     kind: 'conceptual',
     answer:
-      'Direct is a user typing instructions to override the system prompt. Indirect is instructions hidden in content your system retrieves — a document, a web page, an email — which the model then reads as part of its context. Indirect is more dangerous because the attacker never touches your interface.',
+      'Direct is a user typing instructions to override the system prompt. Indirect is instructions hidden in content your system retrieves (a document, a web page, an email) which the model then reads as part of its context. Indirect is more dangerous because the attacker never touches your interface.',
     explanation: 'There is no complete prompt-level fix; the defence is limiting what tools can do and enforcing authorisation in code.',
     followUps: ['Why assume the system prompt is public?', 'What does egress filtering catch?'],
   },
@@ -164,7 +164,7 @@ export const engineeringQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'architecture',
     answer:
-      'Register the artefact, shadow it against live traffic to compare without serving, canary a small percentage, A/B test against the business metric, then roll forward — keeping the previous version deployable for immediate rollback.',
+      'Register the artefact, shadow it against live traffic to compare without serving, canary a small percentage, A/B test against the business metric, then roll forward: keeping the previous version deployable for immediate rollback.',
     mistake: 'Treating an offline metric improvement as sufficient evidence to replace the incumbent.',
     followUps: ['What gate would block promotion?', 'When is blue/green better than canary?'],
   },
@@ -209,7 +209,7 @@ export const engineeringQuestions: InterviewQuestion[] = [
     difficulty: 'expert',
     kind: 'system-design',
     answer:
-      'An HNSW or IVF index — flat search does not scale — with quantisation if memory is tight, an embedding model sized for the latency budget, a lexical index for exact identifiers, RRF fusion, and reranking only on the top candidates. Batch embedding jobs for ingestion, versioned indexes so a model change is a blue/green swap rather than downtime, and recall@k measured on a labelled query set before and after every change.',
+      'An HNSW or IVF index (flat search does not scale) with quantisation if memory is tight, an embedding model sized for the latency budget, a lexical index for exact identifiers, RRF fusion, and reranking only on the top candidates. Batch embedding jobs for ingestion, versioned indexes so a model change is a blue/green swap rather than downtime, and recall@k measured on a labelled query set before and after every change.',
     followUps: ['How do you re-index without downtime?', 'What recall do you lose to the ANN index?', 'How do you handle multilingual queries?'],
   },
 ];

@@ -28,6 +28,7 @@ export const transformersModule: Module = {
       ],
       tags: ['attention', 'self-attention', 'qkv'],
       blocks: [
+        { kind: 'flow', id: 'self-attention' },
         {
           kind: 'text',
           body: 'Each token produces three vectors by multiplying its embedding with three learned matrices. The **query** is what this token is looking for. The **key** is what each token offers. The **value** is what it passes on if selected. Matching a query against all keys gives a relevance score per token; softmax turns those scores into weights; the output is the weighted sum of values.',
@@ -46,7 +47,7 @@ export const transformersModule: Module = {
           kind: 'steps',
           items: [
             { title: 'Project', body: 'X (n x d) is multiplied by W_Q, W_K, W_V to give Q, K, V, each (n x d_k).' },
-            { title: 'Score', body: 'Q·Kᵀ gives an n x n matrix — how much each token should attend to each other token.' },
+            { title: 'Score', body: 'Q·Kᵀ gives an n x n matrix, how much each token should attend to each other token.' },
             { title: 'Scale', body: 'Divide by √d_k. Without this, dot products of high-dimensional vectors grow large, softmax saturates, and gradients vanish.' },
             { title: 'Mask (decoder only)', body: 'Set future positions to −∞ so a token cannot read ahead of itself.' },
             { title: 'Normalise', body: 'Softmax each row into weights summing to 1.' },
@@ -88,7 +89,7 @@ print(w.round(2))
         },
         {
           kind: 'text',
-          body: 'The n x n score matrix is the source of the quadratic cost: doubling the sequence length quadruples the attention computation and memory. Every long-context technique — sliding windows, sparse patterns, FlashAttention, linear attention — is an attack on this one term.',
+          body: 'The n x n score matrix is the source of the quadratic cost: doubling the sequence length quadruples the attention computation and memory. Every long-context technique (sliding windows, sparse patterns, FlashAttention, linear attention) is an attack on this one term.',
         },
         {
           kind: 'quiz',
@@ -147,12 +148,12 @@ print(w.round(2))
       blocks: [
         {
           kind: 'text',
-          body: 'One attention pattern must compromise between every kind of relationship in a sentence: syntax, coreference, adjacency, topic. Multi-head attention runs several attention operations in parallel on lower-dimensional projections, then concatenates them. Heads demonstrably specialise — some track the previous token, some link pronouns to their referents, some follow syntactic dependencies.',
+          body: 'One attention pattern must compromise between every kind of relationship in a sentence: syntax, coreference, adjacency, topic. Multi-head attention runs several attention operations in parallel on lower-dimensional projections, then concatenates them. Heads demonstrably specialise. Some track the previous token, some link pronouns to their referents, some follow syntactic dependencies.',
         },
         {
           kind: 'math',
           expr: 'd_head = d_model / n_heads',
-          note: 'A 768-dimensional model with 12 heads gives 64 dimensions per head — so total compute is roughly unchanged versus a single 768-dimensional head.',
+          note: 'A 768-dimensional model with 12 heads gives 64 dimensions per head, so total compute is roughly unchanged versus a single 768-dimensional head.',
         },
         { kind: 'heading', text: 'Position' },
         {
@@ -199,7 +200,7 @@ print(w.round(2))
       module: 'transformers',
       level: 'advanced',
       minutes: 12,
-      summary: 'Attention plus feed-forward, residuals, normalisation — and the encoder/decoder family split.',
+      summary: 'Attention plus feed-forward, residuals, normalisation, and the encoder/decoder family split.',
       why: 'Model names stop being a jumble once you can place them in the encoder-only, decoder-only or encoder-decoder families, because the family determines what a model is good for.',
       prerequisites: ['multi-head-and-position'],
       outcomes: [
@@ -216,7 +217,7 @@ print(w.round(2))
         },
         {
           kind: 'text',
-          body: 'One block does four things in order: attention mixes information *between* positions; a feed-forward network transforms each position *independently*; and a residual connection plus a normalisation layer wrap each of those two so the block can be stacked. That alternation is the core design — mix across positions, then think about each position on its own, and repeat.',
+          body: 'One block does four things in order: attention mixes information *between* positions; a feed-forward network transforms each position *independently*; and a residual connection plus a normalisation layer wrap each of those two so the block can be stacked. That alternation is the core design: mix across positions, then think about each position on its own, and repeat.',
         },
         {
           kind: 'heading',
@@ -232,11 +233,11 @@ print(w.round(2))
         },
         {
           kind: 'text',
-          body: 'Every sub-layer is wrapped as `x + Sublayer(norm(x))`. The residual gives the gradient a clean path from the loss all the way to the first layer, exactly as in ResNet — without it, a deep transformer does not train. The normalisation keeps activations in a usable range as they pass through dozens of layers. Modern models put the norm *before* the sub-layer (pre-norm) rather than after, because it makes training markedly more stable at depth.',
+          body: 'Every sub-layer is wrapped as `x + Sublayer(norm(x))`. The residual gives the gradient a clean path from the loss all the way to the first layer, exactly as in ResNet, without it, a deep transformer does not train. The normalisation keeps activations in a usable range as they pass through dozens of layers. Modern models put the norm *before* the sub-layer (pre-norm) rather than after, because it makes training markedly more stable at depth.',
         },
         {
           kind: 'text',
-          body: 'There are three arrangements of these blocks, and the choice determines what the model is for. **Encoder-only** models see the whole sequence at once and suit classification and embedding. **Decoder-only** models mask future positions so each token can only attend backwards, which is what makes generation possible — and this is what GPT-style models are. **Encoder-decoder** keeps both, which fits translation and summarisation where input and output are distinct sequences.',
+          body: 'There are three arrangements of these blocks, and the choice determines what the model is for. **Encoder-only** models see the whole sequence at once and suit classification and embedding. **Decoder-only** models mask future positions so each token can only attend backwards, which is what makes generation possible, and this is what GPT-style models are. **Encoder-decoder** keeps both, which fits translation and summarisation where input and output are distinct sequences.',
         },
         {
           kind: 'note',
@@ -248,10 +249,10 @@ print(w.round(2))
         {
           kind: 'list',
           items: [
-            '**Multi-head self-attention** — mixes information between tokens.',
-            '**Feed-forward network** — a two-layer MLP applied to each token independently, usually 4x the model width. This is where most parameters live and, evidence suggests, much of the stored knowledge.',
-            '**Residual connections** — around each sub-layer, keeping a clean gradient path.',
-            '**Layer normalisation** — stabilises activations. Modern models apply it before each sub-layer (pre-norm), which trains more reliably at depth.',
+            '**Multi-head self-attention**: mixes information between tokens.',
+            '**Feed-forward network**: a two-layer MLP applied to each token independently, usually 4x the model width. This is where most parameters live and, evidence suggests, much of the stored knowledge.',
+            '**Residual connections**: around each sub-layer, keeping a clean gradient path.',
+            '**Layer normalisation**: stabilises activations. Modern models apply it before each sub-layer (pre-norm), which trains more reliably at depth.',
           ],
         },
         {

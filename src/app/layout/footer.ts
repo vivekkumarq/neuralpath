@@ -14,7 +14,7 @@ import { Logo } from '../shared/logo';
         <div class="identity">
           <app-logo [byline]="false" />
           <p class="dim">
-            Vivek Kumar — AI/ML Engineering Resource. A structured path from machine learning
+            Vivek Kumar: AI/ML Engineering Resource. A structured path from machine learning
             fundamentals to LLM and AI engineering.
           </p>
           <div class="social">

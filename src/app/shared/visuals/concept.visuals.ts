@@ -104,7 +104,7 @@ export class RnnUnrollVisual {
     ),
     'The loss is measured at the end of the sequence.',
     'Backpropagation through time: each step multiplies the gradient by roughly the same factor.',
-    'By the first tokens almost nothing is left — long-range dependencies never get learned.',
+    'By the first tokens almost nothing is left: long-range dependencies never get learned.',
   ];
 
   protected readonly backward = computed(() => this.step() >= 11);
@@ -670,7 +670,7 @@ export class DriftVisual {
     const psi = this.psi();
     if (psi < 0.1) return { label: 'stable', colour: 'var(--accent)' };
     if (psi < 0.25) return { label: 'watch', colour: 'var(--warn)' };
-    return { label: 'drifted — investigate', colour: 'var(--danger)' };
+    return { label: 'drifted, investigate', colour: 'var(--danger)' };
   });
 
   protected readonly caption = computed(() => {

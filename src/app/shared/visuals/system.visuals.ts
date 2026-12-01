@@ -29,7 +29,7 @@ const STAGES: Stage[] = [
   {
     label: 'Index',
     phase: 'offline',
-    what: 'Vectors are stored with metadata — document id, version, access level — in an ANN index, alongside a lexical index.',
+    what: 'Vectors are stored with metadata (document id, version, access level) in an ANN index, alongside a lexical index.',
     fails: 'Filters applied after the search instead of during it, so a filtered query returns nothing despite matches existing.',
   },
   {
@@ -42,13 +42,13 @@ const STAGES: Stage[] = [
     label: 'Reranking',
     phase: 'online',
     what: 'A cross-encoder scores each query/chunk pair jointly and the best three to five are kept.',
-    fails: 'Skipping it. The right chunk sits at rank 14 and never reaches the prompt — usually the largest single quality loss.',
+    fails: 'Skipping it. The right chunk sits at rank 14 and never reaches the prompt, usually the largest single quality loss.',
   },
   {
     label: 'Context',
     phase: 'online',
     what: 'Chunks are labelled with citable ids, ordered by relevance, deduplicated and clearly fenced from the instructions.',
-    fails: 'Twenty chunks pasted in, or retrieved text merged with instructions — which is how indirect prompt injection arrives.',
+    fails: 'Twenty chunks pasted in, or retrieved text merged with instructions, which is how indirect prompt injection arrives.',
   },
   {
     label: 'Generation',
@@ -263,7 +263,7 @@ const CORPUS = Array.from({ length: 38 }, (_, i) => {
 
     <p class="dim">
       Exact search compares the query against all {{ corpus.length }} vectors. At ten million, that
-      is no longer viable — an HNSW or IVF index navigates to the same neighbourhood without
+      is no longer viable: an HNSW or IVF index navigates to the same neighbourhood without
       visiting every point, trading a little recall for a large amount of time.
     </p>
   `,
@@ -379,7 +379,7 @@ const APPROACHES: Approach[] = [
     id: 'prompting',
     label: 'Prompting',
     knowledge: 'A little, supplied per call',
-    behaviour: 'Good — instructions and examples go a long way',
+    behaviour: 'Good, instructions and examples go a long way',
     setup: 'Minutes',
     cost: 'Low per call, rises with prompt length',
     freshness: 'Whatever you paste in',
@@ -389,10 +389,10 @@ const APPROACHES: Approach[] = [
   {
     id: 'rag',
     label: 'RAG',
-    knowledge: 'Yes — private, large and current',
+    knowledge: 'Yes, private, large and current',
     behaviour: 'Unchanged',
     setup: 'Days',
-    cost: 'Moderate — more input tokens per call',
+    cost: 'Moderate, more input tokens per call',
     freshness: 'Re-index and it is current',
     citations: 'Yes, with validated ids',
     useWhen: 'The gap is knowledge: private documents, changing facts, anything that must be attributable.',
@@ -401,7 +401,7 @@ const APPROACHES: Approach[] = [
     id: 'fine-tuning',
     label: 'Fine-tuning',
     knowledge: 'Poorly and expensively',
-    behaviour: 'Best — format, tone and narrow skills',
+    behaviour: 'Best, format, tone and narrow skills',
     setup: 'Weeks, plus a labelled dataset',
     cost: 'Training cost up front, then shorter prompts',
     freshness: 'Stale until you retrain',
@@ -519,7 +519,7 @@ const LOOP: LoopStep[] = [
   },
   {
     label: 'Validate',
-    detail: 'Your code checks the arguments against a schema and the requesting user’s authorisation. Tool arguments are untrusted input — the model may have read attacker-controlled text.',
+    detail: 'Your code checks the arguments against a schema and the requesting user’s authorisation. Tool arguments are untrusted input. The model may have read attacker-controlled text.',
   },
   {
     label: 'Execute',
@@ -527,7 +527,7 @@ const LOOP: LoopStep[] = [
   },
   {
     label: 'Observe',
-    detail: 'The result — including the error, with text the model can act on — is appended to the conversation. A bare "failed" invites an identical retry.',
+    detail: 'The result (including the error, with text the model can act on) is appended to the conversation. A bare "failed" invites an identical retry.',
   },
   {
     label: 'Checkpoint',

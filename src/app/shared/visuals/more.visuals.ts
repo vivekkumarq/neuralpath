@@ -71,7 +71,7 @@ export class RlhfPipelineVisual {
   protected readonly captions = [
     'First, demonstrations teach the shape of an answer. This sets the format, not the quality bar.',
     'Then humans rank pairs of responses, and a reward model learns to score them. Comparing is reliable; scoring out of ten is not.',
-    'Finally the policy is tuned to score highly — with a KL penalty holding it near the supervised model, or it finds text that games the reward.',
+    'Finally the policy is tuned to score highly, with a KL penalty holding it near the supervised model, or it finds text that games the reward.',
   ];
 }
 
@@ -141,9 +141,9 @@ export class SigmoidVisual {
   protected readonly threshold = 0.5;
 
   protected readonly captions = [
-    'A linear model produces an unbounded score. It is not a probability — it can be 7, or −3.',
+    'A linear model produces an unbounded score. It is not a probability. It can be 7, or −3.',
     'The sigmoid squashes any score into (0, 1). Now it reads as a probability, and the model is trained on that.',
-    'A class only appears when you pick a threshold. 0.5 is a default, not a law — move it and precision and recall trade off.',
+    'A class only appears when you pick a threshold. 0.5 is a default, not a law: move it and precision and recall trade off.',
   ];
 
   private sigmoid(z: number): number {
@@ -238,7 +238,7 @@ export class MetricSensitivityVisual {
   protected readonly captions = [
     'Ten predictions, all off by a little. MAE and RMSE agree.',
     'One prediction starts to drift. MAE moves a little.',
-    'It drifts further. RMSE is pulling away — squaring weights the large error far more heavily.',
+    'It drifts further. RMSE is pulling away: squaring weights the large error far more heavily.',
     'One bad miss now dominates RMSE while MAE barely notices. Which behaviour you want is a property of the problem, not of the metric.',
   ];
 

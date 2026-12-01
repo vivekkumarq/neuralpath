@@ -19,7 +19,7 @@ export const llmQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'conceptual',
     answer:
-      'A word vocabulary is huge and still hits unknown tokens; characters make sequences too long. Subwords give a bounded vocabulary with complete coverage — any string decomposes into known pieces.',
+      'A word vocabulary is huge and still hits unknown tokens; characters make sequences too long. Subwords give a bounded vocabulary with complete coverage: any string decomposes into known pieces.',
     followUps: ['Roughly how many tokens per English word?', 'Why is code more token-expensive than prose?'],
   },
   {
@@ -70,7 +70,7 @@ export const llmQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'conceptual',
     answer:
-      'One softmax distribution must compromise across all relationship types. Splitting the model dimension into several lower-dimensional heads lets each learn a different pattern — adjacency, coreference, syntax — at roughly the same total compute.',
+      'One softmax distribution must compromise across all relationship types. Splitting the model dimension into several lower-dimensional heads lets each learn a different pattern (adjacency, coreference, syntax) at roughly the same total compute.',
     followUps: ['What is d_head for d_model 1024 and 16 heads?', 'What is grouped-query attention for?'],
   },
   {
@@ -80,7 +80,7 @@ export const llmQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'conceptual',
     answer:
-      'Attention is a weighted sum over a set, so permuting the input permutes the output identically — the mechanism has no notion of order. Position must be injected, via sinusoidal, learned, relative or rotary encodings.',
+      'Attention is a weighted sum over a set, so permuting the input permutes the output identically. The mechanism has no notion of order. Position must be injected, via sinusoidal, learned, relative or rotary encodings.',
     followUps: ['Why is RoPE the current default?', 'Why can a model not simply take longer inputs?'],
   },
   {
@@ -110,7 +110,7 @@ export const llmQuestions: InterviewQuestion[] = [
     difficulty: 'beginner',
     kind: 'conceptual',
     answer:
-      'It divides the logits before softmax: low sharpens the distribution towards the most likely token, high flattens it. For extraction or classification use 0 — there is one correct answer and variance is pure risk.',
+      'It divides the logits before softmax: low sharpens the distribution towards the most likely token, high flattens it. For extraction or classification use 0. There is one correct answer and variance is pure risk.',
     mistake: 'Saying temperature 0 guarantees identical output. Batching and floating-point non-determinism can still change a token.',
     followUps: ['How does top-p differ?', 'Why tune one and not both?'],
   },
@@ -121,7 +121,7 @@ export const llmQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'scenario',
     answer:
-      'Cost is roughly linear in input tokens on every call, latency grows with prefill, and models attend unevenly across very long contexts — relevant content in the middle is used less reliably. Retrieving the right few thousand tokens usually beats supplying everything.',
+      'Cost is roughly linear in input tokens on every call, latency grows with prefill, and models attend unevenly across very long contexts: relevant content in the middle is used less reliably. Retrieving the right few thousand tokens usually beats supplying everything.',
     followUps: ['What is the "lost in the middle" effect?', 'How does prefix caching change the economics?'],
   },
   {
@@ -131,7 +131,7 @@ export const llmQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'conceptual',
     answer:
-      'They are trained to produce likely continuations, not verified statements, so a fluent plausible answer is on-distribution behaviour. It can be constrained — grounding with retrieval, requiring citations, permitting refusal, verifying claims mechanically — but not removed.',
+      'They are trained to produce likely continuations, not verified statements, so a fluent plausible answer is on-distribution behaviour. It can be constrained (grounding with retrieval, requiring citations, permitting refusal, verifying claims mechanically) but not removed.',
     mistake: 'Claiming a larger model or a stern prompt eliminates it.',
     followUps: ['How would you measure hallucination rate?', 'Why must refusal be rewarded in evaluation?'],
   },
@@ -202,7 +202,7 @@ except ValidationError as error:
     difficulty: 'advanced',
     kind: 'conceptual',
     answer:
-      'Dense retrieval blurs rare exact tokens — part numbers, error codes, function names, surnames. BM25 rewards exactly those. Running both and fusing with reciprocal rank fusion is strictly better than either alone.',
+      'Dense retrieval blurs rare exact tokens: part numbers, error codes, function names, surnames. BM25 rewards exactly those. Running both and fusing with reciprocal rank fusion is strictly better than either alone.',
     followUps: ['Why is RRF preferred over score averaging?', 'How would you evaluate the gain?'],
   },
   {
@@ -212,7 +212,7 @@ except ValidationError as error:
     difficulty: 'advanced',
     kind: 'architecture',
     answer:
-      'A bi-encoder embeds query and document separately, so documents are precomputed and search is fast — that is retrieval. A cross-encoder scores the pair jointly, which is far more accurate but needs one model pass per candidate, so it reranks a shortlist of 20–50.',
+      'A bi-encoder embeds query and document separately, so documents are precomputed and search is fast: that is retrieval. A cross-encoder scores the pair jointly, which is far more accurate but needs one model pass per candidate, so it reranks a shortlist of 20–50.',
     followUps: ['Why can a cross-encoder not be precomputed?', 'How many candidates would you rerank?'],
   },
   {
@@ -243,7 +243,7 @@ except ValidationError as error:
     difficulty: 'expert',
     kind: 'mathematical',
     answer:
-      'It freezes the base weights and learns a low-rank update B·A added to selected matrices. At rank 8 on a 4096x4096 layer that is 65k trainable values instead of 16.7M, so gradients and optimiser state — which dominate training memory — exist only for the adapter.',
+      'It freezes the base weights and learns a low-rank update B·A added to selected matrices. At rank 8 on a 4096x4096 layer that is 65k trainable values instead of 16.7M, so gradients and optimiser state, which dominate training memory, exist only for the adapter.',
     followUps: ['What do rank and alpha control?', 'What does QLoRA add?'],
   },
   {
@@ -264,7 +264,7 @@ except ValidationError as error:
     difficulty: 'advanced',
     kind: 'scenario',
     answer:
-      'For format and style, a few hundred consistent examples often suffice; for a harder skill, low thousands. Quality and internal consistency dominate volume — every inconsistency in the data is a behaviour you are teaching.',
+      'For format and style, a few hundred consistent examples often suffice; for a harder skill, low thousands. Quality and internal consistency dominate volume. Every inconsistency in the data is a behaviour you are teaching.',
     followUps: ['How do you build a held-out set for this?', 'What does 1–3 epochs guard against?'],
   },
   {
@@ -274,7 +274,7 @@ except ValidationError as error:
     difficulty: 'expert',
     kind: 'conceptual',
     answer:
-      'It stores weights in fewer bits — 8-bit is usually close to lossless, 4-bit is a measurable quality trade — in exchange for much less memory and often higher throughput. The loss is task-dependent, so it has to be benchmarked on your own evaluation set rather than assumed.',
+      'It stores weights in fewer bits (8-bit is usually close to lossless, 4-bit is a measurable quality trade) in exchange for much less memory and often higher throughput. The loss is task-dependent, so it has to be benchmarked on your own evaluation set rather than assumed.',
     followUps: ['What is NF4?', 'How does this interact with QLoRA training?'],
   },
 ];

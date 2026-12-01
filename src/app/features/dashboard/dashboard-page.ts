@@ -18,7 +18,7 @@ import { Icon } from '../../shared/icon';
         <p class="eyebrow">Dashboard</p>
         <h1>Your progress</h1>
         <p class="lede">
-          Everything here is stored in this browser only — no account, no server, nothing sent
+          Everything here is stored in this browser only. No account, no server, nothing sent
           anywhere. Clearing site data clears it, and it does not follow you to another device.
         </p>
       </header>

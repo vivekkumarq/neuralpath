@@ -79,7 +79,7 @@ export class AutoencoderVisual {
     'The encoder compresses it.',
     'Everything has to pass through two numbers. There is no room to copy, so the network must keep only what matters.',
     'The decoder rebuilds ten numbers from those two.',
-    'Training compares the output against the original input. No labels were used anywhere — the data supervised itself.',
+    'Training compares the output against the original input. No labels were used anywhere. The data supervised itself.',
   ];
 
   protected readonly reached = computed(() => this.step());
@@ -197,7 +197,7 @@ export class MatrixFactorisationVisual {
     'Most of the matrix is empty: a user has touched a tiny fraction of the catalogue.',
     'Learn a short vector of latent factors for each user.',
     'And one for each item. Nobody labels what the factors mean; they come out of training.',
-    'Every empty cell now has a prediction — the dot product of the matching user and item vectors.',
+    'Every empty cell now has a prediction. The dot product of the matching user and item vectors.',
   ];
 
   /** 0 means unrated. */
@@ -288,7 +288,7 @@ export class IsolationVisual {
   protected readonly captions = [
     'A dense cluster and one point well away from it.',
     'Pick a feature and a split point at random. The outlier is already nearly alone.',
-    'A second random cut isolates it completely — depth 2.',
+    'A second random cut isolates it completely: depth 2.',
     'The dense point needs cut after cut before anything separates it. That difference in depth is the anomaly score.',
   ];
 
@@ -402,7 +402,7 @@ export class ResidualVisual {
     'The input passes through two weight layers, as in any network.',
     'A shortcut carries the same input straight past them and adds it back at the end.',
     'So the block only has to learn F(x), the difference it contributes. If it has nothing to add it can learn zero and pass the input through unchanged.',
-    'On the backward pass the gradient decays through the weight layers — but the shortcut has no weights, so a copy reaches the earlier layers undiminished. That is what makes 150 layers trainable.',
+    'On the backward pass the gradient decays through the weight layers, but the shortcut has no weights, so a copy reaches the earlier layers undiminished. That is what makes 150 layers trainable.',
   ];
 
   protected readonly skipLit = computed(() => this.step() >= 1);

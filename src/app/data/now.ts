@@ -1,7 +1,7 @@
 import { CurrentItem, PathProfile } from '../core/models/content.models';
 
 /**
- * "What to learn now" — deliberately dated.
+ * "What to learn now": deliberately dated.
  *
  * AI tooling moves faster than any curriculum, so this list carries a review
  * date per item and links to a primary source. Anything here should be read as
@@ -104,7 +104,7 @@ export const CURRENT_ITEMS: CurrentItem[] = [
   {
     title: 'Tracing and observability for LLM calls',
     bucket: 'tools',
-    why: 'Without per-request traces — retrieved ids, prompt version, tokens, latency — you cannot debug a bad answer or explain a cost spike.',
+    why: 'Without per-request traces (retrieved ids, prompt version, tokens, latency) you cannot debug a bad answer or explain a cost spike.',
     source: { label: 'OpenTelemetry', url: 'https://opentelemetry.io/docs/' },
     reviewed: LAST_REVIEWED,
   },
@@ -132,7 +132,7 @@ export const CURRENT_ITEMS: CurrentItem[] = [
   {
     title: 'Reasoning and inference-time compute',
     bucket: 'research',
-    why: 'Spending more computation at inference — longer reasoning, sampling and verification — trades cost for accuracy. Knowing when that trade is worth it is a practical skill.',
+    why: 'Spending more computation at inference (longer reasoning, sampling and verification) trades cost for accuracy. Knowing when that trade is worth it is a practical skill.',
     source: { label: 'Chain-of-Thought Prompting', url: 'https://arxiv.org/abs/2201.11903' },
     reviewed: LAST_REVIEWED,
   },
@@ -153,7 +153,7 @@ export const CURRENT_ITEMS: CurrentItem[] = [
   {
     title: 'Prompts as versioned artefacts',
     bucket: 'production',
-    why: 'A prompt edit can change behaviour more than a model swap. Registry, version, eval suite, staged rollout — the same discipline as code.',
+    why: 'A prompt edit can change behaviour more than a model swap. Registry, version, eval suite, staged rollout. The same discipline as code.',
     source: { label: 'Anthropic prompt engineering', url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview' },
     reviewed: LAST_REVIEWED,
   },
@@ -170,12 +170,12 @@ export const NOW_BUCKETS: { id: CurrentItem['bucket']; label: string; descriptio
   { id: 'core', label: 'Core skills', description: 'Stable ground. These stay valuable regardless of which model is current.' },
   { id: 'emerging', label: 'Emerging skills', description: 'Rising in demand and not yet standard. Worth being early on.' },
   { id: 'tools', label: 'Tools worth learning', description: 'Specific tools with enough adoption to be safe investments.' },
-  { id: 'frameworks', label: 'Frameworks', description: 'Useful abstractions — learn what they abstract first.' },
+  { id: 'frameworks', label: 'Frameworks', description: 'Useful abstractions, learn what they abstract first.' },
   { id: 'research', label: 'Research directions', description: 'Where the open problems are. Read the papers, follow the benchmarks.' },
   { id: 'production', label: 'Production practices', description: 'What separates a demo from a system people depend on.' },
 ];
 
-/** "I am a..." — each profile reorders the curriculum rather than hiding it. */
+/** "I am a...", each profile reorders the curriculum rather than hiding it. */
 export const PATH_PROFILES: PathProfile[] = [
   {
     id: 'beginner',

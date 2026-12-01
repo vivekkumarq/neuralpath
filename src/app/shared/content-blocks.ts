@@ -4,6 +4,7 @@ import { CodeBlock } from './code-block';
 import { InlineMarkdown } from './markdown.pipe';
 import { QuizCard } from './quiz-card';
 import { Visual } from './visuals/visual';
+import { FlowPlayer } from './visuals/flow-player';
 
 /**
  * Renders a topic's `Block[]`.
@@ -15,7 +16,7 @@ import { Visual } from './visuals/visual';
 @Component({
   selector: 'app-content-blocks',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CodeBlock, QuizCard, Visual, InlineMarkdown],
+  imports: [CodeBlock, QuizCard, Visual, FlowPlayer, InlineMarkdown],
   template: `
     @for (block of blocks(); track $index) {
       @switch (block.kind) {
@@ -103,6 +104,9 @@ import { Visual } from './visuals/visual';
         }
         @case ('visual') {
           <app-visual [id]="block.id" [caption]="block.caption ?? ''" />
+        }
+        @case ('flow') {
+          <app-flow [id]="block.id" />
         }
         @case ('quiz') {
           <app-quiz-card [quiz]="block.quiz" />

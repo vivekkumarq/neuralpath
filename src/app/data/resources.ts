@@ -229,7 +229,7 @@ export const RESOURCES: Resource[] = [
     free: true,
   },
   {
-    label: 'Stanford CS231n — CNNs for Visual Recognition',
+    label: 'Stanford CS231n, CNNs for Visual Recognition',
     url: 'https://cs231n.github.io/',
     kind: 'course',
     category: 'Courses',
@@ -237,7 +237,7 @@ export const RESOURCES: Resource[] = [
     free: true,
   },
   {
-    label: 'Stanford CS224n — NLP with Deep Learning',
+    label: 'Stanford CS224n, NLP with Deep Learning',
     url: 'https://web.stanford.edu/class/cs224n/',
     kind: 'course',
     category: 'Courses',
@@ -274,7 +274,7 @@ export const RESOURCES: Resource[] = [
     url: 'https://missing.csail.mit.edu/',
     kind: 'course',
     category: 'Courses',
-    note: 'Shell, scripting, git and debugging — the tooling nobody teaches and everybody needs.',
+    note: 'Shell, scripting, git and debugging. The tooling nobody teaches and everybody needs.',
     free: true,
   },
   {
@@ -367,7 +367,7 @@ export const RESOURCES: Resource[] = [
     url: 'https://arxiv.org/abs/1512.03385',
     kind: 'paper',
     category: 'Research papers',
-    note: 'Residual connections — the idea that made deep networks trainable.',
+    note: 'Residual connections. The idea that made deep networks trainable.',
     free: true,
   },
   {
@@ -399,7 +399,7 @@ export const RESOURCES: Resource[] = [
     url: 'https://arxiv.org/abs/2305.14314',
     kind: 'paper',
     category: 'Research papers',
-    note: '4-bit quantised base plus LoRA adapters — large-model fine-tuning on one GPU.',
+    note: '4-bit quantised base plus LoRA adapters, large-model fine-tuning on one GPU.',
     free: true,
   },
   {
@@ -461,7 +461,7 @@ export const RESOURCES: Resource[] = [
 
   // ---- Video -----------------------------------------------------------------
   {
-    label: '3Blue1Brown — Neural Networks',
+    label: '3Blue1Brown, Neural Networks',
     url: 'https://www.3blue1brown.com/topics/neural-networks',
     kind: 'video',
     category: 'Video',
@@ -469,7 +469,7 @@ export const RESOURCES: Resource[] = [
     free: true,
   },
   {
-    label: '3Blue1Brown — Essence of Linear Algebra',
+    label: '3Blue1Brown, Essence of Linear Algebra',
     url: 'https://www.3blue1brown.com/topics/linear-algebra',
     kind: 'video',
     category: 'Video',
@@ -477,7 +477,7 @@ export const RESOURCES: Resource[] = [
     free: true,
   },
   {
-    label: 'Andrej Karpathy — Neural Networks: Zero to Hero',
+    label: 'Andrej Karpathy, Neural Networks: Zero to Hero',
     url: 'https://karpathy.ai/zero-to-hero.html',
     kind: 'video',
     category: 'Video',
@@ -523,7 +523,7 @@ export const RESOURCES: Resource[] = [
     url: 'https://github.com/pgvector/pgvector',
     kind: 'repo',
     category: 'Repositories',
-    note: 'Vector search inside PostgreSQL — often all the vector database a project needs.',
+    note: 'Vector search inside PostgreSQL, often all the vector database a project needs.',
     free: true,
   },
   {

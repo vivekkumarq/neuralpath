@@ -9,7 +9,7 @@ export const aiEngineeringModule: Module = {
   tagline: 'Serving, latency, cost, observability and security for systems with a model inside.',
   description:
     'This is where AI meets ordinary software engineering discipline. The model is one component in ' +
-    'a system that has to be fast, affordable, observable and safe — and most of the work in an AI ' +
+    'a system that has to be fast, affordable, observable and safe, and most of the work in an AI ' +
     'engineering role happens here rather than in the model itself.',
   topics: [
     {
@@ -28,10 +28,11 @@ export const aiEngineeringModule: Module = {
       ],
       tags: ['serving', 'inference', 'api', 'deployment'],
       blocks: [
+        { kind: 'flow', id: 'serving-and-inference' },
 
         {
           kind: 'text',
-          body: 'A trained model is a file. Serving is everything between that file and a response your application can use, and it is where most of the engineering difficulty in AI actually lives — training happens once, serving happens on every request forever.',
+          body: 'A trained model is a file. Serving is everything between that file and a response your application can use, and it is where most of the engineering difficulty in AI actually lives: training happens once, serving happens on every request forever.',
         },
         {
           kind: 'text',
@@ -84,7 +85,7 @@ export const aiEngineeringModule: Module = {
 from pydantic import BaseModel, Field
 
 app = FastAPI()
-model = load_model()          # once, at startup — never per request
+model = load_model()          # once, at startup, never per request
 
 
 class Request(BaseModel):
@@ -116,10 +117,10 @@ def health() -> dict:
         {
           kind: 'list',
           items: [
-            '**Two phases** — prefill processes the prompt in parallel; decode emits one token at a time. Prefill is compute-bound, decode is memory-bandwidth-bound.',
-            '**KV cache** — attention keys and values for previous tokens are cached so each new token does not reprocess the prompt. It is also the main consumer of GPU memory and what limits concurrency.',
-            '**Continuous batching** — new requests join the batch as others finish, instead of waiting for a whole batch to complete. This is the single biggest throughput win, and why vLLM and similar servers exist.',
-            '**Streaming** — send tokens as they are produced. Time-to-first-token is what users perceive as speed.',
+            '**Two phases**: prefill processes the prompt in parallel; decode emits one token at a time. Prefill is compute-bound, decode is memory-bandwidth-bound.',
+            '**KV cache**: attention keys and values for previous tokens are cached so each new token does not reprocess the prompt. It is also the main consumer of GPU memory and what limits concurrency.',
+            '**Continuous batching**: new requests join the batch as others finish, instead of waiting for a whole batch to complete. This is the single biggest throughput win, and why vLLM and similar servers exist.',
+            '**Streaming**: send tokens as they are produced. Time-to-first-token is what users perceive as speed.',
           ],
         },
         {
@@ -169,7 +170,7 @@ def health() -> dict:
         },
         {
           kind: 'text',
-          body: 'Be precise about the words. **Latency** is how long one request takes. **Throughput** is how many requests finish per second. They are not inverses: batching makes throughput rise and individual latency worse at the same time. And the latency that matters is not the mean — it is p95 and p99, because the mean hides exactly the slow tail that users notice and that timeouts fire on.',
+          body: 'Be precise about the words. **Latency** is how long one request takes. **Throughput** is how many requests finish per second. They are not inverses: batching makes throughput rise and individual latency worse at the same time. And the latency that matters is not the mean. It is p95 and p99, because the mean hides exactly the slow tail that users notice and that timeouts fire on.',
         },
         {
           kind: 'heading',
@@ -177,7 +178,7 @@ def health() -> dict:
         },
         {
           kind: 'text',
-          body: 'For generative models, the cost is dominated by **output** tokens, not input. Generation is sequential — each token requires a full forward pass — while the input is processed in parallel in one go. So a prompt three times longer is modestly slower, and an answer three times longer is roughly three times slower. The single most effective latency fix is usually asking for a shorter answer.',
+          body: 'For generative models, the cost is dominated by **output** tokens, not input. Generation is sequential (each token requires a full forward pass) while the input is processed in parallel in one go. So a prompt three times longer is modestly slower, and an answer three times longer is roughly three times slower. The single most effective latency fix is usually asking for a shorter answer.',
         },
         {
           kind: 'list',
@@ -202,7 +203,7 @@ def health() -> dict:
             ['Prompt prefix caching', 'Cuts input cost and time-to-first-token', 'Requires stable prompt ordering'],
             ['Shorter prompts', 'Direct and immediate', 'Effort; risk of dropping needed context'],
             ['Smaller model for easy cases', 'Substantial', 'Needs a router and quality monitoring'],
-            ['Batching', 'Throughput on offline work', 'Adds latency — not for interactive paths'],
+            ['Batching', 'Throughput on offline work', 'Adds latency, not for interactive paths'],
             ['Streaming', 'Perceived latency only', 'Client complexity'],
             ['Semantic cache', 'Catches paraphrases', 'False hits; needs a similarity threshold you have tested'],
           ],
@@ -236,7 +237,7 @@ def complete(task: str, text: str) -> str:
           items: [
             '**Track per request**: input tokens, output tokens, model, latency, cache hit, cost. Without these four you cannot optimise anything.',
             '**Watch p95 and p99**, not the mean. Users experience the tail.',
-            '**Separate time-to-first-token from total time** for streaming endpoints — they are different problems.',
+            '**Separate time-to-first-token from total time** for streaming endpoints. They are different problems.',
             '**Set a per-tenant budget** and enforce it. One customer with a loop should not be able to spend your monthly allowance.',
           ],
         },
@@ -244,7 +245,7 @@ def complete(task: str, text: str) -> str:
           kind: 'note',
           tone: 'tip',
           title: 'Measure before optimising the model choice',
-          body: 'A common finding is that a small share of requests drives most of the spend — an oversized retrieval context, or one endpoint sending the whole conversation every time. Per-request cost logging finds that in an afternoon; guessing at model swaps does not.',
+          body: 'A common finding is that a small share of requests drives most of the spend. An oversized retrieval context, or one endpoint sending the whole conversation every time. Per-request cost logging finds that in an afternoon; guessing at model swaps does not.',
         },
         {
           kind: 'quiz',
@@ -308,7 +309,7 @@ def complete(task: str, text: str) -> str:
         },
         {
           kind: 'text',
-          body: 'Start with twenty cases you care about and grow it from production failures: every time something goes wrong, the fix is a code change *and* a new case. Within a few months this becomes the most valuable artefact you own, because it encodes everything you have learned about how the system fails. Run it on every prompt change, model change and retrieval change — all three regress, and model changes regress without you doing anything.',
+          body: 'Start with twenty cases you care about and grow it from production failures: every time something goes wrong, the fix is a code change *and* a new case. Within a few months this becomes the most valuable artefact you own, because it encodes everything you have learned about how the system fails. Run it on every prompt change, model change and retrieval change, all three regress, and model changes regress without you doing anything.',
         },
         {
           kind: 'note',
@@ -424,13 +425,13 @@ def traced_answer(question: str, user_id: str) -> dict:
           kind: 'note',
           tone: 'warn',
           title: 'Assume the system prompt is public',
-          body: 'Prompt extraction succeeds often enough to plan for. Anything confidential — keys, internal URLs, business rules you rely on being secret — must live in code and configuration, never in the prompt.',
+          body: 'Prompt extraction succeeds often enough to plan for. Anything confidential (keys, internal URLs, business rules you rely on being secret) must live in code and configuration, never in the prompt.',
         },
         { kind: 'heading', text: 'Privacy' },
         {
           kind: 'list',
           items: [
-            '**Minimise** — send the model only the fields the task needs.',
+            '**Minimise**: send the model only the fields the task needs.',
             '**Redact** identifiers before the call where the task allows it.',
             '**Know the retention terms** of any provider you send data to, and whether it may be used for training.',
             '**Give logs a retention period** and restrict who can read them.',
@@ -488,7 +489,7 @@ def traced_answer(question: str, user_id: str) -> dict:
         },
         {
           kind: 'text',
-          body: 'A multi-second wait with a spinner feels broken; the same wait with tokens streaming feels fast. Nothing about the total time changed. Where streaming is impossible, show the stages — retrieving, reading, drafting — because a progress signal that names what is happening reads as working rather than hung. And decide what the interface does when the model times out, because it will.',
+          body: 'A multi-second wait with a spinner feels broken; the same wait with tokens streaming feels fast. Nothing about the total time changed. Where streaming is impossible, show the stages (retrieving, reading, drafting) because a progress signal that names what is happening reads as working rather than hung. And decide what the interface does when the model times out, because it will.',
         },
         {
           kind: 'heading',
@@ -510,7 +511,7 @@ def traced_answer(question: str, user_id: str) -> dict:
         },
         {
           kind: 'text',
-          body: 'A thumbs-up control is nearly free to add and becomes the raw material for your evaluation set, your prompt changes and any future fine-tuning. Capture the full trace alongside the rating, not just the verdict — a negative rating with no record of what the model saw is unusable. This is the cheapest thing you can build that compounds.',
+          body: 'A thumbs-up control is nearly free to add and becomes the raw material for your evaluation set, your prompt changes and any future fine-tuning. Capture the full trace alongside the rating, not just the verdict. A negative rating with no record of what the model saw is unusable. This is the cheapest thing you can build that compounds.',
         },
         {
           kind: 'table',
@@ -518,7 +519,7 @@ def traced_answer(question: str, user_id: str) -> dict:
           rows: [
             ['Gradio', 'A shareable demo of a model, in one file', 'You need auth, routing or a designed layout'],
             ['Streamlit', 'Internal tools and dashboards with real widgets', 'The rerun-on-interaction model fights you'],
-            ['FastAPI + a front end', 'Anything customer facing', 'Never — this is the destination'],
+            ['FastAPI + a front end', 'Anything customer facing', 'Never. This is the destination'],
             ['Notebook', 'Your own exploration', 'You show it to someone else'],
           ],
         },
@@ -553,7 +554,7 @@ gr.ChatInterface(
             '**Stream, always.** Time to first token is the perceived speed. A spinner for eight seconds feels broken; text appearing in one second does not.',
             '**Show the sources.** A cited answer can be checked. An uncited one has to be trusted, and it should not be.',
             '**Make the failure visible.** "I could not find this in the documentation" is a good answer. A confident fabrication is a bug you shipped.',
-            '**Offer the correction.** Thumbs down plus a free-text box is the cheapest evaluation data you will ever collect — and it feeds the eval set directly.',
+            '**Offer the correction.** Thumbs down plus a free-text box is the cheapest evaluation data you will ever collect, and it feeds the eval set directly.',
             '**Keep an escape hatch.** A route to a human, or to a plain search, for the cases the model cannot serve.',
             '**Never lose the input.** If a request fails, the text the reader typed must still be there.',
           ],
@@ -577,7 +578,7 @@ gr.ChatInterface(
             ],
             answer: 1,
             explanation:
-              'Perceived speed is time to first token. Streaming changes the experience without changing the total time — which is why it is the first thing to add, not the last.',
+              'Perceived speed is time to first token. Streaming changes the experience without changing the total time, which is why it is the first thing to add, not the last.',
           },
         },
       ],
@@ -626,7 +627,7 @@ gr.ChatInterface(
           kind: 'note',
           tone: 'warn',
           title: 'Removing the protected attribute does not remove the bias',
-          body: 'Deleting the gender column feels like the fix and is not one. Other features — job history, hobbies, the wording of a CV — carry the same information, so the model reconstructs it. You usually have to *measure* the attribute to check whether you are being fair on it, which is the uncomfortable part.',
+          body: 'Deleting the gender column feels like the fix and is not one. Other features (job history, hobbies, the wording of a CV) carry the same information, so the model reconstructs it. You usually have to *measure* the attribute to check whether you are being fair on it, which is the uncomfortable part.',
         },
         { kind: 'heading', text: 'Measure per group, not on average' },
         {
@@ -673,15 +674,15 @@ print((by_group["selection_rate"] / by_group["selection_rate"].max()).round(3))`
           kind: 'note',
           tone: 'info',
           title: 'This is a proved impossibility, not an open problem',
-          body: 'When base rates genuinely differ between groups, calibration and equalised odds cannot both hold except in degenerate cases. So "make it fair" is not a specification. Someone has to choose which definition applies, say why, and write it down — and that someone should not be the engineer deciding alone at 11pm.',
+          body: 'When base rates genuinely differ between groups, calibration and equalised odds cannot both hold except in degenerate cases. So "make it fair" is not a specification. Someone has to choose which definition applies, say why, and write it down, and that someone should not be the engineer deciding alone at 11pm.',
         },
         {
           kind: 'list',
           items: [
-            '**Document the intended use** — and the uses you are ruling out. A model card costs an afternoon.',
+            '**Document the intended use**: and the uses you are ruling out. A model card costs an afternoon.',
             '**Keep a human in the loop** for consequential decisions: credit, hiring, medical, legal, policing.',
             '**Give people a route to contest** an automated decision, and log enough to explain it.',
-            '**Consent and provenance** — know where training data came from and whether you were entitled to use it.',
+            '**Consent and provenance**: know where training data came from and whether you were entitled to use it.',
             '**Re-check after deployment.** Fairness measured once at launch says nothing about next quarter.',
           ],
         },
@@ -691,7 +692,7 @@ print((by_group["selection_rate"] / by_group["selection_rate"].max()).round(3))`
             id: 'eth-1',
             prompt: 'Your model is 94% accurate overall, but recall is 0.88 for one group and 0.64 for another. What is the first thing to check?',
             options: [
-              'Nothing — 94% overall is strong',
+              'Nothing: 94% overall is strong',
               'Group sizes and representation in the training data, then whether a proxy feature is carrying the attribute',
               'Increase the number of epochs',
               'Remove the group column from the data',
@@ -750,25 +751,25 @@ print((by_group["selection_rate"] / by_group["selection_rate"].max()).round(3))`
         },
         {
           kind: 'text',
-          body: 'General-purpose model providers carry their own duties — technical documentation, a copyright policy and a training-data summary — with heavier ones above a compute threshold. If you *deploy* someone else’s model rather than train one, you are usually a deployer, and the high-risk duties around oversight, logging and monitoring still land on you.',
+          body: 'General-purpose model providers carry their own duties (technical documentation, a copyright policy and a training-data summary) with heavier ones above a compute threshold. If you *deploy* someone else’s model rather than train one, you are usually a deployer, and the high-risk duties around oversight, logging and monitoring still land on you.',
         },
         { kind: 'heading', text: 'GDPR, where it touches ML' },
         {
           kind: 'list',
           items: [
-            '**Lawful basis** — you need one to process personal data at all, and "we already had the data" is not it. Data collected for one purpose cannot silently become training data for another.',
-            '**Automated decisions** (Article 22) — a decision with legal or similarly significant effect, made with no human involvement, needs a specific basis plus the right to contest it and obtain human review.',
-            '**Transparency** — meaningful information about the logic involved. Not your weights; the factors and how they are used.',
-            '**Minimisation** — collect what the task needs. A model that performs identically without date of birth should not be given it.',
-            '**Erasure** — a deletion request must reach your vector index, your traces and your backups, not just the primary database. Design for this before you need it.',
-            '**Special category data** — health, biometrics, ethnicity, beliefs, sexuality carry a higher bar. Note that inferring them counts.',
+            '**Lawful basis**: you need one to process personal data at all, and "we already had the data" is not it. Data collected for one purpose cannot silently become training data for another.',
+            '**Automated decisions** (Article 22). A decision with legal or similarly significant effect, made with no human involvement, needs a specific basis plus the right to contest it and obtain human review.',
+            '**Transparency**: meaningful information about the logic involved. Not your weights; the factors and how they are used.',
+            '**Minimisation**: collect what the task needs. A model that performs identically without date of birth should not be given it.',
+            '**Erasure**: a deletion request must reach your vector index, your traces and your backups, not just the primary database. Design for this before you need it.',
+            '**Special category data**: health, biometrics, ethnicity, beliefs, sexuality carry a higher bar. Note that inferring them counts.',
           ],
         },
         {
           kind: 'note',
           tone: 'tip',
           title: 'What to keep, from day one',
-          body: 'Data provenance and consent basis; a model card stating intended and excluded uses; evaluation results including per-group breakdowns; the version of model, data and prompts behind any decision; and decision logs with a retention period. Assembling this retrospectively is painful; capturing it as you go is nearly free — and it is the same material that makes a system debuggable.',
+          body: 'Data provenance and consent basis; a model card stating intended and excluded uses; evaluation results including per-group breakdowns; the version of model, data and prompts behind any decision; and decision logs with a retention period. Assembling this retrospectively is painful; capturing it as you go is nearly free, and it is the same material that makes a system debuggable.',
         },
         {
           kind: 'quiz',
@@ -788,7 +789,7 @@ print((by_group["selection_rate"] / by_group["selection_rate"].max()).round(3))`
         },
       ],
       resources: [
-        { label: 'EU AI Act — official text', url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj', kind: 'docs' },
+        { label: 'EU AI Act, official text', url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj', kind: 'docs' },
         { label: 'NIST AI Risk Management Framework', url: 'https://www.nist.gov/itl/ai-risk-management-framework', kind: 'docs' },
         { label: 'GDPR full text', url: 'https://gdpr-info.eu/', kind: 'docs' },
         { label: 'ISO/IEC 42001 (AI management systems)', url: 'https://www.iso.org/standard/81230.html', kind: 'docs' },

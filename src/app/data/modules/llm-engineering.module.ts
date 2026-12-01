@@ -29,9 +29,10 @@ export const llmEngineeringModule: Module = {
       ],
       tags: ['tokens', 'context window', 'cost'],
       blocks: [
+        { kind: 'flow', id: 'tokens-and-context' },
         {
           kind: 'text',
-          body: 'A token is a subword piece. For ordinary English, roughly **0.75 words per token** — about four characters. Code, JSON, non-Latin scripts and rare names consume considerably more tokens per character, which is why a payload that looks small can be expensive.',
+          body: 'A token is a subword piece. For ordinary English, roughly **0.75 words per token**: about four characters. Code, JSON, non-Latin scripts and rare names consume considerably more tokens per character, which is why a payload that looks small can be expensive.',
         },
         { kind: 'visual', id: 'tokenizer', caption: 'Tokenise some text and see the count.' },
         {
@@ -125,7 +126,7 @@ def build_messages(system: str, history: list[dict], chunks: list[str]) -> list[
           kind: 'table',
           head: ['Parameter', 'Effect', 'Typical'],
           rows: [
-            ['Temperature', 'Divides the logits — low sharpens towards the top token, high flattens', '0 for extraction, 0.7 for prose'],
+            ['Temperature', 'Divides the logits: low sharpens towards the top token, high flattens', '0 for extraction, 0.7 for prose'],
             ['Top-k', 'Keeps only the k most likely tokens', '20–50, or unused'],
             ['Top-p (nucleus)', 'Keeps the smallest set whose probabilities sum to p', '0.9–0.95'],
             ['Frequency / presence penalty', 'Discourages repeating tokens already produced', 'Small, for long generation'],
@@ -137,7 +138,7 @@ def build_messages(system: str, history: list[dict], chunks: list[str]) -> list[
           kind: 'note',
           tone: 'tip',
           title: 'Adjust one, not both',
-          body: 'Temperature and top-p both control randomness and interact confusingly. The usual practice is to fix top-p around 0.95 and tune temperature — or set temperature to 0 when you want the most deterministic behaviour available.',
+          body: 'Temperature and top-p both control randomness and interact confusingly. The usual practice is to fix top-p around 0.95 and tune temperature, or set temperature to 0 when you want the most deterministic behaviour available.',
         },
         {
           kind: 'table',
@@ -197,7 +198,7 @@ def build_messages(system: str, history: list[dict], chunks: list[str]) -> list[
       blocks: [
         {
           kind: 'text',
-          body: 'An embedding model maps a piece of text to a fixed-length vector — commonly 384 to 3,072 dimensions — positioned so that semantically similar texts are close together. Unlike Word2Vec, the vector depends on the whole input, so "bank" in two different sentences lands in two different places.',
+          body: 'An embedding model maps a piece of text to a fixed-length vector (commonly 384 to 3,072 dimensions) positioned so that semantically similar texts are close together. Unlike Word2Vec, the vector depends on the whole input, so "bank" in two different sentences lands in two different places.',
         },
         { kind: 'visual', id: 'embeddings', caption: 'Query this projected space and see the nearest neighbours.' },
         {
@@ -232,7 +233,7 @@ for rank in np.argsort(scores)[::-1]:
           head: ['Choice', 'What to weigh'],
           rows: [
             ['Dimensions', 'Higher can be more expressive but costs storage and search time; 384–1024 covers most needs'],
-            ['Max input length', 'Text beyond the limit is truncated silently — match it to your chunk size'],
+            ['Max input length', 'Text beyond the limit is truncated silently: match it to your chunk size'],
             ['Domain', 'General models handle general text; code, legal and biomedical benefit from specialised ones'],
             ['Multilingual', 'Needed if queries and documents are in different languages'],
             ['Hosted vs local', 'Hosted is simpler; local removes per-call cost and keeps data in your network'],
@@ -243,7 +244,7 @@ for rank in np.argsort(scores)[::-1]:
           kind: 'note',
           tone: 'warn',
           title: 'Three mistakes that quietly ruin retrieval',
-          body: 'Embedding queries with one model and documents with another — the spaces are unrelated. Changing the embedding model without re-indexing everything. Silently truncating chunks longer than the model’s input limit, so the tail of every chunk is invisible to search.',
+          body: 'Embedding queries with one model and documents with another. The spaces are unrelated. Changing the embedding model without re-indexing everything. Silently truncating chunks longer than the model’s input limit, so the tail of every chunk is invisible to search.',
         },
         {
           kind: 'quiz',
@@ -326,9 +327,9 @@ spec = REGISTRY["support.answer"]
         {
           kind: 'list',
           items: [
-            '**Stable prefix** — system prompt, tool definitions, few-shot examples, long reference documents.',
-            '**Then** — conversation history, oldest to newest.',
-            '**Last** — the retrieved context and the current question.',
+            '**Stable prefix**: system prompt, tool definitions, few-shot examples, long reference documents.',
+            '**Then**: conversation history, oldest to newest.',
+            '**Last**: the retrieved context and the current question.',
           ],
         },
         {
@@ -368,7 +369,7 @@ spec = REGISTRY["support.answer"]
       minutes: 9,
       summary:
         'Pipelines, tokenizers and AutoModel, the model hub, and what changes when the model runs on your own hardware.',
-      why: 'Open weights are the alternative to a metered API: no per-token cost, no data leaving your network, and full control of the version. The price is that serving, memory and throughput become your problem — and Hugging Face is where almost all of it starts.',
+      why: 'Open weights are the alternative to a metered API: no per-token cost, no data leaving your network, and full control of the version. The price is that serving, memory and throughput become your problem, and Hugging Face is where almost all of it starts.',
       prerequisites: ['pytorch-and-frameworks', 'tokens-and-context'],
       outcomes: [
         'Run a model three ways: pipeline, AutoModel, and a local server',
@@ -387,18 +388,18 @@ spec = REGISTRY["support.answer"]
           caption: 'The same model, three levels of control',
           code: `from transformers import AutoModelForSequenceClassification, AutoTokenizer, pipeline
 
-# 1. Pipeline — tokenisation, batching and decoding handled for you.
+# 1. Pipeline: tokenisation, batching and decoding handled for you.
 classify = pipeline("sentiment-analysis", model="distilbert-base-uncased-finetuned-sst-2-english")
 print(classify("The migration finished three days early."))
 # [{'label': 'POSITIVE', 'score': 0.9998}]
 
-# 2. Tokenizer + model — when you need logits, embeddings or custom batching.
+# 2. Tokenizer + model, when you need logits, embeddings or custom batching.
 name = "distilbert-base-uncased-finetuned-sst-2-english"
 tok = AutoTokenizer.from_pretrained(name)
 model = AutoModelForSequenceClassification.from_pretrained(name)
 
 batch = tok(["ships on time", "broke immediately"], padding=True, return_tensors="pt")
-logits = model(**batch).logits          # (2, 2) — raw scores, not probabilities
+logits = model(**batch).logits          # (2, 2): raw scores, not probabilities
 print(logits.softmax(-1).round(decimals=3))`,
         },
         {
@@ -459,7 +460,7 @@ curl http://localhost:8000/v1/chat/completions \\
             ],
             answer: 1,
             explanation:
-              '70B at fp16 needs roughly 140 GB for weights alone. Even at 4-bit it is about 35 GB, still beyond one 24 GB card — so it is multi-GPU, a smaller model, or a hosted API.',
+              '70B at fp16 needs roughly 140 GB for weights alone. Even at 4-bit it is about 35 GB, still beyond one 24 GB card, so it is multi-GPU, a smaller model, or a hosted API.',
           },
         },
       ],
@@ -504,7 +505,7 @@ curl http://localhost:8000/v1/chat/completions \\
           kind: 'list',
           items: [
             '**Capability** on *your* task, measured on your own cases. Public leaderboards correlate loosely and are contaminated by training on the benchmarks.',
-            '**Context window**, which decides how much you can put in a prompt — though usable quality often degrades well before the stated limit.',
+            '**Context window**, which decides how much you can put in a prompt, though usable quality often degrades well before the stated limit.',
             '**Latency**, which is frequently the deciding factor for anything interactive.',
             '**Price**, remembering that output tokens usually cost several times input tokens.',
             '**Where it runs.** A hosted API is fastest to start; an open-weights model you serve yourself is the answer when data cannot leave, or at volumes where per-token pricing stops making sense.',
@@ -533,16 +534,16 @@ curl http://localhost:8000/v1/chat/completions \\
             ['Data path', 'Leaves your network', 'Leaves your network', 'Stays inside it'],
             ['Version control', "Provider's schedule", 'You pin it', 'You pin it'],
             ['Fine-tuning', 'Limited, provider-specific', 'Full', 'Full'],
-            ['Operational load', 'None', 'Low', 'Real — GPUs, upgrades, scaling'],
+            ['Operational load', 'None', 'Low', 'Real: GPUs, upgrades, scaling'],
           ],
         },
         { kind: 'heading', text: 'Benchmarks are a filter, not a decision' },
         {
           kind: 'list',
           items: [
-            '**Contamination** — public benchmark items leak into training data, so scores drift upward without capability changing.',
-            '**Distribution** — a model strong on competition mathematics may be mediocre at your extraction schema.',
-            '**Aggregation** — a single headline number hides the subtask you actually care about.',
+            '**Contamination**: public benchmark items leak into training data, so scores drift upward without capability changing.',
+            '**Distribution**: a model strong on competition mathematics may be mediocre at your extraction schema.',
+            '**Aggregation**: a single headline number hides the subtask you actually care about.',
             '**Use them to shortlist** three candidates, then decide on your own eval set. That set is the deliverable; the leaderboard is a hint.',
           ],
         },
@@ -587,7 +588,7 @@ def bake_off(cases):
             id: 'sel-1',
             prompt: 'A model tops the leaderboard but scores worse than a smaller one on your 40-case eval set. What do you ship?',
             options: [
-              'The leaderboard leader — the benchmark covers more ground',
+              'The leaderboard leader: the benchmark covers more ground',
               'The one that wins on your eval set, because it measures your actual task',
               'Both, alternating',
               'Neither; wait for the next release',

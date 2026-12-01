@@ -9,8 +9,8 @@ export const computerVisionModule: Module = {
   tagline: 'Images as tensors, convolution, CNNs, detection and vision transformers.',
   description:
     'Vision is where deep learning first broke through, and convolution is still the clearest ' +
-    'illustration of why architecture matters. This stage also introduces transfer learning — the ' +
-    'idea that pretrained representations are reusable — which is the foundation of everything in ' +
+    'illustration of why architecture matters. This stage also introduces transfer learning. The ' +
+    'idea that pretrained representations are reusable, which is the foundation of everything in ' +
     'the LLM stages.',
   topics: [
     {
@@ -19,7 +19,7 @@ export const computerVisionModule: Module = {
       module: 'computer-vision',
       level: 'intermediate',
       minutes: 9,
-      summary: 'Pixel grids, channels, kernels, stride and padding — the operation itself.',
+      summary: 'Pixel grids, channels, kernels, stride and padding. The operation itself.',
       why: 'A fully connected layer on a 224x224 image needs 150,528 weights per unit and learns nothing about locality. Convolution encodes the assumption that nearby pixels are related, which is why it works.',
       prerequisites: ['neural-network-basics'],
       outcomes: [
@@ -29,6 +29,7 @@ export const computerVisionModule: Module = {
       ],
       tags: ['cnn', 'convolution', 'images'],
       blocks: [
+        { kind: 'flow', id: 'images-and-convolution' },
         {
           kind: 'text',
           body: 'An RGB image is a tensor of shape `(3, H, W)` — three channels of intensity values, usually scaled to [0, 1] or standardised per channel. A batch adds a leading dimension: `(N, 3, H, W)` in PyTorch, `(N, H, W, 3)` in TensorFlow.',
@@ -36,12 +37,12 @@ export const computerVisionModule: Module = {
         { kind: 'visual', id: 'convolution', caption: 'Slide the kernel over the input and watch each output value being computed.' },
         {
           kind: 'text',
-          body: 'A convolution slides a small kernel over the image, computing a dot product at each position. The same kernel is used everywhere — **weight sharing** — so an edge detector learned in one corner works in all of them, and the parameter count depends on kernel size rather than image size.',
+          body: 'A convolution slides a small kernel over the image, computing a dot product at each position. The same kernel is used everywhere, **weight sharing**, so an edge detector learned in one corner works in all of them, and the parameter count depends on kernel size rather than image size.',
         },
         {
           kind: 'math',
           expr: 'out = floor((in + 2·padding − kernel) / stride) + 1',
-          note: 'A 3x3 kernel with padding 1 and stride 1 preserves the spatial size — which is why that combination is everywhere.',
+          note: 'A 3x3 kernel with padding 1 and stride 1 preserves the spatial size, which is why that combination is everywhere.',
         },
         {
           kind: 'code',
@@ -104,7 +105,7 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
 
         {
           kind: 'text',
-          body: 'A convolution layer finds local patterns. Stack enough of them and the patterns compose: the first layer responds to edges, the next to corners and textures made of those edges, the next to object parts, and the last to whole objects. Nobody designs that hierarchy — it falls out of training, and it is the reason convolutional networks displaced hand-engineered vision features almost overnight.',
+          body: 'A convolution layer finds local patterns. Stack enough of them and the patterns compose: the first layer responds to edges, the next to corners and textures made of those edges, the next to object parts, and the last to whole objects. Nobody designs that hierarchy. It falls out of training, and it is the reason convolutional networks displaced hand-engineered vision features almost overnight.',
         },
         {
           kind: 'visual',
@@ -121,11 +122,11 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
         },
         {
           kind: 'text',
-          body: '**AlexNet** proved the idea at scale in 2012 — it was not conceptually new, but GPUs and ImageNet made it trainable, and it won by a margin that ended the debate. **VGG** showed that depth itself was the lever and that a stack of small 3x3 filters beats a few large ones, because two 3x3 layers see the same region as one 5x5 while using fewer parameters and adding a non-linearity in between.',
+          body: '**AlexNet** proved the idea at scale in 2012. It was not conceptually new, but GPUs and ImageNet made it trainable, and it won by a margin that ended the debate. **VGG** showed that depth itself was the lever and that a stack of small 3x3 filters beats a few large ones, because two 3x3 layers see the same region as one 5x5 while using fewer parameters and adding a non-linearity in between.',
         },
         {
           kind: 'text',
-          body: '**ResNet** solved the problem that stopped VGG getting deeper. Beyond roughly twenty layers, accuracy got *worse* — and not from overfitting, since training error rose too. The gradient had too far to travel. A residual block adds a shortcut that carries the input straight past the layers, so a block only has to learn the *difference* it contributes. If it has nothing useful to add it can learn zero and pass the signal through untouched, which makes a 150-layer network trainable.',
+          body: '**ResNet** solved the problem that stopped VGG getting deeper. Beyond roughly twenty layers, accuracy got *worse*, and not from overfitting, since training error rose too. The gradient had too far to travel. A residual block adds a shortcut that carries the input straight past the layers, so a block only has to learn the *difference* it contributes. If it has nothing useful to add it can learn zero and pass the signal through untouched, which makes a 150-layer network trainable.',
         },
         {
           kind: 'math',
@@ -145,9 +146,9 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
         {
           kind: 'list',
           items: [
-            '**Early layers** — edges, colour transitions, simple gradients. Almost task independent.',
-            '**Middle layers** — textures, corners, repeated motifs.',
-            '**Late layers** — object parts and whole objects; here the features become task specific.',
+            '**Early layers**: edges, colour transitions, simple gradients. Almost task independent.',
+            '**Middle layers**: textures, corners, repeated motifs.',
+            '**Late layers**: object parts and whole objects; here the features become task specific.',
           ],
         },
         {
@@ -158,7 +159,7 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
             ['AlexNet (2012)', 'Depth on GPUs with ReLU and dropout; started the era'],
             ['VGG (2014)', 'Showed that stacking 3x3 convolutions is enough'],
             ['Inception (2014)', 'Parallel kernel sizes; 1x1 convolutions to cut cost'],
-            ['ResNet (2015)', 'Residual connections — made 50+ layers trainable'],
+            ['ResNet (2015)', 'Residual connections: made 50+ layers trainable'],
             ['MobileNet (2017)', 'Depthwise separable convolutions for phones'],
             ['EfficientNet (2019)', 'Principled scaling of depth, width and resolution together'],
             ['ConvNeXt (2022)', 'Modernised CNN matching transformer accuracy'],
@@ -168,7 +169,7 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
           kind: 'note',
           tone: 'tip',
           title: 'You will rarely design one',
-          body: 'In practice you pick a pretrained backbone that fits your latency and memory budget, and fine-tune it. Architecture knowledge is for reading papers, debugging, and choosing sensibly — not for inventing a new network on a deadline.',
+          body: 'In practice you pick a pretrained backbone that fits your latency and memory budget, and fine-tune it. Architecture knowledge is for reading papers, debugging, and choosing sensibly, not for inventing a new network on a deadline.',
         },
         {
           kind: 'quiz',
@@ -253,7 +254,7 @@ print(round(iou((0, 0, 10, 10), (5, 5, 15, 15)), 3))   # 0.143`,
           kind: 'note',
           tone: 'info',
           title: 'Annotation is the real cost',
-          body: 'Boxes are perhaps ten times cheaper to label than pixel masks. Before choosing instance segmentation, check whether boxes answer the business question — the budget difference is usually larger than the accuracy difference.',
+          body: 'Boxes are perhaps ten times cheaper to label than pixel masks. Before choosing instance segmentation, check whether boxes answer the business question. The budget difference is usually larger than the accuracy difference.',
         },
         {
           kind: 'quiz',
@@ -323,7 +324,7 @@ optimiser = torch.optim.AdamW(backbone.fc.parameters(), lr=1e-3)`,
         { kind: 'heading', text: 'Vision transformers' },
         {
           kind: 'text',
-          body: 'A ViT cuts the image into fixed patches (16x16 is common), flattens each into a vector, adds a positional embedding, and feeds the sequence to a standard transformer encoder. There is no convolution and no built-in locality bias — so ViTs need more data than CNNs, and given that data they scale further.',
+          body: 'A ViT cuts the image into fixed patches (16x16 is common), flattens each into a vector, adds a positional embedding, and feeds the sequence to a standard transformer encoder. There is no convolution and no built-in locality bias, so ViTs need more data than CNNs, and given that data they scale further.',
         },
         {
           kind: 'note',
