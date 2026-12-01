@@ -9,7 +9,7 @@ export const ragModule: Module = {
   tagline: 'Chunking, embedding, vector search, reranking and evaluation of the whole pipeline.',
   description:
     'RAG gives a model access to knowledge it was never trained on, with citations, and without ' +
-    'retraining anything. It is the most common LLM architecture in production — and most RAG ' +
+    'retraining anything. It is the most common LLM architecture in production, and most RAG ' +
     'systems that disappoint have a retrieval problem, not a model problem.',
   topics: [
     {
@@ -28,6 +28,7 @@ export const ragModule: Module = {
       ],
       tags: ['rag', 'retrieval', 'pipeline'],
       blocks: [
+        { kind: 'flow', id: 'rag-pipeline' },
         { kind: 'visual', id: 'rag-pipeline', caption: 'Click any stage for what it does and how it fails.' },
         {
           kind: 'text',
@@ -72,7 +73,7 @@ export const ragModule: Module = {
           kind: 'note',
           tone: 'tip',
           title: 'Debug retrieval before touching the prompt',
-          body: 'Log the retrieved chunks for every bad answer. If the correct passage was never retrieved, no amount of prompt work will help — and the fix is in chunking, the embedding model, or hybrid search.',
+          body: 'Log the retrieved chunks for every bad answer. If the correct passage was never retrieved, no amount of prompt work will help, and the fix is in chunking, the embedding model, or hybrid search.',
         },
         {
           kind: 'quiz',
@@ -81,7 +82,7 @@ export const ragModule: Module = {
             prompt: 'A RAG assistant answers confidently but cites nothing relevant. Where do you look first?',
             options: [
               'The model temperature',
-              'The retrieved chunks — was the answer in them at all?',
+              'The retrieved chunks: was the answer in them at all?',
               'The vector database version',
               'The system prompt length',
             ],
@@ -103,7 +104,7 @@ export const ragModule: Module = {
       module: 'rag',
       level: 'advanced',
       minutes: 9,
-      summary: 'Size, overlap, structure-aware splitting and metadata — the highest-leverage RAG decision.',
+      summary: 'Size, overlap, structure-aware splitting and metadata. The highest-leverage RAG decision.',
       why: 'The chunk is the unit of retrieval. Split badly and the right answer is never retrievable as a whole, regardless of how good the embedding model or the LLM is.',
       prerequisites: ['rag-pipeline'],
       outcomes: [
@@ -169,9 +170,9 @@ def chunk_markdown(text: str, doc_id: str, max_chars: int = 2000) -> list[dict]:
         {
           kind: 'list',
           items: [
-            '**Store metadata** — document id, title, heading path, source URL, version, date, access level. It powers filtering, citation and permission enforcement.',
-            '**Filter before or during search** — a chunk the current user may not read must never reach the model.',
-            '**Keep tables intact** — a table split across chunks is unanswerable. Extract them separately, or serialise each row with its header.',
+            '**Store metadata**: document id, title, heading path, source URL, version, date, access level. It powers filtering, citation and permission enforcement.',
+            '**Filter before or during search**: a chunk the current user may not read must never reach the model.',
+            '**Keep tables intact**: a table split across chunks is unanswerable. Extract them separately, or serialise each row with its header.',
           ],
         },
         {
@@ -216,7 +217,7 @@ def chunk_markdown(text: str, doc_id: str, max_chars: int = 2000) -> list[dict]:
         { kind: 'visual', id: 'vector-search', caption: 'Nearest-neighbour search in a projected space.' },
         {
           kind: 'text',
-          body: 'Comparing a query against every vector is exact and linear in corpus size. **Approximate nearest neighbour** indexes trade a small amount of recall for orders of magnitude less work — HNSW builds a navigable graph, IVF partitions into clusters and searches a few, and product quantisation compresses vectors to shrink memory.',
+          body: 'Comparing a query against every vector is exact and linear in corpus size. **Approximate nearest neighbour** indexes trade a small amount of recall for orders of magnitude less work: HNSW builds a navigable graph, IVF partitions into clusters and searches a few, and product quantisation compresses vectors to shrink memory.',
         },
         {
           kind: 'table',
@@ -231,7 +232,7 @@ def chunk_markdown(text: str, doc_id: str, max_chars: int = 2000) -> list[dict]:
         { kind: 'heading', text: 'Hybrid retrieval' },
         {
           kind: 'text',
-          body: 'Dense search finds paraphrases; lexical search finds exact rare tokens — error codes, SKUs, function names, surnames. Running both and fusing the rankings is strictly better than either. **Reciprocal rank fusion** is the standard method and needs no score calibration.',
+          body: 'Dense search finds paraphrases; lexical search finds exact rare tokens, error codes, SKUs, function names, surnames. Running both and fusing the rankings is strictly better than either. **Reciprocal rank fusion** is the standard method and needs no score calibration.',
         },
         {
           kind: 'code',
@@ -255,7 +256,7 @@ print(rrf([dense, lexical])[:3])
           kind: 'note',
           tone: 'info',
           title: 'Metadata filtering is a correctness feature',
-          body: 'Filtering by tenant, language, document version or access level is not an optimisation — it is how you stop one customer’s data appearing in another’s answer. Confirm your store applies filters *during* the search rather than after it, or a filtered query can come back empty despite matching documents existing.',
+          body: 'Filtering by tenant, language, document version or access level is not an optimisation. It is how you stop one customer’s data appearing in another’s answer. Confirm your store applies filters *during* the search rather than after it, or a filtered query can come back empty despite matching documents existing.',
         },
         {
           kind: 'quiz',
@@ -302,7 +303,7 @@ print(rrf([dense, lexical])[:3])
           head: ['', 'Bi-encoder (retrieval)', 'Cross-encoder (reranking)'],
           rows: [
             ['Input', 'Query and document separately', 'Query and document together'],
-            ['Precomputable', 'Yes — documents embedded once', 'No — one model pass per pair'],
+            ['Precomputable', 'Yes (documents embedded once', 'No) one model pass per pair'],
             ['Speed', 'Millions of vectors in milliseconds', 'Tens of candidates in ~100ms'],
             ['Accuracy', 'Good', 'Considerably better'],
             ['Role', 'Recall: get the right chunk into the top 50', 'Precision: get it into the top 3'],
@@ -317,9 +318,9 @@ print(rrf([dense, lexical])[:3])
           kind: 'list',
           items: [
             '**Label every chunk** with a stable id the model can cite: `[doc-42#3]`.',
-            '**Delimit clearly** so instructions and retrieved text cannot be confused — retrieved documents may contain text that looks like instructions.',
-            '**Order deliberately** — most relevant first; models attend unevenly to the middle of a long context.',
-            '**Deduplicate** — near-identical chunks waste budget and bias the answer by repetition.',
+            '**Delimit clearly** so instructions and retrieved text cannot be confused: retrieved documents may contain text that looks like instructions.',
+            '**Order deliberately**: most relevant first; models attend unevenly to the middle of a long context.',
+            '**Deduplicate**: near-identical chunks waste budget and bias the answer by repetition.',
             '**Require citations** and validate afterwards that every cited id was actually supplied.',
           ],
         },
@@ -336,7 +337,7 @@ print(rrf([dense, lexical])[:3])
             prompt: 'Why not rerank all 100,000 chunks with a cross-encoder?',
             options: [
               'Cross-encoders are less accurate at scale',
-              'It requires one model pass per query/document pair — far too slow',
+              'It requires one model pass per query/document pair: far too slow',
               'They cannot be batched',
               'They need labelled data',
             ],
@@ -379,7 +380,7 @@ print(rrf([dense, lexical])[:3])
         },
         {
           kind: 'text',
-          body: 'Build a small set of questions with the passages that should be retrieved for each, and measure **recall at k** — how often the right passage appears in the top k. This is the ceiling on the whole system: if the passage is not retrieved, no amount of prompt work will recover the answer. Recall at k is the first number to fix, and chunking, embedding choice and hybrid search are the levers that move it.',
+          body: 'Build a small set of questions with the passages that should be retrieved for each, and measure **recall at k**, how often the right passage appears in the top k. This is the ceiling on the whole system: if the passage is not retrieved, no amount of prompt work will recover the answer. Recall at k is the first number to fix, and chunking, embedding choice and hybrid search are the levers that move it.',
         },
         {
           kind: 'text',
@@ -391,7 +392,7 @@ print(rrf([dense, lexical])[:3])
         },
         {
           kind: 'text',
-          body: 'Two properties matter and they are distinct. **Faithfulness** asks whether every claim in the answer is supported by the retrieved context — an unfaithful answer is a hallucination even when it happens to be true. **Relevance** asks whether the answer addresses the question. A faithful answer that answers a different question is still a failure.',
+          body: 'Two properties matter and they are distinct. **Faithfulness** asks whether every claim in the answer is supported by the retrieved context. An unfaithful answer is a hallucination even when it happens to be true. **Relevance** asks whether the answer addresses the question. A faithful answer that answers a different question is still a failure.',
         },
         {
           kind: 'note',
@@ -443,7 +444,7 @@ print(recall_at_k(retrieved, gold, k=5), mrr(retrieved, gold))`,
           kind: 'note',
           tone: 'tip',
           title: 'Build the eval set from support tickets',
-          body: 'Fifty real questions with the document that answers each one is worth more than a synthetic thousand. Add every question the system got wrong in production — that set becomes your regression suite.',
+          body: 'Fifty real questions with the document that answers each one is worth more than a synthetic thousand. Add every question the system got wrong in production: that set becomes your regression suite.',
         },
         {
           kind: 'quiz',
@@ -451,8 +452,8 @@ print(recall_at_k(retrieved, gold, k=5), mrr(retrieved, gold))`,
             id: 'rageval-1',
             prompt: 'Recall@5 is 0.95 but answers are still wrong. Where is the problem?',
             options: [
-              'Retrieval — increase k',
-              'Generation or context construction — the right chunk is arriving and not being used',
+              'Retrieval: increase k',
+              'Generation or context construction. The right chunk is arriving and not being used',
               'The embedding model',
               'The chunk size',
             ],
@@ -476,7 +477,7 @@ print(recall_at_k(retrieved, gold, k=5), mrr(retrieved, gold))`,
       minutes: 9,
       summary:
         'Fixing retrieval on the query side: rewriting a follow-up into a standalone question, expanding vocabulary, HyDE, and when a graph beats a vector.',
-      why: 'Most RAG work happens on the document side — chunking, embedding, reranking — while the query is passed through untouched. Real queries are short, ambiguous and full of pronouns referring to the previous turn, and no amount of index tuning fixes a question the retriever cannot understand.',
+      why: 'Most RAG work happens on the document side (chunking, embedding, reranking) while the query is passed through untouched. Real queries are short, ambiguous and full of pronouns referring to the previous turn, and no amount of index tuning fixes a question the retriever cannot understand.',
       prerequisites: ['reranking-and-context', 'rag-evaluation'],
       outcomes: [
         'Rewrite a conversational follow-up into a self-contained query',
@@ -487,7 +488,7 @@ print(recall_at_k(retrieved, gold, k=5), mrr(retrieved, gold))`,
       blocks: [
         {
           kind: 'text',
-          body: 'Consider the second turn of a conversation: *"what about the free plan?"* Embedded on its own it retrieves nothing useful — it contains no subject. The document index is fine; the query is the problem.',
+          body: 'Consider the second turn of a conversation: *"what about the free plan?"* Embedded on its own it retrieves nothing useful. It contains no subject. The document index is fine; the query is the problem.',
         },
         {
           kind: 'table',
@@ -504,7 +505,7 @@ print(recall_at_k(retrieved, gold, k=5), mrr(retrieved, gold))`,
         {
           kind: 'code',
           lang: 'python',
-          caption: 'Rewriting, then expanding — both before the query is ever embedded',
+          caption: 'Rewriting, then expanding, both before the query is ever embedded',
           code: `REWRITE = """Rewrite the follow-up as a standalone question.
 Keep the user's wording where you can. Return only the question.
 
@@ -529,24 +530,24 @@ def prepare(question: str, history: list[str]) -> list[str]:
     return variants
 
 
-# Retrieve for every variant, then fuse the rankings — the same RRF used for
+# Retrieve for every variant, then fuse the rankings. The same RRF used for
 # hybrid search, so a chunk found by several variants rises.
 candidates = rrf([search(v) for v in prepare(question, history)])`,
         },
         { kind: 'heading', text: 'HyDE' },
         {
           kind: 'text',
-          body: 'Hypothetical Document Embeddings inverts the usual comparison. Rather than matching a short question against long passages — which are shaped very differently — it asks the model to *write* a plausible answer, then embeds that. A fabricated answer and a real passage look alike in embedding space, so similarity search works better. The invented facts never reach the reader; only the embedding is used.',
+          body: 'Hypothetical Document Embeddings inverts the usual comparison. Rather than matching a short question against long passages (which are shaped very differently) it asks the model to *write* a plausible answer, then embeds that. A fabricated answer and a real passage look alike in embedding space, so similarity search works better. The invented facts never reach the reader; only the embedding is used.',
         },
         { kind: 'heading', text: 'When a graph beats a vector' },
         {
           kind: 'text',
-          body: 'Vector search retrieves chunks that resemble the query. It cannot answer *"which suppliers are affected by the outage at the Pune site, and who owns those contracts?"* — that requires following relationships across documents, and no single chunk contains the answer.',
+          body: 'Vector search retrieves chunks that resemble the query. It cannot answer *"which suppliers are affected by the outage at the Pune site, and who owns those contracts?"*: that requires following relationships across documents, and no single chunk contains the answer.',
         },
         {
           kind: 'list',
           items: [
-            '**GraphRAG** extracts entities and relationships into a graph, then traverses it to assemble context — optionally summarising whole communities of related nodes.',
+            '**GraphRAG** extracts entities and relationships into a graph, then traverses it to assemble context: optionally summarising whole communities of related nodes.',
             '**It suits** multi-hop questions, "how does X connect to Y", and corpora where the answer is spread across many documents.',
             '**It costs** an extraction pass over the corpus, a graph to keep current, and considerably more engineering than an index.',
             '**Try the cheap things first.** Rewriting plus hybrid retrieval plus reranking resolves most complaints. Reach for a graph when your failures are genuinely relational, not merely hard.',
@@ -571,7 +572,7 @@ candidates = rrf([search(v) for v in prepare(question, history)])`,
             ],
             answer: 1,
             explanation:
-              'A follow-up like "what about the free plan?" has no subject to embed. The index is fine — the query needs the context of the conversation folded into it before retrieval.',
+              'A follow-up like "what about the free plan?" has no subject to embed. The index is fine. The query needs the context of the conversation folded into it before retrieval.',
           },
         },
       ],

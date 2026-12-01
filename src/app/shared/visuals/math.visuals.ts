@@ -147,7 +147,7 @@ export class GradientDescentVisual {
 
   protected readonly verdict = computed(() => {
     const lr = this.rate();
-    if (lr > 1) return 'diverging — every step overshoots further';
+    if (lr > 1) return 'diverging: every step overshoots further';
     if (lr > 0.85) return 'oscillating across the minimum';
     if (lr < 0.08) return 'stable but slow';
     return 'converging';
@@ -187,7 +187,7 @@ const ACTIVATIONS = [
       const s = 1 / (1 + Math.exp(-x));
       return s * (1 - s);
     },
-    note: 'Range (0,1). Derivative peaks at 0.25 and vanishes at the tails — output layers only.',
+    note: 'Range (0,1). Derivative peaks at 0.25 and vanishes at the tails: output layers only.',
   },
   {
     id: 'tanh',
@@ -333,8 +333,8 @@ export class BiasVarianceVisual {
 
   protected readonly verdict = computed(() => {
     const c = this.capacity();
-    if (c <= 4) return 'underfitting — bias dominates';
-    if (c >= 14) return 'overfitting — variance dominates';
+    if (c <= 4) return 'underfitting: bias dominates';
+    if (c >= 14) return 'overfitting: variance dominates';
     return 'near the sweet spot';
   });
 

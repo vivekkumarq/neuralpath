@@ -251,7 +251,7 @@ export class ConfusionMatrixVisual {
     const recall = safe(tp, positives);
     const precision = safe(tp, tp + fp);
 
-    if (positives === 0) return 'No actual positives at all — recall is undefined and accuracy is meaningless.';
+    if (positives === 0) return 'No actual positives at all: recall is undefined and accuracy is meaningless.';
     if (tp === 0) return `This model finds nothing, and still scores ${fmt(accuracy)} accuracy. That is the imbalance trap in one number.`;
     if (positives / total < 0.05 && accuracy > 0.9 && recall < 0.6)
       return `Accuracy ${fmt(accuracy)} looks strong, but recall is only ${fmt(recall)} — on rare positives, accuracy measures the base rate rather than the model.`;

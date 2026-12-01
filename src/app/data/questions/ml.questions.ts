@@ -58,7 +58,7 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'scenario',
     answer:
-      'Change the metric first — precision, recall, PR-AUC instead of accuracy. Then class weights in the loss, threshold tuning on a validation set, and resampling (SMOTE or undersampling) if needed. Reframing as ranking or anomaly detection is sometimes better than classification.',
+      'Change the metric first: precision, recall, PR-AUC instead of accuracy. Then class weights in the loss, threshold tuning on a validation set, and resampling (SMOTE or undersampling) if needed. Reframing as ranking or anomaly detection is sometimes better than classification.',
     mistake: 'Oversampling before the split, which duplicates the same rows into train and validation and inflates the score.',
     followUps: ['Why is PR-AUC preferred over ROC-AUC here?', 'What does SMOTE actually do?'],
   },
@@ -81,7 +81,7 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'conceptual',
     answer:
-      'Elbow curve on within-cluster sum of squares, silhouette score across candidate k values, and — decisively — whether the resulting clusters mean something to a domain expert.',
+      'Elbow curve on within-cluster sum of squares, silhouette score across candidate k values, and, decisively, whether the resulting clusters mean something to a domain expert.',
     mistake: 'Treating the elbow as objective. It is frequently ambiguous, which is why silhouette and interpretability matter.',
     followUps: ['When would DBSCAN be better?', 'Why scale features before k-means?'],
   },
@@ -92,7 +92,7 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'conceptual',
     answer:
-      'A discriminative model learns P(y | x) — the boundary. A generative model learns P(x, y), so it can also sample new data. Logistic regression is discriminative; Naive Bayes and language models are generative.',
+      'A discriminative model learns P(y | x). The boundary. A generative model learns P(x, y), so it can also sample new data. Logistic regression is discriminative; Naive Bayes and language models are generative.',
     followUps: ['Why does Naive Bayes work well with little data?', 'Is an LLM generative or discriminative?'],
   },
   {
@@ -102,7 +102,7 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'beginner',
     kind: 'scenario',
     answer:
-      'Spam filtering favours precision — a legitimate email in the spam folder is worse than a spam message in the inbox. Screening favours recall — a missed diagnosis is far costlier than an extra follow-up test.',
+      'Spam filtering favours precision: a legitimate email in the spam folder is worse than a spam message in the inbox. Screening favours recall. A missed diagnosis is far costlier than an extra follow-up test.',
     explanation: 'The metric follows the asymmetry of the two error costs, which is a business question, not a modelling one.',
     followUps: ['How would you set the threshold in each case?', 'What is F-beta for?'],
   },
@@ -167,7 +167,7 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'conceptual',
     answer:
-      'Batch norm normalises each feature across the batch, so it depends on batch size and needs running statistics at inference. Layer norm normalises across features within each example, so it is batch independent — which is why transformers use it.',
+      'Batch norm normalises each feature across the batch, so it depends on batch size and needs running statistics at inference. Layer norm normalises across features within each example, so it is batch independent, which is why transformers use it.',
     followUps: ['What breaks with batch norm at batch size 1?', 'What is pre-norm versus post-norm?'],
   },
   {
@@ -177,7 +177,7 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'debugging',
     answer:
-      'Dropout stays active and batch norm keeps using batch statistics, so predictions are noisy, batch-size dependent and worse than they should be — with no error raised.',
+      'Dropout stays active and batch norm keeps using batch statistics, so predictions are noisy, batch-size dependent and worse than they should be, with no error raised.',
     followUps: ['What does `torch.no_grad()` do differently?', 'How would you detect this in production?'],
   },
   {

@@ -69,6 +69,7 @@ export type Block =
   | { kind: 'table'; head: string[]; rows: string[][]; caption?: string }
   | { kind: 'math'; expr: string; note?: string }
   | { kind: 'visual'; id: VisualId; caption?: string }
+  | { kind: 'flow'; id: string }
   | { kind: 'quiz'; quiz: Quiz };
 
 export interface ResourceLink {

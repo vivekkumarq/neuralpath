@@ -77,7 +77,7 @@ export const routes: Routes = [
     loadComponent: () => import('./features/interview/interview-page').then((m) => m.InterviewPage),
     data: {
       description:
-        'AI/ML interview questions with answers, explanations, common mistakes and follow-ups — ' +
+        'AI/ML interview questions with answers, explanations, common mistakes and follow-ups: ' +
         'across Python, statistics, machine learning, deep learning, transformers, LLMs, RAG, ' +
         'agents, MLOps and system design.',
     },
@@ -109,7 +109,7 @@ export const routes: Routes = [
     data: {
       description:
         'What is worth learning in AI right now: core skills, emerging skills, tools, frameworks, ' +
-        'research directions and production practices — each dated and sourced.',
+        'research directions and production practices, each dated and sourced.',
     },
   },
   {

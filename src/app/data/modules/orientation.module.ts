@@ -6,7 +6,7 @@ export const orientationModule: Module = {
   short: 'Start Here',
   stage: 0,
   level: 'beginner',
-  tagline: 'No code, no mathematics — just what these words mean and what the machines can do.',
+  tagline: 'No code, no mathematics, just what these words mean and what the machines can do.',
   description:
     'Everything after this stage assumes you know roughly what machine learning is and why ' +
     'anyone bothers. This stage assumes nothing at all. If the words AI, machine learning, deep ' +
@@ -49,7 +49,7 @@ export const orientationModule: Module = {
             ],
             [
               '**Deep learning**',
-              'A part of machine learning that uses neural networks with many layers. Good at messy input — images, audio, language.',
+              'A part of machine learning that uses neural networks with many layers. Good at messy input: images, audio, language.',
               'Face unlock on a phone',
             ],
             [
@@ -63,7 +63,7 @@ export const orientationModule: Module = {
           kind: 'note',
           tone: 'info',
           title: 'So what is a "model"?',
-          body: 'A model is the thing that comes out of the learning process — a file full of numbers that turns an input into an output. That is genuinely all it is. "Training a model" means adjusting those numbers until the outputs are good. "Running a model" means feeding it a new input and reading the output.',
+          body: 'A model is the thing that comes out of the learning process. A file full of numbers that turns an input into an output. That is genuinely all it is. "Training a model" means adjusting those numbers until the outputs are good. "Running a model" means feeding it a new input and reading the output.',
         },
         { kind: 'heading', text: 'The one real difference from ordinary software' },
         {
@@ -72,13 +72,13 @@ export const orientationModule: Module = {
         },
         {
           kind: 'text',
-          body: 'In machine learning, nobody writes that rule. You show the computer a large pile of emails already labelled spam or not spam, and it finds the patterns itself. Those patterns are usually too subtle and too numerous for a person to have written down — which is the entire point, and also why a model can be wrong in ways nobody can fully explain.',
+          body: 'In machine learning, nobody writes that rule. You show the computer a large pile of emails already labelled spam or not spam, and it finds the patterns itself. Those patterns are usually too subtle and too numerous for a person to have written down, which is the entire point, and also why a model can be wrong in ways nobody can fully explain.',
         },
         {
           kind: 'note',
           tone: 'warn',
           title: 'What these systems cannot do',
-          body: 'They do not understand anything the way a person does, they have no goals of their own, and they are confidently wrong on a regular basis. A language model produces text that *looks like* correct text — which is usually the same thing, and sometimes is not. Keeping that distinction in mind is most of what separates a careful engineer from a disappointed one.',
+          body: 'They do not understand anything the way a person does, they have no goals of their own, and they are confidently wrong on a regular basis. A language model produces text that *looks like* correct text, which is usually the same thing, and sometimes is not. Keeping that distinction in mind is most of what separates a careful engineer from a disappointed one.',
         },
         {
           kind: 'quiz',
@@ -110,7 +110,7 @@ export const orientationModule: Module = {
       level: 'beginner',
       minutes: 8,
       summary:
-        'Examples in, pattern out, prediction on something new — the whole idea, without a single equation.',
+        'Examples in, pattern out, prediction on something new. The whole idea, without a single equation.',
       why: 'Every technique in this curriculum is a variation on one loop: guess, measure how wrong the guess was, adjust, repeat. Seeing that loop once, in plain language, makes everything later feel like detail rather than magic.',
       prerequisites: ['what-is-ai'],
       outcomes: [
@@ -120,6 +120,7 @@ export const orientationModule: Module = {
       ],
       tags: ['basics', 'training', 'intuition'],
       blocks: [
+        { kind: 'flow', id: 'how-machines-learn' },
         {
           kind: 'text',
           body: 'Suppose you want to predict the price of a flat from its size. You have a list of flats that have already sold: size, and what it sold for. That list is your **training data**.',
@@ -129,11 +130,11 @@ export const orientationModule: Module = {
           items: [
             {
               title: 'Guess',
-              body: 'The computer starts with a rule pulled out of thin air — say, "price = size x 100". It is almost certainly wrong.',
+              body: 'The computer starts with a rule pulled out of thin air, say, "price = size x 100". It is almost certainly wrong.',
             },
             {
               title: 'Measure the error',
-              body: 'It applies that rule to every flat in the list and compares the guess with the real price. The total gap is the **loss** — one number saying how wrong the rule is overall.',
+              body: 'It applies that rule to every flat in the list and compares the guess with the real price. The total gap is the **loss**: one number saying how wrong the rule is overall.',
             },
             {
               title: 'Adjust',
@@ -149,7 +150,7 @@ export const orientationModule: Module = {
             },
           ],
         },
-        { kind: 'visual', id: 'gradient-descent', caption: 'That loop, drawn. The ball rolls downhill towards the least-wrong rule — press play and move the step size.' },
+        { kind: 'visual', id: 'gradient-descent', caption: 'That loop, drawn. The ball rolls downhill towards the least-wrong rule: press play and move the step size.' },
         {
           kind: 'text',
           body: 'Real models do this with millions of numbers instead of one, and the inputs can be pixels or words rather than a single size. The loop does not change. When you later read about gradient descent, loss functions and backpropagation, they are the precise machinery of these five steps.',
@@ -157,7 +158,7 @@ export const orientationModule: Module = {
         { kind: 'heading', text: 'Why a perfect score can mean nothing' },
         {
           kind: 'text',
-          body: 'A model could memorise every flat in your list and score perfectly on it, while being useless on a flat it has not seen — the same way memorising past exam answers does not mean you understand the subject. This is called **overfitting**, and guarding against it is why you always hold some examples back and test on those instead.',
+          body: 'A model could memorise every flat in your list and score perfectly on it, while being useless on a flat it has not seen. The same way memorising past exam answers does not mean you understand the subject. This is called **overfitting**, and guarding against it is why you always hold some examples back and test on those instead.',
         },
         {
           kind: 'note',
@@ -178,12 +179,12 @@ export const orientationModule: Module = {
             ],
             answer: 1,
             explanation:
-              'That is overfitting. More training makes it worse, not better. The fixes are more varied examples, a simpler model, or stopping the training earlier — all covered later in the curriculum.',
+              'That is overfitting. More training makes it worse, not better. The fixes are more varied examples, a simpler model, or stopping the training earlier, all covered later in the curriculum.',
           },
         },
       ],
       resources: [
-        { label: '3Blue1Brown — but what is a neural network?', url: 'https://www.3blue1brown.com/topics/neural-networks', kind: 'video' },
+        { label: '3Blue1Brown, but what is a neural network?', url: 'https://www.3blue1brown.com/topics/neural-networks', kind: 'video' },
         { label: 'Google Machine Learning Crash Course', url: 'https://developers.google.com/machine-learning/crash-course', kind: 'course' },
       ],
       related: ['what-is-ai', 'ml-fundamentals'],
@@ -212,7 +213,7 @@ export const orientationModule: Module = {
         },
         {
           kind: 'text',
-          body: 'Nearly every deployed system is one of a small number of shapes. **Classification** picks a label — spam or not, which category, which language. **Regression** predicts a number — delivery time, price, demand. **Ranking** orders a list — search results, a feed, recommendations. **Detection** finds things inside something larger — a face in a photo, a defect on a production line. **Generation** produces new content. If you can state your problem as one of those, there is a well-trodden path; if you cannot, that is a signal worth taking seriously.',
+          body: 'Nearly every deployed system is one of a small number of shapes. **Classification** picks a label: spam or not, which category, which language. **Regression** predicts a number: delivery time, price, demand. **Ranking** orders a list: search results, a feed, recommendations. **Detection** finds things inside something larger. A face in a photo, a defect on a production line. **Generation** produces new content. If you can state your problem as one of those, there is a well-trodden path; if you cannot, that is a signal worth taking seriously.',
         },
         {
           kind: 'heading',
@@ -226,7 +227,7 @@ export const orientationModule: Module = {
           kind: 'note',
           tone: 'tip',
           title: 'The question that saves the most time',
-          body: 'What decision changes because of this prediction? If nobody can answer, the project has no value regardless of accuracy — a dashboard nobody acts on is a cost centre. This one question kills more bad projects earlier than any technical review.',
+          body: 'What decision changes because of this prediction? If nobody can answer, the project has no value regardless of accuracy. A dashboard nobody acts on is a cost centre. This one question kills more bad projects earlier than any technical review.',
         },
         {
           kind: 'heading',
@@ -234,7 +235,7 @@ export const orientationModule: Module = {
         },
         {
           kind: 'text',
-          body: 'Problems with a known rule — tax calculation, VAT, a business policy — should be coded, not learned; a learned approximation of a rule you already have is strictly worse. Problems with no examples cannot be trained. Problems where a wrong answer is unacceptable and unreviewable need a different design, because the error rate is never zero. And problems where you could not explain a decision to the person affected may be legally unusable regardless of accuracy.',
+          body: 'Problems with a known rule (tax calculation, VAT, a business policy) should be coded, not learned; a learned approximation of a rule you already have is strictly worse. Problems with no examples cannot be trained. Problems where a wrong answer is unacceptable and unreviewable need a different design, because the error rate is never zero. And problems where you could not explain a decision to the person affected may be legally unusable regardless of accuracy.',
         },
         {
           kind: 'table',
@@ -258,11 +259,11 @@ export const orientationModule: Module = {
         {
           kind: 'list',
           items: [
-            '**Data scientist** — investigates, runs experiments, and answers questions with data. Heaviest on statistics.',
-            '**ML engineer** — takes models into production and keeps them working. Software engineering plus ML depth.',
-            '**AI engineer** — builds products on top of existing models, with APIs, retrieval and agents. The widest door for someone who can already code.',
-            '**LLM engineer** — adapts and serves language models: fine-tuning, quantisation, inference cost.',
-            '**Data engineer / ML platform engineer** — builds the pipelines and infrastructure everyone else depends on.',
+            '**Data scientist**: investigates, runs experiments, and answers questions with data. Heaviest on statistics.',
+            '**ML engineer**: takes models into production and keeps them working. Software engineering plus ML depth.',
+            '**AI engineer**: builds products on top of existing models, with APIs, retrieval and agents. The widest door for someone who can already code.',
+            '**LLM engineer**: adapts and serves language models: fine-tuning, quantisation, inference cost.',
+            '**Data engineer / ML platform engineer**: builds the pipelines and infrastructure everyone else depends on.',
           ],
         },
         {

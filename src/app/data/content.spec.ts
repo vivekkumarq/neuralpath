@@ -6,6 +6,8 @@ import { PROJECTS } from './projects';
 import { RESOURCES } from './resources';
 import { CURRENT_ITEMS, PATH_PROFILES } from './now';
 import { Quiz } from '../core/models/content.models';
+import { FLOWS } from './flows';
+import { Flow } from '../shared/visuals/flow-engine';
 
 /**
  * Content integrity.
@@ -105,6 +107,27 @@ describe('curriculum', () => {
       for (const block of topic.blocks) {
         if (block.kind === 'visual') expect(KNOWN_VISUALS, topic.slug).toContain(block.id);
       }
+    }
+  });
+
+  it('has walkthroughs that parse, fit a phone, and are all used', () => {
+    const used = new Set<string>();
+    for (const topic of allTopics()) {
+      for (const block of topic.blocks) {
+        if (block.kind !== 'flow') continue;
+        expect(Object.keys(FLOWS), topic.slug).toContain(block.id);
+        used.add(block.id);
+      }
+    }
+    for (const [id, def] of Object.entries(FLOWS)) {
+      expect(used.has(id), `${id} is never placed in a topic`).toBe(true);
+      const nodes = Object.values(Flow.parse(def).nodes) as { id: string; x: number; y: number }[];
+      nodes.forEach((a, i) =>
+        nodes.slice(i + 1).forEach((b) => {
+          const apart = Math.abs(a.x - b.x) >= 30 || Math.abs(a.y - b.y) >= 40;
+          expect(apart, `${id}: ${a.id} and ${b.id} overlap on a phone`).toBe(true);
+        }),
+      );
     }
   });
 

@@ -6,7 +6,7 @@ export const mathematicsModule: Module = {
   short: 'Mathematics',
   stage: 2,
   level: 'beginner',
-  tagline: 'Linear algebra, probability and calculus — only the parts models are built from.',
+  tagline: 'Linear algebra, probability and calculus, only the parts models are built from.',
   description:
     'You do not need a mathematics degree to do machine learning, and you cannot debug a model ' +
     'without the intuition. This stage covers the three areas that actually appear in model code: ' +
@@ -19,7 +19,7 @@ export const mathematicsModule: Module = {
       level: 'beginner',
       minutes: 9,
       summary: 'Data as vectors, transformations as matrices, and the shape rules that govern every layer.',
-      why: 'A model does not see text or pixels. It sees arrays of numbers. Linear algebra is the language for describing those arrays and the transformations applied to them — which is why nearly every error message you will get is about shapes.',
+      why: 'A model does not see text or pixels. It sees arrays of numbers. Linear algebra is the language for describing those arrays and the transformations applied to them, which is why nearly every error message you will get is about shapes.',
       prerequisites: ['python-for-ml'],
       outcomes: [
         'Read a tensor shape and know what each dimension means',
@@ -30,7 +30,7 @@ export const mathematicsModule: Module = {
       blocks: [
         {
           kind: 'text',
-          body: 'A **vector** is an ordered list of numbers describing one thing: a house as `[bedrooms, area, age]`, a word as a 768-number embedding. A **matrix** is a stack of vectors — a dataset of 1,000 houses with 3 features is a 1000x3 matrix.',
+          body: 'A **vector** is an ordered list of numbers describing one thing: a house as `[bedrooms, area, age]`, a word as a 768-number embedding. A **matrix** is a stack of vectors. A dataset of 1,000 houses with 3 features is a 1000x3 matrix.',
         },
         {
           kind: 'math',
@@ -62,8 +62,8 @@ def cosine(a: np.ndarray, b: np.ndarray) -> float:
     return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))
 
 
-print(round(cosine(king, queen), 3))   # 0.999  — near-identical direction
-print(round(cosine(king, laptop), 3))  # 0.253  — unrelated`,
+print(round(cosine(king, queen), 3))   # 0.999: near-identical direction
+print(round(cosine(king, laptop), 3))  # 0.253: unrelated`,
         },
         {
           kind: 'text',
@@ -88,7 +88,7 @@ print(round(cosine(king, laptop), 3))  # 0.253  — unrelated`,
         },
       ],
       resources: [
-        { label: '3Blue1Brown — Essence of Linear Algebra', url: 'https://www.3blue1brown.com/topics/linear-algebra', kind: 'video' },
+        { label: '3Blue1Brown, Essence of Linear Algebra', url: 'https://www.3blue1brown.com/topics/linear-algebra', kind: 'video' },
         { label: 'NumPy linear algebra reference', url: 'https://numpy.org/doc/stable/reference/routines.linalg.html', kind: 'docs' },
       ],
       related: ['numpy-arrays', 'embeddings-explained'],
@@ -99,7 +99,7 @@ print(round(cosine(king, laptop), 3))  # 0.253  — unrelated`,
       module: 'mathematics',
       level: 'beginner',
       minutes: 10,
-      summary: 'Distributions, expectation, variance, conditional probability and Bayes — the vocabulary of uncertainty.',
+      summary: 'Distributions, expectation, variance, conditional probability and Bayes. The vocabulary of uncertainty.',
       why: 'Every model output is a claim under uncertainty. Probability is how you state that claim precisely, and statistics is how you decide whether a measured improvement is real or noise.',
       prerequisites: ['vectors-and-matrices'],
       outcomes: [
@@ -157,7 +157,7 @@ print(f"{posterior:.1%}")  # 1.9%`,
             prompt: 'A model is 99.9% accurate at detecting fraud, where 0.1% of transactions are fraudulent. What does that tell you?',
             options: [
               'The model is excellent',
-              'Almost nothing — predicting "not fraud" every time also scores 99.9%',
+              'Almost nothing: predicting "not fraud" every time also scores 99.9%',
               'The dataset is too small',
               'It will have high recall',
             ],
@@ -168,7 +168,7 @@ print(f"{posterior:.1%}")  # 1.9%`,
         },
       ],
       resources: [
-        { label: 'Seeing Theory — visual probability', url: 'https://seeing-theory.brown.edu/', kind: 'course' },
+        { label: 'Seeing Theory, visual probability', url: 'https://seeing-theory.brown.edu/', kind: 'course' },
         { label: 'SciPy statistics reference', url: 'https://docs.scipy.org/doc/scipy/reference/stats.html', kind: 'docs' },
       ],
       related: ['classification-metrics', 'svm-knn-and-naive-bayes'],
@@ -189,9 +189,10 @@ print(f"{posterior:.1%}")  # 1.9%`,
       ],
       tags: ['calculus', 'gradients', 'optimisation'],
       blocks: [
+        { kind: 'flow', id: 'calculus-and-gradients' },
         {
           kind: 'text',
-          body: 'A derivative answers: if I nudge this input slightly, how much does the output move? For a function of many parameters, collect one partial derivative per parameter and you have the **gradient** — a vector pointing in the direction of steepest increase.',
+          body: 'A derivative answers: if I nudge this input slightly, how much does the output move? For a function of many parameters, collect one partial derivative per parameter and you have the **gradient**. A vector pointing in the direction of steepest increase.',
         },
         {
           kind: 'math',
@@ -255,7 +256,7 @@ for step in range(5):
         },
       ],
       resources: [
-        { label: '3Blue1Brown — Essence of Calculus', url: 'https://www.3blue1brown.com/topics/calculus', kind: 'video' },
+        { label: '3Blue1Brown, Essence of Calculus', url: 'https://www.3blue1brown.com/topics/calculus', kind: 'video' },
         { label: 'PyTorch autograd guide', url: 'https://docs.pytorch.org/docs/stable/notes/autograd.html', kind: 'docs' },
       ],
       related: ['backpropagation', 'optimisers-and-schedules'],

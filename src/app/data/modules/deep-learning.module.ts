@@ -10,7 +10,7 @@ export const deepLearningModule: Module = {
   description:
     'Deep learning is the same supervised setup as classical ML with a much more flexible model ' +
     'class and gradient descent doing the work. This stage builds the network from its smallest ' +
-    'part and covers the practical decisions — activation, optimiser, batch size, regularisation — ' +
+    'part and covers the practical decisions: activation, optimiser, batch size, regularisation, ' +
     'that determine whether training works.',
   topics: [
     {
@@ -19,7 +19,7 @@ export const deepLearningModule: Module = {
       module: 'deep-learning',
       level: 'intermediate',
       minutes: 10,
-      summary: 'A neuron, a layer, a forward pass — and why depth buys representational power.',
+      summary: 'A neuron, a layer, a forward pass, and why depth buys representational power.',
       why: 'Every architecture that follows, including transformers, is built from this one component. Understanding the forward pass makes the rest reading comprehension rather than memorisation.',
       prerequisites: ['vectors-and-matrices', 'calculus-and-gradients', 'ml-fundamentals'],
       outcomes: [
@@ -37,13 +37,13 @@ export const deepLearningModule: Module = {
         {
           kind: 'math',
           expr: 'h = σ(W·x + b)',
-          note: 'For a layer with 128 inputs and 64 units, W is 64x128 and b is 64 — 8,256 parameters.',
+          note: 'For a layer with 128 inputs and 64 units, W is 64x128 and b is 64, 8,256 parameters.',
         },
         {
           kind: 'note',
           tone: 'info',
           title: 'Why the non-linearity is not optional',
-          body: 'Compose two linear layers and you get another linear function — depth without activations adds parameters and no expressive power. The activation is what lets a network approximate curved decision boundaries.',
+          body: 'Compose two linear layers and you get another linear function, depth without activations adds parameters and no expressive power. The activation is what lets a network approximate curved decision boundaries.',
         },
         { kind: 'visual', id: 'neural-net', caption: 'A small network: hover a layer to see its shape and parameter count.' },
         {
@@ -86,7 +86,7 @@ print(hidden.shape, probs.round(3).ravel()[:4])`,
         },
       ],
       resources: [
-        { label: '3Blue1Brown — Neural Networks', url: 'https://www.3blue1brown.com/topics/neural-networks', kind: 'video' },
+        { label: '3Blue1Brown, Neural Networks', url: 'https://www.3blue1brown.com/topics/neural-networks', kind: 'video' },
         { label: 'PyTorch nn.Module guide', url: 'https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html', kind: 'docs' },
       ],
       related: ['activation-functions', 'backpropagation'],
@@ -97,7 +97,7 @@ print(hidden.shape, probs.round(3).ravel()[:4])`,
       module: 'deep-learning',
       level: 'intermediate',
       minutes: 7,
-      summary: 'Sigmoid, tanh, ReLU, Leaky ReLU, GELU and softmax — what each does to the gradient.',
+      summary: 'Sigmoid, tanh, ReLU, Leaky ReLU, GELU and softmax, what each does to the gradient.',
       why: 'Activation choice decides whether gradients survive the trip back through a deep network. It is the difference between a model that trains and one that stalls at random-guess accuracy.',
       prerequisites: ['neural-network-basics'],
       outcomes: [
@@ -116,14 +116,14 @@ print(hidden.shape, probs.round(3).ravel()[:4])`,
             ['Tanh', '(-1, 1)', 'Saturates, but zero-centred', 'Older RNNs; gates'],
             ['ReLU', '[0, ∞)', 'Dead units (gradient exactly 0 below zero)', 'Default hidden activation'],
             ['Leaky ReLU', '(-∞, ∞)', 'One more hyperparameter', 'When ReLU units die'],
-            ['GELU', '(-∞, ∞)', 'Slightly costlier', 'Transformers — the modern default'],
+            ['GELU', '(-∞, ∞)', 'Slightly costlier', 'Transformers. The modern default'],
             ['Softmax', '(0, 1), sums to 1', 'Not for hidden layers', 'Multi-class output layer'],
           ],
         },
         { kind: 'heading', text: 'Vanishing gradients, concretely' },
         {
           kind: 'text',
-          body: 'The derivative of sigmoid peaks at 0.25. Backpropagation multiplies these derivatives layer by layer, so ten sigmoid layers scale the gradient by at most 0.25¹⁰ ≈ 0.000001. The early layers receive essentially nothing and stop learning. ReLU has derivative 1 for positive inputs, so the signal passes through undamped — which is the main reason deep networks became trainable.',
+          body: 'The derivative of sigmoid peaks at 0.25. Backpropagation multiplies these derivatives layer by layer, so ten sigmoid layers scale the gradient by at most 0.25¹⁰ ≈ 0.000001. The early layers receive essentially nothing and stop learning. ReLU has derivative 1 for positive inputs, so the signal passes through undamped, which is the main reason deep networks became trainable.',
         },
         {
           kind: 'code',
@@ -141,7 +141,7 @@ def softmax(logits: np.ndarray) -> np.ndarray:
 
 
 print(softmax(np.array([2.0, 1.0, 0.1])).round(3))   # [0.659 0.242 0.099]
-print(softmax(np.array([1000.0, 999.0])).round(3))   # [0.731 0.269] — no overflow`,
+print(softmax(np.array([1000.0, 999.0])).round(3))   # [0.731 0.269]. No overflow`,
         },
         {
           kind: 'note',
@@ -178,7 +178,7 @@ print(softmax(np.array([1000.0, 999.0])).round(3))   # [0.731 0.269] — no over
       module: 'deep-learning',
       level: 'advanced',
       minutes: 11,
-      summary: 'The chain rule applied backwards through a computation graph — how credit is assigned.',
+      summary: 'The chain rule applied backwards through a computation graph, how credit is assigned.',
       why: 'Backpropagation is the algorithm that makes training deep models feasible. Without it you are guessing at the cause of every training failure.',
       prerequisites: ['calculus-and-gradients', 'activation-functions'],
       outcomes: [
@@ -188,6 +188,7 @@ print(softmax(np.array([1000.0, 999.0])).round(3))   # [0.731 0.269] — no over
       ],
       tags: ['backpropagation', 'gradients', 'autograd'],
       blocks: [
+        { kind: 'flow', id: 'backpropagation' },
 
         {
           kind: 'text',
@@ -208,7 +209,7 @@ print(softmax(np.array([1000.0, 999.0])).round(3))   # [0.731 0.269] — no over
         },
         {
           kind: 'text',
-          body: 'Those local derivatives usually depend on the values the layer saw on the way forward. The gradient through a ReLU, for example, is 1 where the input was positive and 0 where it was not — so you cannot compute it without knowing what the input was. This is why training needs far more memory than inference: every intermediate activation is held until the backward pass consumes it. It is also why batch size is the first thing to cut when training runs out of memory.',
+          body: 'Those local derivatives usually depend on the values the layer saw on the way forward. The gradient through a ReLU, for example, is 1 where the input was positive and 0 where it was not, so you cannot compute it without knowing what the input was. This is why training needs far more memory than inference: every intermediate activation is held until the backward pass consumes it. It is also why batch size is the first thing to cut when training runs out of memory.',
         },
         {
           kind: 'heading',
@@ -216,7 +217,7 @@ print(softmax(np.array([1000.0, 999.0])).round(3))   # [0.731 0.269] — no over
         },
         {
           kind: 'text',
-          body: 'Because the gradient is a *product* of many terms, long chains misbehave. If the terms are consistently below one, the product shrinks towards zero and early layers stop learning — the **vanishing gradient**. If they are above one, it explodes and training diverges into NaN. Nearly every architectural device you will meet exists to manage this: ReLU over sigmoid, residual connections, normalisation layers, careful initialisation, and gradient clipping.',
+          body: 'Because the gradient is a *product* of many terms, long chains misbehave. If the terms are consistently below one, the product shrinks towards zero and early layers stop learning. The **vanishing gradient**. If they are above one, it explodes and training diverges into NaN. Nearly every architectural device you will meet exists to manage this: ReLU over sigmoid, residual connections, normalisation layers, careful initialisation, and gradient clipping.',
         },
         {
           kind: 'note',
@@ -227,9 +228,9 @@ print(softmax(np.array([1000.0, 999.0])).round(3))   # [0.731 0.269] — no over
         {
           kind: 'steps',
           items: [
-            { title: 'Forward pass', body: 'Compute the prediction, caching every intermediate value. Those caches are what make backprop cheap — and what makes activations use memory.' },
+            { title: 'Forward pass', body: 'Compute the prediction, caching every intermediate value. Those caches are what make backprop cheap, and what makes activations use memory.' },
             { title: 'Loss', body: 'Reduce prediction and target to a single number.' },
-            { title: 'Backward pass', body: 'Walk the graph in reverse, multiplying local derivatives by the gradient flowing in — the chain rule, applied once per node.' },
+            { title: 'Backward pass', body: 'Walk the graph in reverse, multiplying local derivatives by the gradient flowing in. The chain rule, applied once per node.' },
             { title: 'Update', body: 'The optimiser steps each parameter against its gradient. Then zero the gradients, or the next batch adds to them.' },
           ],
         },
@@ -275,7 +276,7 @@ print(round(float(loss), 4), dW.ravel().round(4))   # 0.4741 [-0.3814 -0.7629]`,
           kind: 'note',
           tone: 'tip',
           title: 'Residual connections are a gradient highway',
-          body: 'A skip connection `y = x + f(x)` gives the gradient a path that passes straight through, unmultiplied. That is why networks with hundreds of layers — and every transformer — train at all.',
+          body: 'A skip connection `y = x + f(x)` gives the gradient a path that passes straight through, unmultiplied. That is why networks with hundreds of layers, and every transformer, train at all.',
         },
         {
           kind: 'quiz',
@@ -290,13 +291,13 @@ print(round(float(loss), 4), dW.ravel().round(4))   # 0.4741 [-0.3814 -0.7629]`,
             ],
             answer: 1,
             explanation:
-              'Accumulation is deliberate — it enables gradient accumulation across micro-batches. Forgetting `optimizer.zero_grad()` silently sums gradients from every batch so far, and training degrades without an error.',
+              'Accumulation is deliberate. It enables gradient accumulation across micro-batches. Forgetting `optimizer.zero_grad()` silently sums gradients from every batch so far, and training degrades without an error.',
           },
         },
       ],
       resources: [
         { label: 'PyTorch autograd mechanics', url: 'https://docs.pytorch.org/docs/stable/notes/autograd.html', kind: 'docs' },
-        { label: 'Karpathy — micrograd', url: 'https://github.com/karpathy/micrograd', kind: 'repo' },
+        { label: 'Karpathy, micrograd', url: 'https://github.com/karpathy/micrograd', kind: 'repo' },
       ],
       related: ['optimisers-and-schedules', 'neural-network-basics'],
     },
@@ -335,10 +336,10 @@ print(round(float(loss), 4), dW.ravel().round(4))   # 0.4741 [-0.3814 -0.7629]`,
         {
           kind: 'list',
           items: [
-            '**Warmup** — ramp up over the first few hundred steps so early, unreliable gradients do not wreck the initialisation. Essential for transformers.',
-            '**Cosine decay** — smoothly anneal to near zero. The common modern default.',
-            '**Step decay** — cut by 10x at fixed milestones. Simple, still effective.',
-            '**Reduce on plateau** — drop when validation stops improving. Good when you cannot predict the run length.',
+            '**Warmup**: ramp up over the first few hundred steps so early, unreliable gradients do not wreck the initialisation. Essential for transformers.',
+            '**Cosine decay**: smoothly anneal to near zero. The common modern default.',
+            '**Step decay**: cut by 10x at fixed milestones. Simple, still effective.',
+            '**Reduce on plateau**: drop when validation stops improving. Good when you cannot predict the run length.',
           ],
         },
         {
@@ -367,7 +368,7 @@ for epoch in range(epochs):
           kind: 'note',
           tone: 'info',
           title: 'Batch size and learning rate move together',
-          body: 'A larger batch gives a less noisy gradient estimate, so it tolerates — and usually needs — a larger learning rate. The common heuristic is to scale the learning rate linearly with batch size, with warmup. Batch size is also a memory decision: gradient accumulation simulates a large batch on a small GPU.',
+          body: 'A larger batch gives a less noisy gradient estimate, so it tolerates, and usually needs, a larger learning rate. The common heuristic is to scale the learning rate linearly with batch size, with warmup. Batch size is also a memory decision: gradient accumulation simulates a large batch on a small GPU.',
         },
         {
           kind: 'quiz',
@@ -375,7 +376,7 @@ for epoch in range(epochs):
             id: 'opt-1',
             prompt: 'You move from batch size 32 to 256 and training gets worse. Most likely fix?',
             options: [
-              'Revert — large batches never work',
+              'Revert: large batches never work',
               'Raise the learning rate (roughly proportionally) and add warmup',
               'Add more layers',
               'Remove weight decay',
@@ -415,7 +416,7 @@ for epoch in range(epochs):
         },
         {
           kind: 'text',
-          body: '**Dropout** zeroes a random fraction of activations during training, so no single unit can be relied on and the network is forced to spread its representation. It is disabled at inference — which is what `model.eval()` does, and forgetting it is a classic source of unstable predictions.',
+          body: '**Dropout** zeroes a random fraction of activations during training, so no single unit can be relied on and the network is forced to spread its representation. It is disabled at inference, which is what `model.eval()` does, and forgetting it is a classic source of unstable predictions.',
         },
         {
           kind: 'table',
@@ -511,13 +512,13 @@ model.load_state_dict(best_state)`,
         },
         {
           kind: 'text',
-          body: 'A **Dataset** says how to fetch and transform one example. A **DataLoader** batches, shuffles and loads them in parallel worker processes. A **Module** holds parameters and defines the forward pass. An **optimiser** holds the update rule. The loop that joins them — zero the gradients, forward, compute loss, backward, step — is the same five lines in almost every project, which is why higher-level wrappers exist to write it for you.',
+          body: 'A **Dataset** says how to fetch and transform one example. A **DataLoader** batches, shuffles and loads them in parallel worker processes. A **Module** holds parameters and defines the forward pass. An **optimiser** holds the update rule. The loop that joins them (zero the gradients, forward, compute loss, backward, step) is the same five lines in almost every project, which is why higher-level wrappers exist to write it for you.',
         },
         {
           kind: 'note',
           tone: 'warn',
           title: 'Zero the gradients',
-          body: 'Gradients accumulate by default rather than being replaced. Forget `optimizer.zero_grad()` and every step applies the sum of all gradients so far — training appears to run and the model never converges, with no error raised. This is the most common silent bug in PyTorch code.',
+          body: 'Gradients accumulate by default rather than being replaced. Forget `optimizer.zero_grad()` and every step applies the sum of all gradients so far: training appears to run and the model never converges, with no error raised. This is the most common silent bug in PyTorch code.',
         },
         {
           kind: 'heading',
@@ -525,7 +526,7 @@ model.load_state_dict(best_state)`,
         },
         {
           kind: 'text',
-          body: 'PyTorch dominates research and has largely won in industry too; if you learn one, learn it. JAX is strong where functional transformation and TPU scale matter. TensorFlow remains in large existing deployments. The concepts transfer almost completely between them, so the choice matters far less than it appears from outside — and in practice much applied work now happens a level up, through libraries like Hugging Face Transformers, where you rarely write a training loop at all.',
+          body: 'PyTorch dominates research and has largely won in industry too; if you learn one, learn it. JAX is strong where functional transformation and TPU scale matter. TensorFlow remains in large existing deployments. The concepts transfer almost completely between them, so the choice matters far less than it appears from outside, and in practice much applied work now happens a level up, through libraries like Hugging Face Transformers, where you rarely write a training loop at all.',
         },
         {
           kind: 'table',
@@ -570,11 +571,11 @@ loader = DataLoader(TensorDataset(X, y), batch_size=64, shuffle=True)`,
         {
           kind: 'list',
           items: [
-            '**Hugging Face Transformers** — pretrained models and tokenizers; the default entry point for anything language or vision-language.',
-            '**Datasets** — streaming, memory-mapped dataset loading.',
-            '**Accelerate / DeepSpeed** — multi-GPU and mixed-precision training without rewriting the loop.',
-            '**PyTorch Lightning** — removes training-loop boilerplate; useful once the loop is a distraction rather than a lesson.',
-            '**ONNX** — a portable exchange format when training and serving stacks differ.',
+            '**Hugging Face Transformers**: pretrained models and tokenizers; the default entry point for anything language or vision-language.',
+            '**Datasets**: streaming, memory-mapped dataset loading.',
+            '**Accelerate / DeepSpeed**: multi-GPU and mixed-precision training without rewriting the loop.',
+            '**PyTorch Lightning**: removes training-loop boilerplate; useful once the loop is a distraction rather than a lesson.',
+            '**ONNX**: a portable exchange format when training and serving stacks differ.',
           ],
         },
         {
@@ -603,8 +604,8 @@ loader = DataLoader(TensorDataset(X, y), batch_size=64, shuffle=True)`,
       level: 'advanced',
       minutes: 12,
       summary:
-        'Learning useful representations with no labels at all — compression, denoising, contrastive objectives, and why this is how every modern foundation model is pretrained.',
-      why: 'Labels are the expensive part of machine learning; raw data is nearly free. Self-supervision is the trick that turns unlabelled data into a supervised problem by hiding part of the input and asking the model to recover it — and it is the reason models can be pretrained on the open internet at all.',
+        'Learning useful representations with no labels at all: compression, denoising, contrastive objectives, and why this is how every modern foundation model is pretrained.',
+      why: 'Labels are the expensive part of machine learning; raw data is nearly free. Self-supervision is the trick that turns unlabelled data into a supervised problem by hiding part of the input and asking the model to recover it, and it is the reason models can be pretrained on the open internet at all.',
       prerequisites: ['neural-network-basics', 'backpropagation'],
       outcomes: [
         'Explain an autoencoder as a learned, non-linear generalisation of PCA',
@@ -617,7 +618,7 @@ loader = DataLoader(TensorDataset(X, y), batch_size=64, shuffle=True)`,
       blocks: [
         {
           kind: 'text',
-          body: 'An **autoencoder** is a network trained to output its own input. An encoder compresses the input into a small code, a decoder expands it back, and the loss is reconstruction error. The output is worthless — the point is the code in the middle, which has to retain whatever matters and discard the rest.',
+          body: 'An **autoencoder** is a network trained to output its own input. An encoder compresses the input into a small code, a decoder expands it back, and the loss is reconstruction error. The output is worthless. The point is the code in the middle, which has to retain whatever matters and discard the rest.',
         },
         {
           kind: 'visual',
@@ -647,18 +648,18 @@ loader = DataLoader(TensorDataset(X, y), batch_size=64, shuffle=True)`,
         },
         {
           kind: 'text',
-          body: 'A plain autoencoder learns to reconstruct; a **VAE** learns a latent space you can navigate. By encoding a distribution rather than a point and pushing it towards a standard normal, nearby points decode to plausible outputs — so you can sample new data rather than only compress existing data.',
+          body: 'A plain autoencoder learns to reconstruct; a **VAE** learns a latent space you can navigate. By encoding a distribution rather than a point and pushing it towards a standard normal, nearby points decode to plausible outputs, so you can sample new data rather than only compress existing data.',
         },
         { kind: 'heading', text: 'Contrastive learning' },
         {
           kind: 'text',
-          body: 'Reconstruction wastes capacity on details nobody cares about — exact pixel values, background texture. **Contrastive** objectives skip it. Take an image, make two augmented views, and train so those two land close together in embedding space while other images land far apart. The model never reconstructs anything; it only learns what counts as the same thing.',
+          body: 'Reconstruction wastes capacity on details nobody cares about, exact pixel values, background texture. **Contrastive** objectives skip it. Take an image, make two augmented views, and train so those two land close together in embedding space while other images land far apart. The model never reconstructs anything; it only learns what counts as the same thing.',
         },
         {
           kind: 'note',
           tone: 'tip',
           title: 'The negatives are the hard part',
-          body: 'With only positive pairs, a model that maps every input to the same constant vector wins — the embeddings collapse. Negatives are what prevent it, which is why contrastive methods historically needed very large batches. Later methods (BYOL, DINO) avoid collapse architecturally instead, with a momentum-updated target network.',
+          body: 'With only positive pairs, a model that maps every input to the same constant vector wins. The embeddings collapse. Negatives are what prevent it, which is why contrastive methods historically needed very large batches. Later methods (BYOL, DINO) avoid collapse architecturally instead, with a momentum-updated target network.',
         },
         {
           kind: 'text',
@@ -668,7 +669,7 @@ loader = DataLoader(TensorDataset(X, y), batch_size=64, shuffle=True)`,
         {
           kind: 'list',
           items: [
-            '**Language models** are trained by masking or by next-token prediction — self-supervision over raw text, no annotation anywhere.',
+            '**Language models** are trained by masking or by next-token prediction: self-supervision over raw text, no annotation anywhere.',
             '**Vision transformers** are pretrained by masking patches, exactly the autoencoder objective at scale.',
             '**Embedding models** used for RAG are trained contrastively, on pairs that should be near each other.',
           ],

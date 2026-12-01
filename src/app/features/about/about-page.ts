@@ -28,8 +28,7 @@ import { Icon } from '../../shared/icon';
       <section>
         <h2>What this is</h2>
         <p>
-          The platform answers one question in order: <em>I know little or nothing about AI/ML —
-          where do I start, what comes next, why does it matter, and how do I practise it?</em>
+          The platform answers one question in order: <em>I know little or nothing about AI/ML. Where do I start, what comes next, why does it matter, and how do I practise it?</em>
           {{ stats.modules }} stages run from what AI is, through Python and tooling, mathematics, data, machine learning,
           deep learning, computer vision, NLP, transformers, generative AI, LLM engineering, RAG,
           fine-tuning, agents, production AI engineering and MLOps.
@@ -84,7 +83,7 @@ import { Icon } from '../../shared/icon';
         <p>
           Angular with strict TypeScript, no UI framework and no analytics. Content is typed data
           separated from the components that render it, so adding a topic means adding an object to
-          a data file — no new route, no new component. State lives in signals; progress, bookmarks,
+          a data file: no new route, no new component. State lives in signals; progress, bookmarks,
           theme and the chosen learning path persist in <code>localStorage</code> behind a single
           storage service.
         </p>
@@ -137,7 +136,7 @@ import { Icon } from '../../shared/icon';
           <a routerLink="/resources">resources page</a> and linked as optional companions. All
           explanations, examples, diagrams, quizzes, projects and interview answers here are
           original work written for this site; no course material is reproduced. Where a claim
-          belongs to someone else — a paper, a benchmark, a documented API behaviour — it is linked
+          belongs to someone else (a paper, a benchmark, a documented API behaviour) it is linked
           to its primary source rather than restated as fact.
         </p>
         <p>
@@ -150,9 +149,8 @@ import { Icon } from '../../shared/icon';
       <section>
         <h2>Corrections</h2>
         <p>
-          Technical writing has errors in it. If you find one — a wrong formula, a misleading
-          explanation, a dead link, a metric described the wrong way round —
-          <a [href]="github + '/issues'" target="_blank" rel="noopener">open an issue</a>. Specific
+          Technical writing has errors in it. If you find one (a wrong formula, a misleading
+          explanation, a dead link, a metric described the wrong way round), <a [href]="github + '/issues'" target="_blank" rel="noopener">open an issue</a>. Specific
           corrections with a source are the most useful thing anyone can send.
         </p>
       </section>

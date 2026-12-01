@@ -9,8 +9,8 @@ export const machineLearningModule: Module = {
   tagline: 'Supervised and unsupervised learning, and the concepts that generalise to everything after.',
   description:
     'Classical machine learning is not a stepping stone you discard once you reach deep learning. ' +
-    'It is where the vocabulary comes from — loss, generalisation, bias and variance, ' +
-    'regularisation, validation — and it is still the right answer for most tabular problems.',
+    'It is where the vocabulary comes from: loss, generalisation, bias and variance, ' +
+    'regularisation, validation, and it is still the right answer for most tabular problems.',
   topics: [
     {
       slug: 'ml-fundamentals',
@@ -28,6 +28,7 @@ export const machineLearningModule: Module = {
       ],
       tags: ['fundamentals', 'training', 'loss'],
       blocks: [
+        { kind: 'flow', id: 'ml-fundamentals' },
         {
           kind: 'table',
           head: ['Term', 'Meaning'],
@@ -43,15 +44,15 @@ export const machineLearningModule: Module = {
         },
         {
           kind: 'text',
-          body: 'Three problem families cover nearly everything: **supervised** learning (labels exist — classification and regression), **unsupervised** learning (no labels — clustering, dimensionality reduction), and **reinforcement** learning (an agent acting for reward). Most commercial ML is supervised.',
+          body: 'Three problem families cover nearly everything: **supervised** learning (labels exist (classification and regression), **unsupervised** learning (no labels) clustering, dimensionality reduction), and **reinforcement** learning (an agent acting for reward). Most commercial ML is supervised.',
         },
         { kind: 'heading', text: 'The loss function is the specification' },
         {
           kind: 'table',
           head: ['Task', 'Loss', 'Penalises'],
           rows: [
-            ['Regression', 'Mean squared error', 'Large errors quadratically — sensitive to outliers'],
-            ['Regression', 'Mean absolute error', 'All errors linearly — robust to outliers'],
+            ['Regression', 'Mean squared error', 'Large errors quadratically: sensitive to outliers'],
+            ['Regression', 'Mean absolute error', 'All errors linearly: robust to outliers'],
             ['Binary classification', 'Binary cross-entropy', 'Confident wrong answers heavily'],
             ['Multi-class', 'Categorical cross-entropy', 'As above, over a softmax distribution'],
           ],
@@ -69,14 +70,14 @@ export const machineLearningModule: Module = {
             id: 'mlf-1',
             prompt: 'A model scores 0.98 on training data and 0.61 on held-out data. What is happening?',
             options: [
-              'Underfitting — the model is too simple',
-              'Overfitting — it memorised the training set',
+              'Underfitting: the model is too simple',
+              'Overfitting: it memorised the training set',
               'The learning rate is too low',
               'The labels are wrong',
             ],
             answer: 1,
             explanation:
-              'A large gap between training and held-out performance is the definition of overfitting. The fixes are more data, fewer parameters, or regularisation — not more training.',
+              'A large gap between training and held-out performance is the definition of overfitting. The fixes are more data, fewer parameters, or regularisation, not more training.',
           },
         },
       ],
@@ -114,7 +115,7 @@ export const machineLearningModule: Module = {
         },
         {
           kind: 'text',
-          body: 'Logistic regression takes the same weighted sum and squashes it through a sigmoid into (0, 1), giving a **probability** rather than a class. The class comes afterwards, by comparing against a threshold you choose — and 0.5 is a default, not a law.',
+          body: 'Logistic regression takes the same weighted sum and squashes it through a sigmoid into (0, 1), giving a **probability** rather than a class. The class comes afterwards, by comparing against a threshold you choose, and 0.5 is a default, not a law.',
         },
         {
           kind: 'math',
@@ -151,7 +152,7 @@ preds = (probs > 0.35).astype(int)          # threshold chosen for recall`,
           kind: 'note',
           tone: 'warn',
           title: 'Scale before you regularise',
-          body: 'A penalty on weight size is meaningless if one feature is in rupees and another in years — the penalty falls on whichever happens to have small units. Standardise inside the pipeline.',
+          body: 'A penalty on weight size is meaningless if one feature is in rupees and another in years. The penalty falls on whichever happens to have small units. Standardise inside the pipeline.',
         },
         {
           kind: 'quiz',
@@ -183,7 +184,7 @@ preds = (probs > 0.35).astype(int)          # threshold chosen for recall`,
       level: 'intermediate',
       minutes: 10,
       summary: 'Why tree ensembles still win on tabular data, and how bagging differs from boosting.',
-      why: 'For structured, tabular problems, gradient-boosted trees are the state of the art and have been for years. Knowing when to reach for them — and how they differ from a forest — is directly employable knowledge.',
+      why: 'For structured, tabular problems, gradient-boosted trees are the state of the art and have been for years. Knowing when to reach for them (and how they differ from a forest) is directly employable knowledge.',
       prerequisites: ['ml-fundamentals'],
       outcomes: [
         'Explain how a tree chooses a split',
@@ -194,18 +195,18 @@ preds = (probs > 0.35).astype(int)          # threshold chosen for recall`,
       blocks: [
         {
           kind: 'text',
-          body: 'A decision tree asks a sequence of threshold questions. At each node it picks the feature and cut point that best separates the target — measured by Gini impurity or entropy for classification, variance reduction for regression. A single deep tree fits the training data almost perfectly and generalises poorly.',
+          body: 'A decision tree asks a sequence of threshold questions. At each node it picks the feature and cut point that best separates the target: measured by Gini impurity or entropy for classification, variance reduction for regression. A single deep tree fits the training data almost perfectly and generalises poorly.',
         },
         { kind: 'visual', id: 'tree-splits', caption: 'A tree splits the feature space into rectangles; an ensemble averages many of them.' },
         {
           kind: 'table',
           head: ['', 'Random forest (bagging)', 'Gradient boosting'],
           rows: [
-            ['How trees are built', 'Independently, in parallel, on bootstrap samples', 'Sequentially — each tree fits the previous errors'],
+            ['How trees are built', 'Independently, in parallel, on bootstrap samples', 'Sequentially, each tree fits the previous errors'],
             ['Tree depth', 'Deep, low bias, high variance', 'Shallow, high bias, corrected by the sequence'],
             ['Reduces', 'Variance', 'Bias'],
-            ['Overfits if', 'Rarely — more trees is safe', 'Too many rounds or too high a learning rate'],
-            ['Tuning effort', 'Low', 'Moderate — worth it'],
+            ['Overfits if', 'Rarely: more trees is safe', 'Too many rounds or too high a learning rate'],
+            ['Tuning effort', 'Low', 'Moderate: worth it'],
             ['Typical accuracy', 'Strong', 'Usually the best on tabular data'],
           ],
         },
@@ -232,9 +233,9 @@ print(roc_auc_score(y_test, model.predict_proba(X_test)[:, 1]).round(4))`,
         {
           kind: 'list',
           items: [
-            '**XGBoost, LightGBM, CatBoost** — three mature boosting libraries. CatBoost handles categorical features natively; LightGBM is fastest on wide data; XGBoost is the most widely deployed. The differences matter less than tuning.',
-            '**No scaling needed** — splits depend on order, not magnitude.',
-            '**Feature importance is not causality** — it tells you what the model used, not what drives the outcome. Use permutation importance or SHAP if you need to explain a prediction.',
+            '**XGBoost, LightGBM, CatBoost**: three mature boosting libraries. CatBoost handles categorical features natively; LightGBM is fastest on wide data; XGBoost is the most widely deployed. The differences matter less than tuning.',
+            '**No scaling needed**: splits depend on order, not magnitude.',
+            '**Feature importance is not causality**: it tells you what the model used, not what drives the outcome. Use permutation importance or SHAP if you need to explain a prediction.',
           ],
         },
         {
@@ -244,13 +245,13 @@ print(roc_auc_score(y_test, model.predict_proba(X_test)[:, 1]).round(4))`,
             prompt: 'You lower the boosting learning rate from 0.3 to 0.05. What else must change?',
             options: [
               'Nothing',
-              'Increase the number of trees — each one now contributes less',
+              'Increase the number of trees, each one now contributes less',
               'Reduce the number of features',
               'Switch to a random forest',
             ],
             answer: 1,
             explanation:
-              'Learning rate and number of rounds trade off directly. A smaller rate takes smaller steps towards the fit, so it needs more rounds — which is why early stopping on a validation set is the practical way to set both.',
+              'Learning rate and number of rounds trade off directly. A smaller rate takes smaller steps towards the fit, so it needs more rounds, which is why early stopping on a validation set is the practical way to set both.',
           },
         },
       ],
@@ -268,7 +269,7 @@ print(roc_auc_score(y_test, model.predict_proba(X_test)[:, 1]).round(4))`,
       level: 'intermediate',
       minutes: 8,
       summary: 'Three classical models that are still the right tool in specific, recognisable situations.',
-      why: 'These appear constantly in interviews and occasionally in production. Each embodies a different idea — margins, neighbourhoods, and conditional independence — worth having in your head.',
+      why: 'These appear constantly in interviews and occasionally in production. Each embodies a different idea (margins, neighbourhoods, and conditional independence) worth having in your head.',
       prerequisites: ['linear-and-logistic-regression', 'probability-and-statistics'],
       outcomes: [
         'Explain the margin idea behind SVMs and what a kernel buys',
@@ -285,7 +286,7 @@ print(roc_auc_score(y_test, model.predict_proba(X_test)[:, 1]).round(4))`,
         { kind: 'heading', text: 'K-nearest neighbours' },
         {
           kind: 'text',
-          body: 'KNN stores the training set and classifies a new point by majority vote among its `k` closest neighbours. There is no training — all the cost is at prediction time, which makes it a poor fit for latency-sensitive serving but a useful baseline and the conceptual ancestor of vector search.',
+          body: 'KNN stores the training set and classifies a new point by majority vote among its `k` closest neighbours. There is no training, all the cost is at prediction time, which makes it a poor fit for latency-sensitive serving but a useful baseline and the conceptual ancestor of vector search.',
         },
         {
           kind: 'note',
@@ -296,7 +297,7 @@ print(roc_auc_score(y_test, model.predict_proba(X_test)[:, 1]).round(4))`,
         { kind: 'heading', text: 'Naive Bayes' },
         {
           kind: 'text',
-          body: 'Applies Bayes’ theorem while assuming every feature is independent given the class. That assumption is plainly false for text — words are correlated — yet the model remains a strong, near-instant spam and topic classifier, because the ranking of probabilities survives the wrong assumption even when the values do not.',
+          body: 'Applies Bayes’ theorem while assuming every feature is independent given the class. That assumption is plainly false for text, words are correlated, yet the model remains a strong, near-instant spam and topic classifier, because the ranking of probabilities survives the wrong assumption even when the values do not.',
         },
         {
           kind: 'code',
@@ -336,8 +337,8 @@ print(model.predict(["claim your free prize now"]))  # [1]`,
       module: 'machine-learning',
       level: 'intermediate',
       minutes: 9,
-      summary: 'K-means, hierarchical clustering, DBSCAN and PCA — structure without labels.',
-      why: 'Labels are expensive. Unsupervised methods let you segment customers, compress features, detect anomalies and visualise high-dimensional embeddings — all of which appear again in the LLM stack.',
+      summary: 'K-means, hierarchical clustering, DBSCAN and PCA, structure without labels.',
+      why: 'Labels are expensive. Unsupervised methods let you segment customers, compress features, detect anomalies and visualise high-dimensional embeddings, all of which appear again in the LLM stack.',
       prerequisites: ['ml-fundamentals', 'numpy-arrays'],
       outcomes: [
         'Choose between k-means, hierarchical and DBSCAN',
@@ -350,9 +351,9 @@ print(model.predict(["claim your free prize now"]))  # [1]`,
           kind: 'table',
           head: ['Method', 'Assumes', 'Needs k?', 'Handles noise'],
           rows: [
-            ['K-means', 'Round, similarly sized clusters', 'Yes', 'No — every point joins a cluster'],
+            ['K-means', 'Round, similarly sized clusters', 'Yes', 'No. Every point joins a cluster'],
             ['Hierarchical', 'A nested structure exists', 'No (cut the dendrogram)', 'Poorly'],
-            ['DBSCAN', 'Clusters are dense regions', 'No (needs eps, min_samples)', 'Yes — labels outliers as noise'],
+            ['DBSCAN', 'Clusters are dense regions', 'No (needs eps, min_samples)', 'Yes: labels outliers as noise'],
             ['Gaussian mixture', 'Clusters are Gaussian blobs', 'Yes', 'Soft assignment'],
           ],
         },
@@ -363,7 +364,7 @@ print(model.predict(["claim your free prize now"]))  # [1]`,
         {
           kind: 'visual',
           id: 'kmeans',
-          caption: 'Assign, move, repeat — until assignments stop changing.',
+          caption: 'Assign, move, repeat, until assignments stop changing.',
         },
         { kind: 'heading', text: 'PCA' },
         {
@@ -416,7 +417,7 @@ for k in range(2, 7):
       level: 'intermediate',
       minutes: 11,
       summary: 'The central tension of the field, and the tools that manage it.',
-      why: 'Every modelling decision — capacity, regularisation strength, how much data, when to stop training — is a position on the bias/variance trade-off. This is the topic that transfers unchanged to deep learning and LLM fine-tuning.',
+      why: 'Every modelling decision (capacity, regularisation strength, how much data, when to stop training) is a position on the bias/variance trade-off. This is the topic that transfers unchanged to deep learning and LLM fine-tuning.',
       prerequisites: ['ml-fundamentals'],
       outcomes: [
         'Diagnose under- and overfitting from two numbers',
@@ -425,14 +426,15 @@ for k in range(2, 7):
       ],
       tags: ['overfitting', 'bias-variance', 'cross-validation'],
       blocks: [
+        { kind: 'flow', id: 'overfitting-and-regularisation' },
 
         {
           kind: 'text',
-          body: 'Overfitting is the central failure of machine learning, and it is not a bug — it is what you get when a model does exactly what you asked. You asked it to minimise error on the training set, and a model with enough capacity can do that by memorising, which is perfect on the examples and worthless on anything new.',
+          body: 'Overfitting is the central failure of machine learning, and it is not a bug. It is what you get when a model does exactly what you asked. You asked it to minimise error on the training set, and a model with enough capacity can do that by memorising, which is perfect on the examples and worthless on anything new.',
         },
         {
           kind: 'text',
-          body: 'The diagnosis is the gap between training and validation error. Both high: the model is too simple to capture the pattern — underfitting. Training low, validation high: it is memorising. Both low and close: you are done, assuming the split was honest.',
+          body: 'The diagnosis is the gap between training and validation error. Both high: the model is too simple to capture the pattern, underfitting. Training low, validation high: it is memorising. Both low and close: you are done, assuming the split was honest.',
         },
         {
           kind: 'heading',
@@ -440,7 +442,7 @@ for k in range(2, 7):
         },
         {
           kind: 'text',
-          body: 'Memorising usually requires large, finely balanced weights — extreme coefficients that cancel each other to reproduce individual points. Adding the size of the weights to the loss makes that expensive, so the model keeps a large weight only if it buys enough accuracy to pay for itself. That is all regularisation is: a price on complexity.',
+          body: 'Memorising usually requires large, finely balanced weights, extreme coefficients that cancel each other to reproduce individual points. Adding the size of the weights to the loss makes that expensive, so the model keeps a large weight only if it buys enough accuracy to pay for itself. That is all regularisation is: a price on complexity.',
         },
         {
           kind: 'math',
@@ -449,7 +451,7 @@ for k in range(2, 7):
         },
         {
           kind: 'text',
-          body: '**L2** squares the weights, which punishes large ones hardest and shrinks everything smoothly towards zero without reaching it — the sensible default. **L1** uses absolute values, and its geometry drives some weights to exactly zero, so it performs feature selection as a side effect. **Elastic net** mixes both, which is the usual choice when features are correlated.',
+          body: '**L2** squares the weights, which punishes large ones hardest and shrinks everything smoothly towards zero without reaching it. The sensible default. **L1** uses absolute values, and its geometry drives some weights to exactly zero, so it performs feature selection as a side effect. **Elastic net** mixes both, which is the usual choice when features are correlated.',
         },
         {
           kind: 'heading',
@@ -457,7 +459,7 @@ for k in range(2, 7):
         },
         {
           kind: 'text',
-          body: 'More training data is the most effective regulariser there is, and the one most often available. **Early stopping** halts training when validation error turns upward, which costs nothing. **Dropout** randomly disables units during training so the network cannot rely on any single path. **Simplifying the model** — fewer trees, shallower depth, fewer features — attacks the cause rather than the symptom.',
+          body: 'More training data is the most effective regulariser there is, and the one most often available. **Early stopping** halts training when validation error turns upward, which costs nothing. **Dropout** randomly disables units during training so the network cannot rely on any single path. **Simplifying the model** (fewer trees, shallower depth, fewer features) attacks the cause rather than the symptom.',
         },
         {
           kind: 'note',
@@ -480,10 +482,10 @@ for k in range(2, 7):
         {
           kind: 'list',
           items: [
-            '**K-fold** — split into k parts, train on k-1, validate on the rest, rotate. The default.',
-            '**Stratified k-fold** — preserves class proportions in every fold. Mandatory for imbalanced classification.',
-            '**Group k-fold** — keeps all rows of one entity (patient, customer, document) inside a single fold, so the model cannot see the same entity in train and validation.',
-            '**Time-series split** — always train on the past and validate on the future. A random split on time-ordered data leaks the future and produces a fantasy score.',
+            '**K-fold**: split into k parts, train on k-1, validate on the rest, rotate. The default.',
+            '**Stratified k-fold**: preserves class proportions in every fold. Mandatory for imbalanced classification.',
+            '**Group k-fold**: keeps all rows of one entity (patient, customer, document) inside a single fold, so the model cannot see the same entity in train and validation.',
+            '**Time-series split**: always train on the past and validate on the future. A random split on time-ordered data leaks the future and produces a fantasy score.',
           ],
         },
         {
@@ -521,7 +523,7 @@ print("held out:", round(search.score(X_test, y_test), 4))   # touched once`,
             options: [
               'Random 80/20',
               'Stratified k-fold',
-              'Time-series split — train on earlier periods, validate on later ones',
+              'Time-series split: train on earlier periods, validate on later ones',
               'Leave-one-out',
             ],
             answer: 2,
@@ -543,7 +545,7 @@ print("held out:", round(search.score(X_test, y_test), 4))   # touched once`,
       level: 'intermediate',
       minutes: 10,
       summary:
-        'Finding the rare, the broken and the fraudulent when you have almost no examples of it — and usually no labels at all.',
+        'Finding the rare, the broken and the fraudulent when you have almost no examples of it, and usually no labels at all.',
       why: 'Fraud, equipment failure and intrusion share a shape that breaks ordinary classification: the positive class is a fraction of a percent, the examples you do have are not representative of the next one, and often nobody labelled anything. A classifier that predicts "normal" every time scores 99.9% accuracy and is worthless.',
       prerequisites: ['ml-fundamentals', 'unsupervised-learning'],
       outcomes: [
@@ -577,7 +579,7 @@ print("held out:", round(search.score(X_test, y_test), 4))   # touched once`,
         { kind: 'heading', text: 'Why isolation forest is the sensible default' },
         {
           kind: 'text',
-          body: 'Most methods model what normal looks like and measure distance from it. Isolation forest inverts the idea: build random trees by picking a feature and a random split point, and count how many splits it takes to isolate each point. Anomalies are, by definition, easy to separate — so they sit at shallow depth. It needs no distance metric, makes no distributional assumption, and is linear in the number of samples.',
+          body: 'Most methods model what normal looks like and measure distance from it. Isolation forest inverts the idea: build random trees by picking a feature and a random split point, and count how many splits it takes to isolate each point. Anomalies are, by definition, easy to separate, so they sit at shallow depth. It needs no distance metric, makes no distributional assumption, and is linear in the number of samples.',
         },
         {
           kind: 'code',
@@ -601,7 +603,7 @@ scores = -model.score_samples(X_test)`,
           kind: 'note',
           tone: 'tip',
           title: 'Set the threshold from capacity, not from the score',
-          body: 'A fraud team can investigate perhaps two hundred cases a day. That number, not a score cutoff, is the real threshold: rank by anomaly score and take the top two hundred. It also gives you the honest metric — **precision at k** — which answers "of the cases we actually looked at, how many were real".',
+          body: 'A fraud team can investigate perhaps two hundred cases a day. That number, not a score cutoff, is the real threshold: rank by anomaly score and take the top two hundred. It also gives you the honest metric, **precision at k**, which answers "of the cases we actually looked at, how many were real".',
         },
         {
           kind: 'note',
@@ -662,7 +664,7 @@ scores = -model.score_samples(X_test)`,
       blocks: [
         {
           kind: 'text',
-          body: 'A time series is an ordered sequence of observations, and the order carries information: today looks like yesterday, December looks like last December. Three components are usually worth separating — **trend** (long-run direction), **seasonality** (a repeating cycle of known period), and the **residual** left over.',
+          body: 'A time series is an ordered sequence of observations, and the order carries information: today looks like yesterday, December looks like last December. Three components are usually worth separating: **trend** (long-run direction), **seasonality** (a repeating cycle of known period), and the **residual** left over.',
         },
         {
           kind: 'visual',
@@ -672,7 +674,7 @@ scores = -model.score_samples(X_test)`,
         { kind: 'heading', text: 'Stationarity' },
         {
           kind: 'text',
-          body: 'A series is **stationary** if its statistical properties do not change over time: constant mean, constant variance, and an autocorrelation that depends only on the lag. Classical models require it, because a model fitted to a series whose mean is drifting is fitting the drift rather than the structure. The usual fix is **differencing** — model the change from one step to the next instead of the level.',
+          body: 'A series is **stationary** if its statistical properties do not change over time: constant mean, constant variance, and an autocorrelation that depends only on the lag. Classical models require it, because a model fitted to a series whose mean is drifting is fitting the drift rather than the structure. The usual fix is **differencing**: model the change from one step to the next instead of the level.',
         },
         {
           kind: 'table',
@@ -696,7 +698,7 @@ scores = -model.score_samples(X_test)`,
           kind: 'note',
           tone: 'tip',
           title: 'Always beat the naive forecast first',
-          body: 'The baseline for a time series is "tomorrow equals today", or for seasonal data "this December equals last December". A surprising number of published models fail to beat it. Report your error against that baseline, not in isolation — an MAE of 40 means nothing until you know the naive forecast scores 38.',
+          body: 'The baseline for a time series is "tomorrow equals today", or for seasonal data "this December equals last December". A surprising number of published models fail to beat it. Report your error against that baseline, not in isolation. An MAE of 40 means nothing until you know the naive forecast scores 38.',
         },
         { kind: 'heading', text: 'Validating without leaking' },
         {
@@ -781,7 +783,7 @@ for train_idx, test_idx in splitter.split(X):
       level: 'intermediate',
       minutes: 12,
       summary:
-        'Content-based filtering, collaborative filtering and matrix factorisation — and why the cold start never fully goes away.',
+        'Content-based filtering, collaborative filtering and matrix factorisation, and why the cold start never fully goes away.',
       why: 'Recommendation is the highest-revenue application of machine learning in most consumer products, and it does not fit the standard supervised template: there is no label, only behaviour; the data is overwhelmingly missing; and the model changes the very behaviour it is trained on.',
       prerequisites: ['ml-fundamentals', 'unsupervised-learning'],
       outcomes: [
@@ -816,7 +818,7 @@ for train_idx, test_idx in splitter.split(X):
         { kind: 'heading', text: 'Matrix factorisation' },
         {
           kind: 'text',
-          body: 'Lay users along one axis and items along the other and you get a matrix that is almost entirely empty — a typical user has touched a vanishing fraction of the catalogue. Factorisation assumes this sparse matrix is approximately the product of two much smaller ones: a vector of latent factors per user, and one per item.',
+          body: 'Lay users along one axis and items along the other and you get a matrix that is almost entirely empty. A typical user has touched a vanishing fraction of the catalogue. Factorisation assumes this sparse matrix is approximately the product of two much smaller ones: a vector of latent factors per user, and one per item.',
         },
         {
           kind: 'math',
@@ -825,7 +827,7 @@ for train_idx, test_idx in splitter.split(X):
         },
         {
           kind: 'text',
-          body: 'Nobody labels the factors; they are learned. In practice they come out interpretable anyway — a dimension that separates documentary from action, or mainstream from niche. This is the same idea as the embeddings used throughout the LLM stages: a dense vector whose geometry encodes similarity.',
+          body: 'Nobody labels the factors; they are learned. In practice they come out interpretable anyway. A dimension that separates documentary from action, or mainstream from niche. This is the same idea as the embeddings used throughout the LLM stages: a dense vector whose geometry encodes similarity.',
         },
         { kind: 'heading', text: 'Implicit feedback' },
         {
@@ -842,14 +844,14 @@ for train_idx, test_idx in splitter.split(X):
         {
           kind: 'list',
           items: [
-            '**New item.** Fall back to content features until interactions accumulate — a hybrid model handles this by construction.',
+            '**New item.** Fall back to content features until interactions accumulate. A hybrid model handles this by construction.',
             '**New user.** Ask directly during onboarding, or recommend popular-but-diverse items and learn fast from the first few actions.',
             '**New everything.** Use whatever context exists: device, locale, referrer, time of day. Weak signals beat none.',
           ],
         },
         {
           kind: 'text',
-          body: 'Evaluate with ranking metrics — precision at k, recall at k, NDCG — not RMSE on predicted ratings. Users see a list, not a number, and being right about the top five matters far more than being calibrated about item nine hundred. And offline metrics reward recommending what the user would have found anyway; the honest test is an online one.',
+          body: 'Evaluate with ranking metrics (precision at k, recall at k, NDCG) not RMSE on predicted ratings. Users see a list, not a number, and being right about the top five matters far more than being calibrated about item nine hundred. And offline metrics reward recommending what the user would have found anyway; the honest test is an online one.',
         },
         {
           kind: 'quiz',
@@ -858,7 +860,7 @@ for train_idx, test_idx in splitter.split(X):
             prompt: 'In an implicit-feedback system, what does an unobserved user-item pair mean?',
             options: [
               'The user disliked the item',
-              'Unknown — it may be unseen rather than rejected',
+              'Unknown: it may be unseen rather than rejected',
               'The item is unavailable to that user',
               'It should be dropped from training',
             ],

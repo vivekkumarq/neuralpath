@@ -84,9 +84,9 @@ export class MdpLoopVisual {
   protected readonly captions = [
     'The agent observes the current state.',
     'It chooses an action from its policy.',
-    'The environment moves to a new state and returns a reward — here, nothing.',
+    'The environment moves to a new state and returns a reward: here, nothing.',
     'Another action. Still no reward; nothing says whether this was a good move.',
-    'A penalty arrives. Which earlier action caused it is not stated — that is the credit assignment problem.',
+    'A penalty arrives. Which earlier action caused it is not stated: that is the credit assignment problem.',
     'More acting. The agent is accumulating experience, not instructions.',
     'A large reward lands at the end. Learning means spreading its credit back over the actions that led here.',
   ];
@@ -151,7 +151,7 @@ export class DecompositionVisual {
   protected readonly step = signal(0);
 
   protected readonly captions = [
-    'The series as recorded. Rising, but not smoothly — something repeats inside it.',
+    'The series as recorded. Rising, but not smoothly. Something repeats inside it.',
     'The trend: the long-run direction once the repetition is averaged out.',
     'The seasonality: a cycle of fixed period, here repeating every twelve points.',
     'The residual: what is left. If a pattern is still visible here, the model has missed something.',

@@ -11,7 +11,7 @@ export const reinforcementLearningModule: Module = {
     'The third paradigm. Supervised learning needs the right answer for every example and ' +
     'unsupervised learning needs no answer at all; reinforcement learning has neither, only a ' +
     'reward that arrives late and says how well things went. This stage covers the formalism, the ' +
-    'deep methods built on it, and RLHF — the reason a chat model answers the way it does.',
+    'deep methods built on it, and RLHF. The reason a chat model answers the way it does.',
   topics: [
     {
       slug: 'rl-foundations',
@@ -20,7 +20,7 @@ export const reinforcementLearningModule: Module = {
       level: 'advanced',
       minutes: 13,
       summary:
-        'States, actions, rewards and policies — the formalism underneath every RL method, and Q-learning as the first algorithm that uses it.',
+        'States, actions, rewards and policies. The formalism underneath every RL method, and Q-learning as the first algorithm that uses it.',
       why: 'Some problems have no labelled right answer, only outcomes you can score after the fact: a game you win or lose, a recommendation someone clicks or ignores, a robot that stays upright or falls. Supervised learning cannot express that, because there is nothing to put in the label column.',
       prerequisites: ['ml-fundamentals', 'probability-and-statistics'],
       outcomes: [
@@ -31,6 +31,7 @@ export const reinforcementLearningModule: Module = {
       ],
       tags: ['reinforcement learning', 'q-learning', 'mdp', 'exploration'],
       blocks: [
+        { kind: 'flow', id: 'rl-foundations' },
         {
           kind: 'text',
           body: 'An **agent** observes a **state**, takes an **action**, and the environment returns a **reward** and a new state. That loop is the whole setting. What makes it hard is that the reward is usually late: the move that lost you the game happened twenty moves before the loss.',
@@ -53,7 +54,7 @@ export const reinforcementLearningModule: Module = {
         { kind: 'heading', text: 'The Markov decision process' },
         {
           kind: 'text',
-          body: 'An MDP is the formal statement of that loop: a set of states, a set of actions, a transition function giving the probability of the next state, a reward function, and a discount factor. **Markov** means the next state depends only on the current state and action — history adds nothing once you know where you are.',
+          body: 'An MDP is the formal statement of that loop: a set of states, a set of actions, a transition function giving the probability of the next state, a reward function, and a discount factor. **Markov** means the next state depends only on the current state and action: history adds nothing once you know where you are.',
         },
         {
           kind: 'math',
@@ -62,7 +63,7 @@ export const reinforcementLearningModule: Module = {
         },
         {
           kind: 'text',
-          body: 'A **policy** is what the agent does — a mapping from state to action. A **value function** is what a state is worth — the return you expect from it if you follow the policy. Every RL method either learns values and derives a policy from them, learns the policy directly, or does both.',
+          body: 'A **policy** is what the agent does. A mapping from state to action. A **value function** is what a state is worth. The return you expect from it if you follow the policy. Every RL method either learns values and derives a policy from them, learns the policy directly, or does both.',
         },
         { kind: 'heading', text: 'Q-learning' },
         {
@@ -103,12 +104,12 @@ for episode in range(episodes):
           kind: 'note',
           tone: 'warn',
           title: 'Exploration is not optional',
-          body: 'An agent that always takes its current best action never discovers that a different one is better — it converges confidently onto a mediocre policy. ε-greedy is the crude fix: act randomly a small fraction of the time. The same trade-off appears without any states at all in the **multi-armed bandit** problem, which is where to start if the full MDP feels abstract.',
+          body: 'An agent that always takes its current best action never discovers that a different one is better. It converges confidently onto a mediocre policy. ε-greedy is the crude fix: act randomly a small fraction of the time. The same trade-off appears without any states at all in the **multi-armed bandit** problem, which is where to start if the full MDP feels abstract.',
         },
         { kind: 'heading', text: 'On-policy and off-policy' },
         {
           kind: 'text',
-          body: '**SARSA** updates towards the action the agent actually took next; **Q-learning** updates towards the best available action, whether or not it took it. So Q-learning learns the optimal policy while behaving exploratively — it is *off-policy*. That distinction decides whether you can learn from logged data someone else generated, which in production is usually the only data you have.',
+          body: '**SARSA** updates towards the action the agent actually took next; **Q-learning** updates towards the best available action, whether or not it took it. So Q-learning learns the optimal policy while behaving exploratively. It is *off-policy*. That distinction decides whether you can learn from logged data someone else generated, which in production is usually the only data you have.',
         },
         {
           kind: 'quiz',
@@ -150,7 +151,7 @@ for episode in range(episodes):
           kind: 'book',
         },
         {
-          label: 'Gymnasium — the standard RL environment API',
+          label: 'Gymnasium. The standard RL environment API',
           url: 'https://gymnasium.farama.org/',
           kind: 'docs',
         },
@@ -166,7 +167,7 @@ for episode in range(episodes):
       minutes: 12,
       summary:
         'What changes when the state space is too large for a table: function approximation, and learning a policy directly instead of a value.',
-      why: 'A Q-table needs one row per state. A video frame or a sentence has more states than there are atoms in the universe, so the table has to become a network — and almost every guarantee that made tabular Q-learning stable disappears at the same moment.',
+      why: 'A Q-table needs one row per state. A video frame or a sentence has more states than there are atoms in the universe, so the table has to become a network, and almost every guarantee that made tabular Q-learning stable disappears at the same moment.',
       prerequisites: ['rl-foundations', 'backpropagation'],
       outcomes: [
         'Explain why replacing the Q-table with a network destabilises training',
@@ -199,7 +200,7 @@ for episode in range(episodes):
         { kind: 'heading', text: 'Learning the policy directly' },
         {
           kind: 'text',
-          body: 'Value methods learn what states are worth and act greedily. **Policy-gradient** methods skip the middle step and adjust the policy parameters in the direction that raises expected return. That matters when actions are continuous — a steering angle has no `argmax` over a finite set — and when the best policy is genuinely stochastic.',
+          body: 'Value methods learn what states are worth and act greedily. **Policy-gradient** methods skip the middle step and adjust the policy parameters in the direction that raises expected return. That matters when actions are continuous. A steering angle has no `argmax` over a finite set, and when the best policy is genuinely stochastic.',
         },
         {
           kind: 'math',
@@ -213,7 +214,7 @@ for episode in range(episodes):
         { kind: 'heading', text: 'Why PPO exists' },
         {
           kind: 'text',
-          body: 'A policy gradient step that is too large can move the policy somewhere much worse, and unlike supervised learning there is no fixed dataset to recover from — the next batch is collected *by the damaged policy*. Failure compounds. **PPO** prevents it by clipping the update so the new policy cannot move far from the old one in a single step.',
+          body: 'A policy gradient step that is too large can move the policy somewhere much worse, and unlike supervised learning there is no fixed dataset to recover from. The next batch is collected *by the damaged policy*. Failure compounds. **PPO** prevents it by clipping the update so the new policy cannot move far from the old one in a single step.',
         },
         {
           kind: 'note',
@@ -245,7 +246,7 @@ for episode in range(episodes):
           kind: 'paper',
         },
         {
-          label: 'Spinning Up in Deep RL — OpenAI',
+          label: 'Spinning Up in Deep RL, OpenAI',
           url: 'https://spinningup.openai.com/en/latest/',
           kind: 'docs',
         },
@@ -260,7 +261,7 @@ for episode in range(episodes):
       level: 'expert',
       minutes: 12,
       summary:
-        'How a model that merely predicts text becomes one that answers helpfully — and what preference tuning optimises that pretraining cannot.',
+        'How a model that merely predicts text becomes one that answers helpfully, and what preference tuning optimises that pretraining cannot.',
       why: 'A pretrained language model completes text; it has no notion of being helpful, and asking it a question may simply produce more questions. Supervised fine-tuning teaches the shape of an answer, but "which of these two answers is better" is a judgement nobody can write down as a single target string.',
       prerequisites: ['rl-foundations', 'supervised-fine-tuning'],
       outcomes: [
@@ -271,6 +272,7 @@ for episode in range(episodes):
       ],
       tags: ['rlhf', 'dpo', 'reward model', 'alignment'],
       blocks: [
+        { kind: 'flow', id: 'rlhf-and-preference-tuning' },
         {
           kind: 'text',
           body: 'Preferences are easy to *compare* and hard to *write*. Nobody can author the single ideal reply to a question, but almost anyone can look at two replies and say which is better. RLHF is built entirely on that asymmetry.',
@@ -306,12 +308,12 @@ for episode in range(episodes):
           kind: 'note',
           tone: 'warn',
           title: 'Reward hacking',
-          body: 'The reward model is an approximation of human preference, and any approximation can be exploited. Optimise hard enough and the policy finds inputs where the reward model is wrong — answers that are long, hedged and confident-sounding because those correlated with quality in the training pairs. High reward, worse model. This is why the KL term is not a detail.',
+          body: 'The reward model is an approximation of human preference, and any approximation can be exploited. Optimise hard enough and the policy finds inputs where the reward model is wrong: answers that are long, hedged and confident-sounding because those correlated with quality in the training pairs. High reward, worse model. This is why the KL term is not a detail.',
         },
         { kind: 'heading', text: 'Direct preference optimisation' },
         {
           kind: 'text',
-          body: 'RLHF is three models and an RL loop, and it is fragile. **DPO** shows the same objective can be optimised directly on the preference pairs, with no separate reward model and no sampling loop — the ranking loss itself carries the signal.',
+          body: 'RLHF is three models and an RL loop, and it is fragile. **DPO** shows the same objective can be optimised directly on the preference pairs, with no separate reward model and no sampling loop. The ranking loss itself carries the signal.',
         },
         {
           kind: 'table',
@@ -350,7 +352,7 @@ for episode in range(episodes):
             prompt: 'After preference tuning, your model produces long, hedged answers that score well but read poorly. What is happening?',
             options: [
               'The learning rate is too high',
-              'The policy is exploiting the reward model — reward hacking',
+              'The policy is exploiting the reward model: reward hacking',
               'The supervised fine-tuning stage was skipped',
               'The KL penalty is too strong',
             ],
@@ -372,7 +374,7 @@ for episode in range(episodes):
           kind: 'paper',
         },
         {
-          label: 'TRL — preference tuning in the Hugging Face stack',
+          label: 'TRL, preference tuning in the Hugging Face stack',
           url: 'https://huggingface.co/docs/trl/index',
           kind: 'docs',
         },

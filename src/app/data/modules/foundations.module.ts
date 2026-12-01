@@ -20,7 +20,7 @@ export const foundationsModule: Module = {
       level: 'beginner',
       minutes: 12,
       summary:
-        'Running your first line of code, then variables, types, conditions, loops and functions — assuming you have never programmed.',
+        'Running your first line of code, then variables, types, conditions, loops and functions: assuming you have never programmed.',
       why: 'The rest of this curriculum is written in Python. If you have never written code, everything after this stage will look like noise; with these six ideas, it will look like sentences. This is the only topic here that assumes nothing at all.',
       outcomes: [
         'Run Python without installing anything',
@@ -33,7 +33,7 @@ export const foundationsModule: Module = {
           kind: 'note',
           tone: 'tip',
           title: 'Start in the browser',
-          body: 'Open [Google Colab](https://colab.research.google.com/), choose a new notebook, type into a cell and press Shift+Enter. Nothing to install, and it has a free GPU for later. Set up a local environment once you are writing more than a few lines — that is the next topic.',
+          body: 'Open [Google Colab](https://colab.research.google.com/), choose a new notebook, type into a cell and press Shift+Enter. Nothing to install, and it has a free GPU for later. Set up a local environment once you are writing more than a few lines: that is the next topic.',
         },
         { kind: 'heading', text: 'Variables and types' },
         {
@@ -44,18 +44,18 @@ export const foundationsModule: Module = {
           kind: 'code',
           lang: 'python',
           caption: 'Type each line, run it, and read the output',
-          code: `name = "Vivek"          # str  — text, in quotes
-age = 27                 # int  — a whole number
-height = 1.75            # float — a number with a decimal point
-learning = True          # bool — True or False
+          code: `name = "Vivek"          # str, text, in quotes
+age = 27                 # int: a whole number
+height = 1.75            # float. A number with a decimal point
+learning = True          # bool: True or False
 
 print(name, age, height, learning)
 # Vivek 27 1.75 True
 
 print(type(age))         # <class 'int'>
-print(age + 3)           # 30   — arithmetic
-print(name + " Kumar")   # Vivek Kumar  — "+" joins text
-print(f"{name} is {age}")  # Vivek is 27  — an f-string fills in the values`,
+print(age + 3)           # 30: arithmetic
+print(name + " Kumar")   # Vivek Kumar: "+" joins text
+print(f"{name} is {age}")  # Vivek is 27. An f-string fills in the values`,
         },
         {
           kind: 'note',
@@ -70,8 +70,8 @@ print(f"{name} is {age}")  # Vivek is 27  — an f-string fills in the values`,
           caption: 'Holding more than one thing',
           code: `# A list: an ordered sequence. Counting starts at 0.
 scores = [78, 91, 64, 88]
-print(scores[0])         # 78   — the first item
-print(len(scores))       # 4    — how many
+print(scores[0])         # 78: the first item
+print(len(scores))       # 4: how many
 scores.append(95)        # add to the end
 
 # A dictionary: labelled values, looked up by name.
@@ -83,7 +83,7 @@ student["grade"] = "A"   # add a new label`,
         {
           kind: 'code',
           lang: 'python',
-          caption: 'Conditions and loops — note that indentation is what groups the lines',
+          caption: 'Conditions and loops, note that indentation is what groups the lines',
           code: `score = 72
 
 if score >= 80:
@@ -139,7 +139,7 @@ for score in [78, 91, 64]:
         {
           kind: 'code',
           lang: 'text',
-          caption: 'Errors are instructions, not insults — read the last line first',
+          caption: 'Errors are instructions, not insults, read the last line first',
           code: `Traceback (most recent call last):
   File "grades.py", line 12, in <module>
     print(grade("ninety"))
@@ -150,9 +150,9 @@ TypeError: '>=' not supported between instances of 'str' and 'int'`,
         {
           kind: 'list',
           items: [
-            '**Last line** — what went wrong: you compared text with a number.',
-            '**The file and line** — where: line 4, inside `grade`.',
-            '**The lines above** — how you got there: line 12 called it with `"ninety"` instead of `90`.',
+            '**Last line**: what went wrong: you compared text with a number.',
+            '**The file and line**: where: line 4, inside `grade`.',
+            '**The lines above**: how you got there: line 12 called it with `"ninety"` instead of `90`.',
             'Nearly every error you hit in your first month is a type mismatch, a typo in a name, or wrong indentation. Paste the last line into a search engine and you will find it answered.',
           ],
         },
@@ -160,7 +160,7 @@ TypeError: '>=' not supported between instances of 'str' and 'int'`,
           kind: 'note',
           tone: 'tip',
           title: 'How much is enough to move on',
-          body: 'If you can write a function that loops over a list, makes a decision and returns a result — you are ready for the next topic. You do not need classes, decorators or async yet. You will pick those up when something forces you to.',
+          body: 'If you can write a function that loops over a list, makes a decision and returns a result. You are ready for the next topic. You do not need classes, decorators or async yet. You will pick those up when something forces you to.',
         },
         {
           kind: 'quiz',
@@ -205,7 +205,7 @@ TypeError: '>=' not supported between instances of 'str' and 'int'`,
       minutes: 9,
       summary:
         'The subset of Python that ML work actually uses: data structures, comprehensions, functions, classes and typing.',
-      why: 'Almost every ML library, training script and inference server you will touch is Python. You do not need all of the language — you need a narrow slice of it, used fluently.',
+      why: 'Almost every ML library, training script and inference server you will touch is Python. You do not need all of the language. You need a narrow slice of it, used fluently.',
       outcomes: [
         'Choose between a list, dict, set and tuple without thinking about it',
         'Write comprehensions and generator expressions that stay readable',
@@ -286,7 +286,7 @@ print([len(b) for b in batch(data, 2)])  # [2, 2, 1]`,
           kind: 'note',
           tone: 'tip',
           title: 'What to skip for now',
-          body: 'Metaclasses, descriptors, async, and multiple inheritance are not part of day-to-day ML work. Learn generators, context managers (`with`) and decorators instead — those three show up constantly in training loops and library APIs.',
+          body: 'Metaclasses, descriptors, async, and multiple inheritance are not part of day-to-day ML work. Learn generators, context managers (`with`) and decorators instead. Those three show up constantly in training loops and library APIs.',
         },
         {
           kind: 'quiz',
@@ -296,7 +296,7 @@ print([len(b) for b in batch(data, 2)])  # [2, 2, 1]`,
             options: ['A list, with `in`', 'A set', 'A sorted list with bisect', 'A tuple'],
             answer: 1,
             explanation:
-              'Membership in a list is a linear scan — 50,000 checks against a growing list is quadratic work. A set hashes the id and answers in constant time on average.',
+              'Membership in a list is a linear scan: 50,000 checks against a growing list is quadratic work. A set hashes the id and answers in constant time on average.',
           },
         },
       ],
@@ -348,10 +348,10 @@ pip install -r requirements.txt`,
         {
           kind: 'list',
           items: [
-            '**Seeds** — set them for Python, NumPy and your framework, and record the value with the result.',
-            '**Data version** — a model is a function of its training data; note which snapshot you used.',
-            '**Hardware** — GPU kernels can differ from CPU at the last decimal, and non-deterministic kernels differ run to run.',
-            '**Configuration** — keep hyperparameters in a file you commit, not in the notebook cell you edited nine times.',
+            '**Seeds**: set them for Python, NumPy and your framework, and record the value with the result.',
+            '**Data version**: a model is a function of its training data; note which snapshot you used.',
+            '**Hardware**: GPU kernels can differ from CPU at the last decimal, and non-deterministic kernels differ run to run.',
+            '**Configuration**: keep hyperparameters in a file you commit, not in the notebook cell you edited nine times.',
           ],
         },
         {
@@ -383,7 +383,7 @@ set_seed(42)`,
           kind: 'note',
           tone: 'warn',
           title: 'Seeds do not guarantee bit-identical results',
-          body: 'Multi-threaded floating point addition is not associative, so GPU runs can differ slightly even with a fixed seed. Seed anyway — it removes the largest source of variance — but judge changes by whether they survive several seeds, not by a fourth decimal place.',
+          body: 'Multi-threaded floating point addition is not associative, so GPU runs can differ slightly even with a fixed seed. Seed anyway (it removes the largest source of variance) but judge changes by whether they survive several seeds, not by a fourth decimal place.',
         },
         {
           kind: 'quiz',
@@ -427,7 +427,7 @@ set_seed(42)`,
 
         {
           kind: 'text',
-          body: 'Git is the thing that lets you change code without fear. Every version is kept, so any mistake is reversible, and that single property is what makes experimentation safe — which matters more in machine learning than almost anywhere, because most of what you try will not work.',
+          body: 'Git is the thing that lets you change code without fear. Every version is kept, so any mistake is reversible, and that single property is what makes experimentation safe, which matters more in machine learning than almost anywhere, because most of what you try will not work.',
         },
         {
           kind: 'text',
@@ -439,7 +439,7 @@ set_seed(42)`,
         },
         {
           kind: 'text',
-          body: 'Nearly all early confusion comes from not seeing these as separate. The **working directory** is your files as they are now. The **staging area** is what you have chosen to include in the next commit. The **repository** is the committed history. `git add` moves work from the first to the second; `git commit` moves it from the second to the third. Staging exists so you can commit part of your changes — it is what makes a clean, reviewable history possible when you have been working on two things at once.',
+          body: 'Nearly all early confusion comes from not seeing these as separate. The **working directory** is your files as they are now. The **staging area** is what you have chosen to include in the next commit. The **repository** is the committed history. `git add` moves work from the first to the second; `git commit` moves it from the second to the third. Staging exists so you can commit part of your changes. It is what makes a clean, reviewable history possible when you have been working on two things at once.',
         },
         {
           kind: 'heading',
@@ -453,7 +453,7 @@ set_seed(42)`,
           kind: 'note',
           tone: 'warn',
           title: 'What not to commit',
-          body: 'Never commit credentials, API keys or `.env` files — git history is permanent, and removing a secret afterwards means rewriting history and rotating the key anyway. Large data files and model weights also do not belong in git; it stores them badly and the repository becomes unusable. A `.gitignore` written on day one costs nothing and prevents both.',
+          body: 'Never commit credentials, API keys or `.env` files: git history is permanent, and removing a secret afterwards means rewriting history and rotating the key anyway. Large data files and model weights also do not belong in git; it stores them badly and the repository becomes unusable. A `.gitignore` written on day one costs nothing and prevents both.',
         },
         {
           kind: 'text',
@@ -485,10 +485,10 @@ git restore --source=HEAD~1 src/train.py   # undo one file`,
         {
           kind: 'list',
           items: [
-            'Datasets and model weights — they blow up clone size and git stores them badly. Use releases, a bucket, or a data-versioning tool.',
-            'API keys and tokens — use environment variables; a key pushed once is a key to rotate.',
-            'Notebook outputs with customer data — clear them, or strip them with a pre-commit hook.',
-            'The virtual environment directory — that is what `requirements.txt` is for.',
+            'Datasets and model weights: they blow up clone size and git stores them badly. Use releases, a bucket, or a data-versioning tool.',
+            'API keys and tokens: use environment variables; a key pushed once is a key to rotate.',
+            'Notebook outputs with customer data: clear them, or strip them with a pre-commit hook.',
+            'The virtual environment directory: that is what `requirements.txt` is for.',
           ],
         },
         {
@@ -533,11 +533,11 @@ git restore --source=HEAD~1 src/train.py   # undo one file`,
 
         {
           kind: 'text',
-          body: 'Training happens on machines you cannot see. There is no desktop, no file manager and no way to click anything — the shell is the entire interface, which makes a small amount of fluency the difference between using a GPU server and being blocked by it.',
+          body: 'Training happens on machines you cannot see. There is no desktop, no file manager and no way to click anything. The shell is the entire interface, which makes a small amount of fluency the difference between using a GPU server and being blocked by it.',
         },
         {
           kind: 'text',
-          body: 'The idea that makes the shell powerful is composition. Each command does one thing and reads text; the pipe sends one command output into the next input. So you do not need a dedicated tool for "find the ten largest log files" — you compose it from tools that list, sort and truncate. Most of what looks like arcane knowledge is this one principle applied repeatedly.',
+          body: 'The idea that makes the shell powerful is composition. Each command does one thing and reads text; the pipe sends one command output into the next input. So you do not need a dedicated tool for "find the ten largest log files". You compose it from tools that list, sort and truncate. Most of what looks like arcane knowledge is this one principle applied repeatedly.',
         },
         {
           kind: 'heading',
@@ -545,7 +545,7 @@ git restore --source=HEAD~1 src/train.py   # undo one file`,
         },
         {
           kind: 'text',
-          body: 'This is the problem that catches everyone once. You connect over SSH, start a twelve-hour training run, close your laptop, and the run dies — because your shell was the process parent and the connection going away killed it. **tmux** fixes it: start a session on the server, run the job inside it, detach, and the session keeps running without you. Reconnect tomorrow from anywhere and attach to the same session with the output still there.',
+          body: 'This is the problem that catches everyone once. You connect over SSH, start a twelve-hour training run, close your laptop, and the run dies, because your shell was the process parent and the connection going away killed it. **tmux** fixes it: start a session on the server, run the job inside it, detach, and the session keeps running without you. Reconnect tomorrow from anywhere and attach to the same session with the output still there.',
         },
         {
           kind: 'list',
@@ -563,13 +563,13 @@ git restore --source=HEAD~1 src/train.py   # undo one file`,
         },
         {
           kind: 'text',
-          body: 'Use key-based SSH rather than passwords: generate a keypair, put the public half on the server, keep the private half private. For files, `rsync` beats `scp` because it transfers only what changed and resumes after an interruption — which matters when the connection drops forty minutes into a dataset copy.',
+          body: 'Use key-based SSH rather than passwords: generate a keypair, put the public half on the server, keep the private half private. For files, `rsync` beats `scp` because it transfers only what changed and resumes after an interruption, which matters when the connection drops forty minutes into a dataset copy.',
         },
         {
           kind: 'note',
           tone: 'warn',
           title: 'There is no undo',
-          body: 'Deletion on a server is permanent — no recycle bin, no confirmation, and a recursive delete aimed at the wrong path is unrecoverable. Before any destructive command, run the listing version of it first and read what comes back. On a shared machine, assume someone else depends on anything you did not create yourself.',
+          body: 'Deletion on a server is permanent. No recycle bin, no confirmation, and a recursive delete aimed at the wrong path is unrecoverable. Before any destructive command, run the listing version of it first and read what comes back. On a shared machine, assume someone else depends on anything you did not create yourself.',
         },
         {
           kind: 'code',
@@ -634,6 +634,7 @@ htop                     # CPU and RAM`,
       ],
       tags: ['api', 'http', 'json'],
       blocks: [
+        { kind: 'flow', id: 'apis-json-and-http' },
         {
           kind: 'text',
           body: 'An HTTP request is a method, a URL, headers and an optional body. A response is a status code, headers and a body. Model APIs are that, with JSON in both directions.',
@@ -643,7 +644,7 @@ htop                     # CPU and RAM`,
           head: ['Status', 'Meaning', 'What to do'],
           rows: [
             ['200', 'Success', 'Parse the body'],
-            ['400', 'Your request is malformed', 'Fix the payload — retrying will not help'],
+            ['400', 'Your request is malformed', 'Fix the payload: retrying will not help'],
             ['401 / 403', 'Bad or missing credentials', 'Check the key and its permissions'],
             ['404', 'Wrong URL or missing record', 'Check the path and the id'],
             ['429', 'Rate limited', 'Back off exponentially and retry'],
@@ -666,7 +667,7 @@ def post_json(url: str, payload: dict, attempts: int = 4) -> dict:
         if response.status_code < 400:
             return response.json()
         if response.status_code in (429, 500, 502, 503, 504):
-            # Exponential backoff: 1s, 2s, 4s — do not hammer a struggling service.
+            # Exponential backoff: 1s, 2s, 4s, do not hammer a struggling service.
             time.sleep(2**attempt)
             continue
         response.raise_for_status()

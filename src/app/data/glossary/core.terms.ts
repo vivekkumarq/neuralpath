@@ -17,7 +17,7 @@ export const coreTerms: GlossaryTerm[] = [
     category: 'Deep Learning',
     simple: 'The non-linear step applied after a layer’s weighted sum.',
     technical: 'Introduces non-linearity so stacked layers can represent more than a single linear map. ReLU, GELU, sigmoid, tanh, softmax.',
-    example: 'ReLU(x) = max(0, x) — the default for hidden layers because its gradient does not shrink for positive inputs.',
+    example: 'ReLU(x) = max(0, x). The default for hidden layers because its gradient does not shrink for positive inputs.',
     related: ['relu', 'gelu', 'softmax', 'vanishing-gradient'],
   },
   {
@@ -188,7 +188,7 @@ export const coreTerms: GlossaryTerm[] = [
     category: 'Evaluation',
     simple: 'One number balancing precision and recall.',
     technical: 'Harmonic mean: 2PR / (P + R). F-beta weights recall higher (beta > 1) or precision higher (beta < 1).',
-    example: 'Precision 0.8 and recall 0.4 gives F1 = 0.53 — the harmonic mean punishes the weaker side.',
+    example: 'Precision 0.8 and recall 0.4 gives F1 = 0.53. The harmonic mean punishes the weaker side.',
     related: ['precision', 'recall', 'confusion-matrix'],
   },
   {
@@ -232,7 +232,7 @@ export const coreTerms: GlossaryTerm[] = [
     category: 'Mathematics',
     simple: 'The direction in which the loss increases fastest.',
     technical: 'The vector of partial derivatives of the loss with respect to each parameter. Training steps in the negative direction.',
-    example: 'A zero gradient means a flat region — a minimum, a maximum, or a saddle point.',
+    example: 'A zero gradient means a flat region. A minimum, a maximum, or a saddle point.',
     related: ['gradient-descent', 'backpropagation', 'learning-rate'],
   },
   {
@@ -275,7 +275,7 @@ export const coreTerms: GlossaryTerm[] = [
     category: 'Data',
     simple: 'Filling in missing values.',
     technical: 'Mean, median, most-frequent, a dedicated "missing" category, or model-based. Parameters must be fit on training data only.',
-    example: 'Add an `x_was_missing` flag alongside the filled value — absence is often predictive.',
+    example: 'Add an `x_was_missing` flag alongside the filled value: absence is often predictive.',
     related: ['data-leakage', 'preprocessing'],
   },
   {
@@ -326,7 +326,7 @@ export const coreTerms: GlossaryTerm[] = [
     slug: 'layer-normalisation',
     category: 'Deep Learning',
     simple: 'Rescaling each example’s features rather than each feature across the batch.',
-    technical: 'Normalises over the feature dimension per token, so behaviour is identical at any batch size — which is why transformers use it.',
+    technical: 'Normalises over the feature dimension per token, so behaviour is identical at any batch size, which is why transformers use it.',
     related: ['batch-normalisation', 'transformer'],
   },
   {
@@ -512,7 +512,7 @@ export const coreTerms: GlossaryTerm[] = [
     slug: 'regularisation',
     category: 'Machine Learning',
     simple: 'Deliberately constraining a model so it generalises better.',
-    technical: 'L1 and L2 penalties, dropout, weight decay, early stopping, data augmentation — anything that trades training fit for held-out performance.',
+    technical: 'L1 and L2 penalties, dropout, weight decay, early stopping, data augmentation. Anything that trades training fit for held-out performance.',
     related: ['overfitting', 'dropout', 'weight-decay'],
   },
   {
@@ -528,7 +528,7 @@ export const coreTerms: GlossaryTerm[] = [
     slug: 'residual-connection',
     category: 'Deep Learning',
     simple: 'Adding a layer’s input to its output.',
-    technical: 'y = x + f(x). Gives gradients an unobstructed path backwards, which is what made very deep networks — and every transformer — trainable.',
+    technical: 'y = x + f(x). Gives gradients an unobstructed path backwards, which is what made very deep networks, and every transformer, trainable.',
     related: ['backpropagation', 'transformer', 'vanishing-gradient'],
   },
   {

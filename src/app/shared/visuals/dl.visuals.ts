@@ -210,7 +210,7 @@ interface Layer {
 })
 export class NeuralNetVisual {
   protected readonly layers: Layer[] = [
-    { units: 6, label: 'input · 784', detail: 'Flattened 28x28 pixels. No parameters — this is just the data.' },
+    { units: 6, label: 'input · 784', detail: 'Flattened 28x28 pixels. No parameters. This is just the data.' },
     { units: 8, label: 'hidden · 128', detail: '784 x 128 weights + 128 biases = 100,480 parameters, then a ReLU.' },
     { units: 5, label: 'hidden · 64', detail: '128 x 64 + 64 = 8,256 parameters, then a ReLU.' },
     { units: 3, label: 'output · 10', detail: '64 x 10 + 10 = 650 parameters, then a softmax over ten classes.' },
@@ -246,7 +246,7 @@ const KERNELS: Record<string, { label: string; values: number[][]; note: string 
       [-1, 0, 1],
       [-1, 0, 1],
     ],
-    note: 'Positive on the right, negative on the left — responds where brightness changes horizontally.',
+    note: 'Positive on the right, negative on the left, responds where brightness changes horizontally.',
   },
   sharpen: {
     label: 'Sharpen',

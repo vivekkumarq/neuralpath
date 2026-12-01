@@ -1,10 +1,10 @@
 # NeuralPath
 
-**A structured AI/ML engineering curriculum — from machine learning fundamentals to LLM, RAG and agent engineering.**
+**A structured AI/ML engineering curriculum, from machine learning fundamentals to LLM, RAG and agent engineering.**
 
 Live site: **https://neuralpath.duckdns.org**
 
-A static, interactive learning platform that answers one question in order: *I know little or nothing about AI/ML — where do I start, what comes next, why does it matter, and how do I practise it?*
+A static, interactive learning platform that answers one question in order: *I know little or nothing about AI/ML, where do I start, what comes next, why does it matter, and how do I practise it?*
 
 ---
 
@@ -40,17 +40,18 @@ Every topic has to answer six questions before it is considered finished: what i
 ## Features
 
 - **Interactive figures, not decoration.** Move the learning rate and watch gradient descent diverge; edit a confusion matrix and watch precision and recall pull apart; click a token and see what attention weights; step through the RAG pipeline and the agent loop.
-- **Interview preparation** with answers, reasoning, the mistake that sounds right, and the follow-up questions — filterable by category, difficulty and question type, with a practice mode and a random-question drill.
+- **Moving walkthroughs** on 20 key topics: watch a request, a gradient or a document move through the system step by step, with what breaks and how it is fixed. Play, pause, or step with the arrow keys. They live in `src/app/data/flows.ts`.
+- **Interview preparation** with answers, reasoning, the mistake that sounds right, and the follow-up questions: filterable by category, difficulty and question type, with a practice mode and a random-question drill.
 - **Progress tracking and bookmarks** in `localStorage`. No account, no backend, nothing leaves the browser.
 - **Command palette** (<kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd>) searching topics, modules, questions, projects, glossary terms and resources at once.
-- **Learner profiles** — pick "developer moving into AI", "interview candidate" and so on, and the roadmap reorders around it.
+- **Learner profiles**: pick "developer moving into AI", "interview candidate" and so on, and the roadmap reorders around it.
 - **Dark and light themes**, focus mode, reading progress, table of contents, prev/next, copy-to-clipboard code blocks.
 - **Accessible and responsive**: semantic HTML, keyboard navigation, visible focus states, ARIA labels, `prefers-reduced-motion` respected, mobile navigation designed rather than shrunk.
 
 ## Technology
 
 - **Angular 22** with standalone components, signals and strict TypeScript
-- **SCSS** with CSS custom properties for theming — no UI framework
+- **SCSS** with CSS custom properties for theming. No UI framework
 - **Hand-written SVG and CSS** for every diagram, so they scale, theme correctly and cost almost nothing to download
 - **No backend, no database, no authentication, no analytics, no runtime dependencies** beyond Angular and RxJS
 - Route-level code splitting; the interview bank, glossary, projects and resources load on demand, while the curriculum itself ships in the initial bundle because the sidebar lists every topic
@@ -105,7 +106,7 @@ To deploy elsewhere, build with the base href for that host and serve `dist/neur
 
 ## Sources and originality
 
-All explanations, examples, diagrams, quizzes, projects and interview answers are original work written for this site. Where a claim belongs to someone else — a paper, a benchmark, a documented API behaviour — it is linked to its primary source. The learning structure was informed by two external Udemy courses, which are credited and linked on the resources page as optional companions; no course material is reproduced, and the site stands on its own.
+All explanations, examples, diagrams, quizzes, projects and interview answers are original work written for this site. Where a claim belongs to someone else (a paper, a benchmark, a documented API behaviour) it is linked to its primary source. The learning structure was informed by two external Udemy courses, which are credited and linked on the resources page as optional companions; no course material is reproduced, and the site stands on its own.
 
 The [what to learn now](https://neuralpath.duckdns.org/now) page carries a review date, because that kind of claim expires. If it looks stale, trust the linked source over this site.
 

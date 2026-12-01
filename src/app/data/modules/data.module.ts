@@ -50,15 +50,15 @@ print(x.shape, standardised.mean(axis=0).round(6))
         { kind: 'heading', text: 'Broadcasting' },
         {
           kind: 'text',
-          body: 'When shapes differ, NumPy aligns them from the right and stretches any dimension of size 1. `(100000, 4)` minus `(4,)` works because the row vector is applied to every row — that is the whole mechanism behind per-feature scaling and bias addition.',
+          body: 'When shapes differ, NumPy aligns them from the right and stretches any dimension of size 1. `(100000, 4)` minus `(4,)` works because the row vector is applied to every row: that is the whole mechanism behind per-feature scaling and bias addition.',
         },
         {
           kind: 'table',
           head: ['Shape A', 'Shape B', 'Result'],
           rows: [
-            ['(3, 4)', '(4,)', '(3, 4) — B applied to each row'],
-            ['(3, 4)', '(3, 1)', '(3, 4) — B applied to each column'],
-            ['(3, 4)', '(3,)', 'Error — 4 and 3 do not align'],
+            ['(3, 4)', '(4,)', '(3, 4): B applied to each row'],
+            ['(3, 4)', '(3, 1)', '(3, 4): B applied to each column'],
+            ['(3, 4)', '(3,)', 'Error: 4 and 3 do not align'],
             ['(2, 1, 4)', '(3, 4)', '(2, 3, 4)'],
           ],
         },
@@ -92,7 +92,7 @@ print(x.shape, standardised.mean(axis=0).round(6))
       module: 'data',
       level: 'beginner',
       minutes: 9,
-      summary: 'DataFrames, selection, group-by aggregation and joins — the tabular workhorse.',
+      summary: 'DataFrames, selection, group-by aggregation and joins. The tabular workhorse.',
       why: 'Most real datasets arrive as CSV, Parquet or SQL rows. pandas is where you inspect them, fix them and turn them into the numeric matrix a model wants.',
       prerequisites: ['numpy-arrays'],
       outcomes: [
@@ -115,7 +115,7 @@ print(x.shape, standardised.mean(axis=0).round(6))
 df = pd.read_csv("churn.csv")
 
 df.shape             # rows, columns
-df.dtypes            # what pandas inferred — check for object where you expect numbers
+df.dtypes            # what pandas inferred: check for object where you expect numbers
 df.head(3)
 df.describe()        # numeric ranges: spot impossible values
 df.isna().sum()      # missing values per column
@@ -156,7 +156,7 @@ merged = df.merge(plans, on="plan", how="left", validate="many_to_one")`,
             ],
             answer: 1,
             explanation:
-              'A left join keeps every left row once per match on the right. Duplicate keys on the right multiply rows — which then double-counts those customers in every downstream metric.',
+              'A left join keeps every left row once per match on the right. Duplicate keys on the right multiply rows, which then double-counts those customers in every downstream metric.',
           },
         },
       ],
@@ -172,7 +172,7 @@ merged = df.merge(plans, on="plan", how="left", validate="many_to_one")`,
       module: 'data',
       level: 'beginner',
       minutes: 12,
-      summary: 'Imputation, encoding and normalisation — with the fit/transform rule that keeps them honest.',
+      summary: 'Imputation, encoding and normalisation, with the fit/transform rule that keeps them honest.',
       why: 'Models cannot read blanks, strings or wildly different scales. How you fill, encode and scale is a modelling decision, and doing it before the split leaks information from the test set.',
       prerequisites: ['pandas-dataframes'],
       outcomes: [
@@ -182,14 +182,15 @@ merged = df.merge(plans, on="plan", how="left", validate="many_to_one")`,
       ],
       tags: ['preprocessing', 'encoding', 'scaling'],
       blocks: [
+        { kind: 'flow', id: 'cleaning-and-preprocessing' },
 
         {
           kind: 'text',
-          body: 'This is where most of the time goes, and the ratio is not a failure of planning — it is the job. A model is a function of its input, so every decision made here is baked into everything downstream, and a modelling trick almost never recovers from a data decision made badly.',
+          body: 'This is where most of the time goes, and the ratio is not a failure of planning. It is the job. A model is a function of its input, so every decision made here is baked into everything downstream, and a modelling trick almost never recovers from a data decision made badly.',
         },
         {
           kind: 'text',
-          body: 'Before changing anything, find out why the data looks the way it does. A missing value can mean the sensor failed, the question was skipped, the field did not exist before 2023, or the value was zero and got lost. Those have different correct treatments, and no amount of staring at the distribution will distinguish them — it is a question for whoever produced the data.',
+          body: 'Before changing anything, find out why the data looks the way it does. A missing value can mean the sensor failed, the question was skipped, the field did not exist before 2023, or the value was zero and got lost. Those have different correct treatments, and no amount of staring at the distribution will distinguish them. It is a question for whoever produced the data.',
         },
         {
           kind: 'heading',
@@ -197,7 +198,7 @@ merged = df.merge(plans, on="plan", how="left", validate="many_to_one")`,
         },
         {
           kind: 'text',
-          body: 'The mechanism determines the fix. If values are missing completely at random, dropping rows is unbiased but wasteful. If missingness depends on an observed variable, imputation conditioned on that variable works. If it depends on the *unobserved* value itself — high earners declining to state income — no imputation is safe, and the honest move is to model missingness explicitly with an indicator column. That indicator is often predictive in its own right.',
+          body: 'The mechanism determines the fix. If values are missing completely at random, dropping rows is unbiased but wasteful. If missingness depends on an observed variable, imputation conditioned on that variable works. If it depends on the *unobserved* value itself (high earners declining to state income) no imputation is safe, and the honest move is to model missingness explicitly with an indicator column. That indicator is often predictive in its own right.',
         },
         {
           kind: 'heading',
@@ -205,13 +206,13 @@ merged = df.merge(plans, on="plan", how="left", validate="many_to_one")`,
         },
         {
           kind: 'text',
-          body: 'An impossible value is an error: a negative age, a heart rate of 400. A merely extreme value may be the most important row in the dataset — the fraud, the failure, the outage. Deleting outliers because they are inconvenient is how anomaly signal gets quietly removed. Decide by asking whether the value is *possible*, not whether it is *rare*.',
+          body: 'An impossible value is an error: a negative age, a heart rate of 400. A merely extreme value may be the most important row in the dataset. The fraud, the failure, the outage. Deleting outliers because they are inconvenient is how anomaly signal gets quietly removed. Decide by asking whether the value is *possible*, not whether it is *rare*.',
         },
         {
           kind: 'note',
           tone: 'warn',
           title: 'Fit on train, apply to everything',
-          body: 'Every statistic used to clean — a mean for imputation, a scaler range, a category list — must come from the training split alone. Computing it over the full dataset is the most common leak in applied machine learning, and it inflates every score you report afterwards. Put the steps in a pipeline so it cannot happen by accident.',
+          body: 'Every statistic used to clean (a mean for imputation, a scaler range, a category list) must come from the training split alone. Computing it over the full dataset is the most common leak in applied machine learning, and it inflates every score you report afterwards. Put the steps in a pipeline so it cannot happen by accident.',
         },
         { kind: 'heading', text: 'Choosing an imputation strategy' },
         {
@@ -221,7 +222,7 @@ merged = df.merge(plans, on="plan", how="left", validate="many_to_one")`,
             ['Drop rows', 'Few rows affected, missing at random', 'Throws away data; biased if missingness is informative'],
             ['Drop column', 'Mostly empty column', 'Loses a signal if absence itself is predictive'],
             ['Mean / median fill', 'Numeric, roughly symmetric', 'Shrinks variance; median is safer with outliers'],
-            ['Category "missing"', 'Categorical features', 'None serious — often the best option'],
+            ['Category "missing"', 'Categorical features', 'None serious, often the best option'],
             ['Model-based (KNN, iterative)', 'Few columns, strong correlations', 'Slow; can leak if fit on all data'],
           ],
         },
@@ -229,16 +230,16 @@ merged = df.merge(plans, on="plan", how="left", validate="many_to_one")`,
           kind: 'note',
           tone: 'info',
           title: 'Missingness is a feature',
-          body: 'A blank income field on a loan application is not random. Add a boolean `income_missing` column alongside the imputed value — models frequently find it more predictive than the value itself.',
+          body: 'A blank income field on a loan application is not random. Add a boolean `income_missing` column alongside the imputed value: models frequently find it more predictive than the value itself.',
         },
         { kind: 'heading', text: 'Encoding categories' },
         {
           kind: 'list',
           items: [
-            '**One-hot** — one binary column per category. Default for nominal features with modest cardinality.',
-            '**Ordinal** — integers, but only when order is real (`small < medium < large`). Applied to city names it invents a false ranking.',
-            '**Target / frequency encoding** — replace a category with a statistic of the target or its count. Powerful for high cardinality, and leaks badly if computed before the split.',
-            '**Embeddings** — learned dense vectors, used when cardinality is in the thousands (user ids, product ids).',
+            '**One-hot**: one binary column per category. Default for nominal features with modest cardinality.',
+            '**Ordinal**: integers, but only when order is real (`small < medium < large`). Applied to city names it invents a false ranking.',
+            '**Target / frequency encoding**: replace a category with a statistic of the target or its count. Powerful for high cardinality, and leaks badly if computed before the split.',
+            '**Embeddings**: learned dense vectors, used when cardinality is in the thousands (user ids, product ids).',
           ],
         },
         { kind: 'heading', text: 'Scaling' },
@@ -249,7 +250,7 @@ merged = df.merge(plans, on="plan", how="left", validate="many_to_one")`,
             ['Standardisation', '(x - mean) / std', 'Default; linear models, SVM, neural networks, PCA'],
             ['Min-max', '(x - min) / (max - min)', 'Bounded inputs needed, e.g. image pixels'],
             ['Robust', '(x - median) / IQR', 'Heavy outliers'],
-            ['None', '—', 'Trees and gradient boosting — splits are order-based'],
+            ['None', ' (', 'Trees and gradient boosting) splits are order-based'],
           ],
         },
         {
@@ -287,7 +288,7 @@ print(model.score(X_test, y_test))`,
           kind: 'note',
           tone: 'warn',
           title: 'The fit/transform rule',
-          body: 'Fit on train, transform everything. Calling `fit` on the full dataset — even just for a scaler — lets test-set statistics into training, and your reported score becomes optimistic for no good reason.',
+          body: 'Fit on train, transform everything. Calling `fit` on the full dataset (even just for a scaler) lets test-set statistics into training, and your reported score becomes optimistic for no good reason.',
         },
         {
           kind: 'quiz',
@@ -296,7 +297,7 @@ print(model.score(X_test, y_test))`,
             prompt: 'You standardise the whole dataset, then split into train and test. What is wrong?',
             options: [
               'Nothing, scaling is harmless',
-              'The test set’s mean and variance influenced the training features — mild leakage',
+              'The test set’s mean and variance influenced the training features: mild leakage',
               'Standardisation requires a normal distribution',
               'The split must come before loading',
             ],
@@ -331,7 +332,7 @@ print(model.score(X_test, y_test))`,
 
         {
           kind: 'text',
-          body: 'A model can only use what you put in front of it. Feature engineering is the work of turning raw columns into inputs that expose the structure you believe exists — and on tabular problems it routinely moves accuracy more than swapping one model for another.',
+          body: 'A model can only use what you put in front of it. Feature engineering is the work of turning raw columns into inputs that expose the structure you believe exists, and on tabular problems it routinely moves accuracy more than swapping one model for another.',
         },
         {
           kind: 'text',
@@ -343,7 +344,7 @@ print(model.score(X_test, y_test))`,
         },
         {
           kind: 'text',
-          body: '**Categoricals** need encoding. One-hot is safe for low cardinality; for high cardinality it explodes the column count, and target encoding — replacing a category with the mean outcome for that category — is the usual answer, computed strictly inside the training fold. **Skewed numerics** often benefit from a log transform, because most models care about relative differences and a long tail otherwise dominates. **Ratios and differences** between columns frequently matter more than either column alone: price per square metre beats price and area separately.',
+          body: '**Categoricals** need encoding. One-hot is safe for low cardinality; for high cardinality it explodes the column count, and target encoding (replacing a category with the mean outcome for that category) is the usual answer, computed strictly inside the training fold. **Skewed numerics** often benefit from a log transform, because most models care about relative differences and a long tail otherwise dominates. **Ratios and differences** between columns frequently matter more than either column alone: price per square metre beats price and area separately.',
         },
         {
           kind: 'heading',
@@ -351,7 +352,7 @@ print(model.score(X_test, y_test))`,
         },
         {
           kind: 'text',
-          body: 'Every statistic used to build a feature — a mean, a standard deviation, a category frequency — must be computed from training data only, then applied to validation and test. Compute it over the whole dataset first and information about the test set leaks into training. The score improves, and the improvement is imaginary. This is what `Pipeline` exists for: it binds the transformation to the fit so cross-validation cannot accidentally cheat.',
+          body: 'Every statistic used to build a feature (a mean, a standard deviation, a category frequency) must be computed from training data only, then applied to validation and test. Compute it over the whole dataset first and information about the test set leaks into training. The score improves, and the improvement is imaginary. This is what `Pipeline` exists for: it binds the transformation to the fit so cross-validation cannot accidentally cheat.',
         },
         {
           kind: 'note',
@@ -363,11 +364,11 @@ print(model.score(X_test, y_test))`,
           kind: 'list',
           items: [
             '**Ratios and differences** — `spend / tenure` or `balance - credit_limit` often carry the signal that neither column has alone.',
-            '**Aggregates** — per-customer mean, max and count over history, joined back onto each row.',
-            '**Time** — hour of day, day of week, days since last event. Encode cyclic values as sine/cosine so 23:00 and 00:00 sit next to each other.',
-            '**Counts and lengths** — number of words, number of prior tickets, number of failed logins.',
-            '**Interactions** — the product or concatenation of two features, when the effect of one depends on the other.',
-            '**Binning** — turn a continuous variable into ranges when the relationship is a step rather than a slope.',
+            '**Aggregates**: per-customer mean, max and count over history, joined back onto each row.',
+            '**Time**: hour of day, day of week, days since last event. Encode cyclic values as sine/cosine so 23:00 and 00:00 sit next to each other.',
+            '**Counts and lengths**: number of words, number of prior tickets, number of failed logins.',
+            '**Interactions**: the product or concatenation of two features, when the effect of one depends on the other.',
+            '**Binning**: turn a continuous variable into ranges when the relationship is a step rather than a slope.',
           ],
         },
         {
@@ -433,7 +434,7 @@ df["used_support"] = (df["support_tickets"] > 0).astype(int)`,
           kind: 'steps',
           items: [
             { title: 'Shape and types', body: 'How many rows and columns? Which columns arrived as strings that should be numbers or dates?' },
-            { title: 'Target distribution', body: 'For classification, the class balance. For regression, the shape and tail — heavy skew usually wants a log transform.' },
+            { title: 'Target distribution', body: 'For classification, the class balance. For regression, the shape and tail: heavy skew usually wants a log transform.' },
             { title: 'Per-feature distributions', body: 'Histograms for numeric, value counts for categorical. Look for impossible values: age 200, negative prices, one category holding 98% of rows.' },
             { title: 'Relationships', body: 'Correlation with the target for numeric features; group means per category. This is also how you find duplicate columns.' },
             { title: 'Missingness', body: 'How much, in which columns, and whether it correlates with the target.' },
@@ -472,7 +473,7 @@ print(df.corr(numeric_only=True)["churned"].sort_values(ascending=False).head(6)
               'Drop the column',
               'Log-transform it (log1p) to compress the tail',
               'One-hot encode it',
-              'Nothing — linear models are scale invariant',
+              'Nothing: linear models are scale invariant',
             ],
             answer: 1,
             explanation:

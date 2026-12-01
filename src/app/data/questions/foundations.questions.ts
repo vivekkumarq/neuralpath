@@ -9,7 +9,7 @@ export const foundationsQuestions: InterviewQuestion[] = [
     difficulty: 'beginner',
     kind: 'conceptual',
     answer:
-      'When the collection is a fixed-shape record that should not change, and when it needs to be hashable — a tuple can be a dictionary key or a set member, a list cannot.',
+      'When the collection is a fixed-shape record that should not change, and when it needs to be hashable. A tuple can be a dictionary key or a set member, a list cannot.',
     explanation:
       'Immutability also makes intent explicit: a tuple signals "these fields belong together", such as an array shape or a coordinate.',
     mistake: 'Claiming tuples are used mainly because they are faster. The speed difference is negligible; immutability and hashability are the reasons.',
@@ -49,17 +49,17 @@ export const foundationsQuestions: InterviewQuestion[] = [
         for line in handle:        # one line in memory at a time
             yield json.loads(line)`,
     },
-    mistake: 'Saying a generator is just a faster list. It is lazy and single-pass — you cannot index it or iterate it twice.',
+    mistake: 'Saying a generator is just a faster list. It is lazy and single-pass. You cannot index it or iterate it twice.',
     followUps: ['What does `yield` do to the function?', 'How do you get the length of a generator?'],
   },
   {
     id: 'py-shallow-deep',
-    question: 'Shallow copy versus deep copy — where does this bite in ML code?',
+    question: 'Shallow copy versus deep copy. Where does this bite in ML code?',
     category: 'Python',
     difficulty: 'intermediate',
     kind: 'debugging',
     answer:
-      'A shallow copy copies the container but shares the nested objects. Mutating a nested config dict, or a list of arrays, then changes both copies — which silently corrupts experiment configurations and augmentation pipelines.',
+      'A shallow copy copies the container but shares the nested objects. Mutating a nested config dict, or a list of arrays, then changes both copies, which silently corrupts experiment configurations and augmentation pipelines.',
     mistake: 'Using `dict(config)` for a nested configuration and assuming the copy is independent.',
     followUps: ['How do you deep copy a PyTorch model?', 'Why is deep copying a large array expensive?'],
   },
@@ -110,7 +110,7 @@ def embed(text: str) -> tuple[float, ...]:
 col = np.array([1, 2, 3])
 
 x - col              # applied to each ROW
-x - col[:, None]     # applied to each COLUMN — usually what was meant`,
+x - col[:, None]     # applied to each COLUMN, usually what was meant`,
     },
     followUps: ['What shapes are incompatible?', 'How does this relate to adding a bias vector in a layer?'],
   },
@@ -122,7 +122,7 @@ x - col[:, None]     # applied to each COLUMN — usually what was meant`,
     kind: 'conceptual',
     answer:
       '`.loc` selects by label and its slices are inclusive of the end point. `.iloc` selects by integer position and its slices exclude the end, like Python lists.',
-    mistake: 'Using `.loc[0:5]` on a default integer index and expecting five rows — you get six.',
+    mistake: 'Using `.loc[0:5]` on a default integer index and expecting five rows. You get six.',
     followUps: ['What happens after `reset_index`?', 'Why does chained indexing raise a warning?'],
   },
   {

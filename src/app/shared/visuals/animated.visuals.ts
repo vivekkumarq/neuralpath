@@ -228,7 +228,7 @@ export class TrainingCurveVisual {
 
   protected readonly verdict = computed(() => {
     const epoch = this.epoch();
-    if (epoch < 4) return 'Both falling — the model is learning the pattern.';
+    if (epoch < 4) return 'Both falling: the model is learning the pattern.';
     if (epoch < this.best) return 'Still improving on data it has never seen.';
     if (epoch < this.best + 4) return 'Validation flattens. This is where to stop.';
     return 'Training keeps falling, validation rises: memorisation, not learning.';
@@ -394,7 +394,7 @@ export class KMeansVisual {
     if (round === 0) return 'Centroids start at arbitrary positions.';
     if (round === 1) return 'Each point joins its nearest centroid.';
     if (round < 4) return `Round ${round}: centroids move to the mean of their members.`;
-    return 'Converged — assignments stop changing.';
+    return 'Converged: assignments stop changing.';
   });
 
   protected colour(index: number): string {

@@ -9,8 +9,8 @@ export const aiAgentsModule: Module = {
   tagline: 'Loops, tools, memory, orchestration and the reliability problem.',
   description:
     'An agent is a model in a loop with tools and a goal. The concepts are simple; making one ' +
-    'dependable is not. This stage covers the engineering — state, error handling, limits, ' +
-    'evaluation and guardrails — rather than promoting any particular framework.',
+    'dependable is not. This stage covers the engineering: state, error handling, limits, ' +
+    'evaluation and guardrails, rather than promoting any particular framework.',
   topics: [
     {
       slug: 'what-is-an-agent',
@@ -19,7 +19,7 @@ export const aiAgentsModule: Module = {
       level: 'advanced',
       minutes: 9,
       summary: 'The agent loop, the workflow/agent distinction, and when to use which.',
-      why: 'Much of what is marketed as an agent is a fixed pipeline with an LLM in it — which is often the better design. Knowing the difference keeps you from adding non-determinism you did not need.',
+      why: 'Much of what is marketed as an agent is a fixed pipeline with an LLM in it, which is often the better design. Knowing the difference keeps you from adding non-determinism you did not need.',
       prerequisites: ['structured-output-and-tools'],
       outcomes: [
         'Describe the perceive–decide–act loop',
@@ -31,7 +31,7 @@ export const aiAgentsModule: Module = {
         { kind: 'visual', id: 'agent-loop', caption: 'The loop: observe, decide, act, observe again.' },
         {
           kind: 'text',
-          body: 'An agent receives a goal, decides on an action, executes it through a tool, observes the result, and repeats until it believes the goal is met or a limit stops it. The model provides the decision; your code provides everything else — and everything else is where reliability comes from.',
+          body: 'An agent receives a goal, decides on an action, executes it through a tool, observes the result, and repeats until it believes the goal is met or a limit stops it. The model provides the decision; your code provides everything else, and everything else is where reliability comes from.',
         },
         {
           kind: 'table',
@@ -39,7 +39,7 @@ export const aiAgentsModule: Module = {
           rows: [
             ['Control flow', 'You write it', 'The model chooses it'],
             ['Predictability', 'High', 'Low'],
-            ['Debugging', 'Straightforward', 'Hard — the path differs per run'],
+            ['Debugging', 'Straightforward', 'Hard. The path differs per run'],
             ['Cost per request', 'Known', 'Variable'],
             ['Fits', 'Known task shapes', 'Open-ended tasks where the steps are not knowable in advance'],
           ],
@@ -118,6 +118,7 @@ def run(goal: str) -> str:
       ],
       tags: ['tools', 'function calling', 'errors'],
       blocks: [
+        { kind: 'flow', id: 'tool-calling' },
 
         {
           kind: 'text',
@@ -125,7 +126,7 @@ def run(goal: str) -> str:
         },
         {
           kind: 'text',
-          body: 'The important thing to understand is that **the model never executes anything**. It emits a name and a JSON argument object. Your code decides whether to run it, runs it, and feeds the result back. Every security property of the system lives on your side of that line — the model is proposing, not acting.',
+          body: 'The important thing to understand is that **the model never executes anything**. It emits a name and a JSON argument object. Your code decides whether to run it, runs it, and feeds the result back. Every security property of the system lives on your side of that line. The model is proposing, not acting.',
         },
         {
           kind: 'steps',
@@ -213,7 +214,7 @@ def get_order_status(order_id: str, user_id: str) -> dict:
             ],
             answer: 1,
             explanation:
-              'Selection accuracy falls as the choice grows and as descriptions get vaguer. A small set of unambiguous, well-documented tools is the most reliable configuration — and the easiest to secure.',
+              'Selection accuracy falls as the choice grows and as descriptions get vaguer. A small set of unambiguous, well-documented tools is the most reliable configuration, and the easiest to secure.',
           },
         },
       ],
@@ -230,7 +231,7 @@ def get_order_status(order_id: str, user_id: str) -> dict:
       level: 'advanced',
       minutes: 9,
       summary: 'What an agent remembers, where that lives, and how multi-step work is coordinated.',
-      why: 'Context windows are finite and loops are long. Where state lives decides whether an agent can be resumed, audited and debugged — or whether a crash loses everything.',
+      why: 'Context windows are finite and loops are long. Where state lives decides whether an agent can be resumed, audited and debugged, or whether a crash loses everything.',
       prerequisites: ['what-is-an-agent'],
       outcomes: [
         'Separate working memory, session memory and long-term memory',
@@ -259,18 +260,18 @@ def get_order_status(order_id: str, user_id: str) -> dict:
         {
           kind: 'list',
           items: [
-            '**Single agent, many tools** — the simplest thing that works. Start here.',
-            '**Chain** — fixed sequence of specialised calls. Predictable and easy to test.',
-            '**Router** — one classifier call dispatches to a specialised handler. Cheap and very effective.',
-            '**Orchestrator and workers** — a planner splits work, workers execute in parallel, results are merged. Good for research and multi-document tasks.',
-            '**Reflection** — a second pass critiques the first. Improves quality on writing and code; roughly doubles cost.',
+            '**Single agent, many tools**: the simplest thing that works. Start here.',
+            '**Chain**: fixed sequence of specialised calls. Predictable and easy to test.',
+            '**Router**: one classifier call dispatches to a specialised handler. Cheap and very effective.',
+            '**Orchestrator and workers**: a planner splits work, workers execute in parallel, results are merged. Good for research and multi-document tasks.',
+            '**Reflection**: a second pass critiques the first. Improves quality on writing and code; roughly doubles cost.',
           ],
         },
         {
           kind: 'note',
           tone: 'warn',
           title: 'Multi-agent multiplies failure modes',
-          body: 'Every handoff is a place for context to be lost and for cost to double. Add a second agent when a single one demonstrably cannot do the job — not because the architecture diagram looks better with more boxes.',
+          body: 'Every handoff is a place for context to be lost and for cost to double. Add a second agent when a single one demonstrably cannot do the job, not because the architecture diagram looks better with more boxes.',
         },
         {
           kind: 'quiz',
@@ -343,7 +344,7 @@ def get_order_status(order_id: str, user_id: str) -> dict:
           kind: 'note',
           tone: 'warn',
           title: 'A human gate beats a clever prompt',
-          body: 'For anything irreversible — sending, paying, deleting, publishing — no amount of prompting makes autonomous execution safe, because the failure is unbounded while the saving is a click. Put a confirmation in the path and state plainly what is about to happen.',
+          body: 'For anything irreversible (sending, paying, deleting, publishing) no amount of prompting makes autonomous execution safe, because the failure is unbounded while the saving is a click. Put a confirmation in the path and state plainly what is about to happen.',
         },
         {
           kind: 'text',
@@ -360,7 +361,7 @@ def get_order_status(order_id: str, user_id: str) -> dict:
             '**Shorten the chain.** Fewer steps is the most effective reliability measure available.',
             '**Validate every tool result** before it re-enters the loop, rather than trusting it downstream.',
             '**Make actions idempotent** and carry an idempotency key, so a retry cannot double-charge.',
-            '**Cap everything** — steps, tokens, wall-clock time, spend per task.',
+            '**Cap everything**: steps, tokens, wall-clock time, spend per task.',
             '**Checkpoint** after each successful step.',
             '**Fail loudly.** A clear "I could not complete this" beats a confident fabricated result.',
           ],
@@ -407,7 +408,7 @@ def get_order_status(order_id: str, user_id: str) -> dict:
       level: 'advanced',
       minutes: 9,
       summary:
-        'What the frameworks actually give you — composition, state, persistence and a tool protocol — and when plain code is better.',
+        'What the frameworks actually give you (composition, state, persistence and a tool protocol) and when plain code is better.',
       why: 'Frameworks save real time on plumbing and cost real time when you fight them. Knowing which problem each one solves is what lets you pick deliberately instead of by tutorial.',
       prerequisites: ['agent-memory-and-state', 'structured-output-and-tools'],
       outcomes: [
@@ -431,7 +432,7 @@ def get_order_status(order_id: str, user_id: str) -> dict:
         { kind: 'heading', text: 'Composition' },
         {
           kind: 'text',
-          body: 'LCEL turns a chain into a single object with `invoke`, `batch` and `stream`. The value is not the syntax — it is that batching and streaming come for free at every step, and that a chain is swappable as a unit in tests.',
+          body: 'LCEL turns a chain into a single object with `invoke`, `batch` and `stream`. The value is not the syntax. It is that batching and streaming come for free at every step, and that a chain is swappable as a unit in tests.',
         },
         {
           kind: 'code',
@@ -453,7 +454,7 @@ for piece in chain.stream({"ticket": text}):      # streaming, unchanged code
         { kind: 'heading', text: 'State and persistence' },
         {
           kind: 'text',
-          body: 'LangGraph makes the thing that matters explicit: a typed state object, nodes that update it, edges that decide what runs next, and a checkpointer that writes state after every node. That last part is what makes a long run resumable and auditable — the property that separates an agent you can operate from one you can only demo.',
+          body: 'LangGraph makes the thing that matters explicit: a typed state object, nodes that update it, edges that decide what runs next, and a checkpointer that writes state after every node. That last part is what makes a long run resumable and auditable. The property that separates an agent you can operate from one you can only demo.',
         },
         {
           kind: 'code',
@@ -488,7 +489,7 @@ graph.invoke({"messages": [("user", goal)], "attempts": 0},
           kind: 'note',
           tone: 'tip',
           title: 'Write it plainly first',
-          body: 'Build the loop with the provider SDK and a dictionary of state. When the plumbing — streaming, retries, persistence, branching — starts to dominate the file, adopt the framework that solves that specific problem. Adopting first means debugging your logic through someone else’s abstraction from day one.',
+          body: 'Build the loop with the provider SDK and a dictionary of state. When the plumbing (streaming, retries, persistence, branching) starts to dominate the file, adopt the framework that solves that specific problem. Adopting first means debugging your logic through someone else’s abstraction from day one.',
         },
         {
           kind: 'note',
