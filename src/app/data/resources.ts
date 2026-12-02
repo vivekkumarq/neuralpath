@@ -208,7 +208,7 @@ export const RESOURCES: Resource[] = [
     url: 'https://www.udemy.com/course/the-ai-engineer-course-complete-ai-engineer-bootcamp/',
     kind: 'course',
     category: 'Courses',
-    note: 'A recommended paid course covering the AI engineering path from start to finish. It is published on Udemy by its own authors and listed here as an outside option, not linked to this site.',
+    note: 'A recommended paid course covering the AI engineering path from start to finish. It is published on Udemy by its own authors and listed here as an outside option, not affiliated with this site.',
     free: false,
   },
   {
@@ -216,7 +216,7 @@ export const RESOURCES: Resource[] = [
     url: 'https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/',
     kind: 'course',
     category: 'Courses',
-    note: 'A recommended paid course that goes deeper into language model engineering, RAG and fine-tuning. It is published on Udemy by its own authors and listed here as an outside option, not linked to this site.',
+    note: 'A recommended paid course that goes deeper into language model engineering, RAG and fine-tuning. It is published on Udemy by its own authors and listed here as an outside option, not affiliated with this site.',
     free: false,
   },
   {
