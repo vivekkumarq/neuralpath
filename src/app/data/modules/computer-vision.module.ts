@@ -6,7 +6,7 @@ export const computerVisionModule: Module = {
   short: 'Vision',
   stage: 7,
   level: 'intermediate',
-  tagline: 'Images as tensors, convolution, CNNs, detection and vision transformers.',
+  tagline: 'Images as tensors, convolution, CNNs, object detection and vision transformers.',
   description:
     'Vision is where deep learning first broke through, and convolution is still the clearest ' +
     'illustration of why architecture matters. This stage also introduces transfer learning. The ' +
@@ -19,35 +19,35 @@ export const computerVisionModule: Module = {
       module: 'computer-vision',
       level: 'intermediate',
       minutes: 9,
-      summary: 'Pixel grids, channels, kernels, stride and padding. The operation itself.',
-      why: 'A fully connected layer on a 224x224 image needs 150,528 weights per unit and learns nothing about locality. Convolution encodes the assumption that nearby pixels are related, which is why it works.',
+      summary: 'Pixel grids, colour channels, kernels, stride and padding, and how the operation itself works.',
+      why: 'A fully connected layer on a 224x224 image needs 150,528 weights for every unit, and it learns nothing about which pixels are near each other. Convolution builds in the idea that nearby pixels are related, and that is why it works.',
       prerequisites: ['neural-network-basics'],
       outcomes: [
-        'Read an image tensor shape and channel order',
+        'Read an image tensor\'s shape and its channel order',
         'Compute a convolution output size',
-        'Explain weight sharing and translation equivariance',
+        'Explain weight sharing, and why a pattern is found wherever it appears in the image',
       ],
       tags: ['cnn', 'convolution', 'images'],
       blocks: [
         { kind: 'flow', id: 'images-and-convolution' },
         {
           kind: 'text',
-          body: 'An RGB image is a tensor of shape `(3, H, W)`: three channels of intensity values, usually scaled to [0, 1] or standardised per channel. A batch adds a leading dimension: `(N, 3, H, W)` in PyTorch, `(N, H, W, 3)` in TensorFlow.',
+          body: 'A colour image is a tensor of shape `(3, H, W)`: three channels (red, green, blue) of brightness values, usually scaled to between 0 and 1 or standardised per channel. A batch adds a dimension at the front: `(N, 3, H, W)` in PyTorch, `(N, H, W, 3)` in TensorFlow.',
         },
-        { kind: 'visual', id: 'convolution', caption: 'Slide the kernel over the input and watch each output value being computed.' },
+        { kind: 'visual', id: 'convolution', caption: 'Slide the kernel over the input and watch each output value being worked out.' },
         {
           kind: 'text',
-          body: 'A convolution slides a small kernel over the image, computing a dot product at each position. The same kernel is used everywhere, **weight sharing**, so an edge detector learned in one corner works in all of them, and the parameter count depends on kernel size rather than image size.',
+          body: 'A convolution slides a small grid of weights (the kernel) across the image, taking a dot product at each position. The same kernel is used everywhere. This is called **weight sharing**: an edge detector learned in one corner works in every corner, and the number of parameters depends on the kernel\'s size, not the image\'s.',
         },
         {
           kind: 'math',
           expr: 'out = floor((in + 2·padding − kernel) / stride) + 1',
-          note: 'A 3x3 kernel with padding 1 and stride 1 preserves the spatial size, which is why that combination is everywhere.',
+          note: 'A 3x3 kernel with padding 1 and stride 1 keeps the image the same size, which is why you see that combination everywhere.',
         },
         {
           kind: 'code',
           lang: 'python',
-          caption: 'Shapes through a small convolutional stack',
+          caption: 'How the shapes change through a small stack of convolutions',
           code: `import torch
 from torch import nn
 
@@ -67,7 +67,7 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
           kind: 'note',
           tone: 'info',
           title: 'Pooling throws away position deliberately',
-          body: 'Max pooling keeps the strongest response in each window and discards where exactly it was. That buys a little translation invariance and shrinks the tensor; modern architectures often use strided convolutions instead, which learn the downsampling.',
+          body: 'Max pooling keeps only the strongest response in each small window and forgets exactly where it was. That makes the model a little less sensitive to small shifts and shrinks the tensor. Modern designs often use convolutions with a stride instead, which learn how to shrink.',
         },
         {
           kind: 'quiz',
@@ -76,7 +76,7 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
             prompt: 'Input 64x64, kernel 5x5, stride 2, padding 0. Output spatial size?',
             options: ['32x32', '30x30', '60x60', '31x31'],
             answer: 1,
-            explanation: 'floor((64 + 0 − 5) / 2) + 1 = floor(29.5) + 1 = 30. Without padding, each convolution shrinks the map.',
+            explanation: 'floor((64 + 0 − 5) / 2) + 1 = floor(29.5) + 1 = 30. Without padding, each convolution makes the map smaller.',
           },
         },
       ],
@@ -92,20 +92,20 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
       module: 'computer-vision',
       level: 'intermediate',
       minutes: 11,
-      summary: 'How depth builds edges into textures into objects, and what the landmark architectures contributed.',
-      why: 'The feature hierarchy is the reason pretrained vision models transfer so well: the early layers learn things every image task needs.',
+      summary: 'How stacking layers builds edges into textures and then into objects, and what each famous design added.',
+      why: 'This layered build-up of features is why pretrained vision models transfer so well: the early layers learn things every image task needs.',
       prerequisites: ['images-and-convolution'],
       outcomes: [
-        'Describe what early, middle and late layers represent',
+        'Describe what the early, middle and late layers pick up',
         'Name what ResNet, Inception and EfficientNet each fixed',
-        'Choose a backbone for a given constraint',
+        'Choose a backbone that fits a given limit on speed or size',
       ],
       tags: ['cnn', 'resnet', 'architecture'],
       blocks: [
 
         {
           kind: 'text',
-          body: 'A convolution layer finds local patterns. Stack enough of them and the patterns compose: the first layer responds to edges, the next to corners and textures made of those edges, the next to object parts, and the last to whole objects. Nobody designs that hierarchy. It falls out of training, and it is the reason convolutional networks displaced hand-engineered vision features almost overnight.',
+          body: 'A convolution layer finds small local patterns. Stack enough of them and the patterns build on each other: the first layer reacts to edges, the next to corners and textures made from those edges, the next to parts of objects, and the last to whole objects. Nobody designs that ladder. It comes out of training by itself, and it is why convolutional networks replaced hand-made vision features almost overnight.',
         },
         {
           kind: 'visual',
@@ -114,7 +114,7 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
         },
         {
           kind: 'text',
-          body: 'The architectures below are the landmarks in that story. Each one exists because the previous one hit a specific wall, so the sequence is worth reading as an argument rather than a list of names.',
+          body: 'The designs below are the milestones in that story. Each one exists because the one before it hit a particular wall, so read them as a chain of reasoning, not a list of names.',
         },
         {
           kind: 'heading',
@@ -122,46 +122,46 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
         },
         {
           kind: 'text',
-          body: '**AlexNet** proved the idea at scale in 2012. It was not conceptually new, but GPUs and ImageNet made it trainable, and it won by a margin that ended the debate. **VGG** showed that depth itself was the lever and that a stack of small 3x3 filters beats a few large ones, because two 3x3 layers see the same region as one 5x5 while using fewer parameters and adding a non-linearity in between.',
+          body: '**AlexNet** proved the idea at scale in 2012. The idea was not new, but GPUs and the ImageNet dataset made it possible to train, and it won by so much that the argument was over. **VGG** showed that depth itself was what mattered, and that a stack of small 3x3 filters beats a few big ones. Two 3x3 layers see the same area as one 5x5 layer, while using fewer parameters and adding an extra non-linear step in between.',
         },
         {
           kind: 'text',
-          body: '**ResNet** solved the problem that stopped VGG getting deeper. Beyond roughly twenty layers, accuracy got *worse*, and not from overfitting, since training error rose too. The gradient had too far to travel. A residual block adds a shortcut that carries the input straight past the layers, so a block only has to learn the *difference* it contributes. If it has nothing useful to add it can learn zero and pass the signal through untouched, which makes a 150-layer network trainable.',
+          body: '**ResNet** fixed the problem that stopped VGG going deeper. Past about twenty layers, accuracy got *worse*, and not because of overfitting, since the training error went up too. The gradient simply had too far to travel. A residual block adds a shortcut that carries the input straight past the layers, so the block only has to learn the *difference* it adds. If it has nothing useful to add, it can learn zero and let the signal pass through unchanged. That is what made a 150-layer network trainable.',
         },
         {
           kind: 'math',
           expr: 'y = F(x) + x',
-          note: 'The whole residual idea. The shortcut gives the gradient a path with no weights on it, so it reaches early layers undiminished.',
+          note: 'That is the whole residual idea. The shortcut gives the gradient a path with no weights on it, so it reaches the early layers at full strength.',
         },
         {
           kind: 'text',
-          body: '**Inception** attacked cost rather than depth: run several filter sizes in parallel and let the network choose, with 1x1 convolutions first to shrink the channel count. **EfficientNet** later showed that depth, width and input resolution should be scaled together in a fixed ratio rather than one at a time.',
+          body: '**Inception** went after cost rather than depth: run several filter sizes side by side and let the network pick, with 1x1 convolutions first to cut down the number of channels. **EfficientNet** later showed that depth, width and image resolution should be grown together in a fixed ratio, not one at a time.',
         },
         {
           kind: 'note',
           tone: 'tip',
           title: 'What this means in practice',
-          body: 'You will almost never design one of these. You will pick a pretrained backbone and fine-tune it. ResNet-50 remains the sensible default for a first attempt: well understood, widely available pretrained, and fast enough to iterate on. Reach for something larger only once you have evidence that the backbone is the limitation.',
+          body: 'You will almost never design one of these yourself. You will pick a pretrained backbone and fine-tune it. ResNet-50 is still a sensible default for a first try: well understood, easy to find pretrained, and fast enough to experiment with. Only reach for something bigger once you have evidence the backbone is what is holding you back.',
         },
         {
           kind: 'list',
           items: [
-            '**Early layers**: edges, colour transitions, simple gradients. Almost task independent.',
-            '**Middle layers**: textures, corners, repeated motifs.',
-            '**Late layers**: object parts and whole objects; here the features become task specific.',
+            '**Early layers**: edges, colour changes and simple gradients. These are almost the same for every task.',
+            '**Middle layers**: textures, corners and repeating patterns.',
+            '**Late layers**: parts of objects and whole objects. This is where the features become specific to the task.',
           ],
         },
         {
           kind: 'table',
           head: ['Architecture', 'Contribution'],
           rows: [
-            ['LeNet-5 (1998)', 'The convolution + pooling + dense template'],
-            ['AlexNet (2012)', 'Depth on GPUs with ReLU and dropout; started the era'],
-            ['VGG (2014)', 'Showed that stacking 3x3 convolutions is enough'],
-            ['Inception (2014)', 'Parallel kernel sizes; 1x1 convolutions to cut cost'],
-            ['ResNet (2015)', 'Residual connections: made 50+ layers trainable'],
+            ['LeNet-5 (1998)', 'The basic pattern of convolution, then pooling, then dense layers'],
+            ['AlexNet (2012)', 'Went deep on GPUs using ReLU and dropout, and started the deep learning era'],
+            ['VGG (2014)', 'Showed that just stacking 3x3 convolutions is enough'],
+            ['Inception (2014)', 'Several kernel sizes side by side, with 1x1 convolutions to keep the cost down'],
+            ['ResNet (2015)', 'Residual connections, which made networks of 50+ layers trainable'],
             ['MobileNet (2017)', 'Depthwise separable convolutions for phones'],
-            ['EfficientNet (2019)', 'Principled scaling of depth, width and resolution together'],
+            ['EfficientNet (2019)', 'A careful way to grow depth, width and resolution together'],
             ['ConvNeXt (2022)', 'Modernised CNN matching transformer accuracy'],
           ],
         },
@@ -169,7 +169,7 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
           kind: 'note',
           tone: 'tip',
           title: 'You will rarely design one',
-          body: 'In practice you pick a pretrained backbone that fits your latency and memory budget, and fine-tune it. Architecture knowledge is for reading papers, debugging, and choosing sensibly, not for inventing a new network on a deadline.',
+          body: 'In practice you pick a pretrained backbone that fits your speed and memory budget, and fine-tune it. Knowing the designs helps you read papers, debug and choose sensibly. It is not for inventing a new network on a deadline.',
         },
         {
           kind: 'quiz',
@@ -178,13 +178,13 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
             prompt: 'What problem did residual connections solve?',
             options: [
               'Slow inference',
-              'Gradients vanishing through very deep stacks, which capped useful depth',
+              'Gradients fading away in very deep stacks, which limited how deep a network could usefully go',
               'Overfitting on small datasets',
               'GPU memory limits',
             ],
             answer: 1,
             explanation:
-              'Before ResNet, adding layers past ~20 made training error worse. A skip connection gives gradients an unobstructed path backwards, so depth became an asset again.',
+              'Before ResNet, adding layers beyond about 20 made the training error worse. A skip connection gives gradients a clear path backwards, so extra depth became useful again.',
           },
         },
       ],
@@ -200,13 +200,13 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
       module: 'computer-vision',
       level: 'advanced',
       minutes: 8,
-      summary: 'Beyond "what is in this image": where it is, and which pixels belong to it.',
-      why: 'Most commercial vision work is detection or segmentation, not plain classification. The evaluation metrics are different too, and IoU-based metrics are a frequent interview topic.',
+      summary: 'Going beyond \'what is in this image\' to where it is, and which pixels belong to it.',
+      why: 'Most paid vision work is detection or segmentation, not simple classification. The ways of measuring results are different too, and IoU-based measures come up often in interviews.',
       prerequisites: ['cnn-architectures'],
       outcomes: [
-        'Distinguish classification, detection and the segmentation variants',
+        'Tell apart classification, detection and the kinds of segmentation',
         'Explain IoU, mAP and non-maximum suppression',
-        'Pick an approach for a given accuracy/latency budget',
+        'Pick an approach for a given accuracy and speed budget',
       ],
       tags: ['detection', 'segmentation', 'yolo', 'iou'],
       blocks: [
@@ -223,7 +223,7 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
         },
         {
           kind: 'text',
-          body: '**IoU** (intersection over union) measures box or mask overlap; a prediction usually counts as correct above 0.5. **mAP** averages precision across recall levels and classes. **Non-maximum suppression** removes duplicate boxes for the same object by keeping the highest-scoring one and dropping overlapping neighbours.',
+          body: '**IoU** (intersection over union) measures how much two boxes or masks overlap. A prediction usually counts as correct above 0.5. **mAP** averages precision across recall levels and classes. **Non-maximum suppression** removes duplicate boxes for the same object by keeping the highest-scoring box and dropping the ones that overlap it.',
         },
         {
           kind: 'math',
@@ -232,7 +232,7 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
         {
           kind: 'code',
           lang: 'python',
-          caption: 'IoU for two boxes in (x1, y1, x2, y2) form',
+          caption: 'IoU for two boxes given as (x1, y1, x2, y2)',
           code: `def iou(a: tuple[float, ...], b: tuple[float, ...]) -> float:
     x1, y1 = max(a[0], b[0]), max(a[1], b[1])
     x2, y2 = min(a[2], b[2]), min(a[3], b[3])
@@ -254,7 +254,7 @@ print(round(iou((0, 0, 10, 10), (5, 5, 15, 15)), 3))   # 0.143`,
           kind: 'note',
           tone: 'info',
           title: 'Annotation is the real cost',
-          body: 'Boxes are perhaps ten times cheaper to label than pixel masks. Before choosing instance segmentation, check whether boxes answer the business question. The budget difference is usually larger than the accuracy difference.',
+          body: 'Drawing boxes is roughly ten times cheaper than labelling every pixel. Before choosing instance segmentation, check whether boxes are enough to answer the business question. The difference in labelling budget is usually bigger than the difference in accuracy.',
         },
         {
           kind: 'quiz',
@@ -269,7 +269,7 @@ print(round(iou((0, 0, 10, 10), (5, 5, 15, 15)), 3))   # 0.143`,
             ],
             answer: 1,
             explanation:
-              'Detectors propose many candidate boxes by design. NMS keeps the best-scoring box per object and suppresses those overlapping it above an IoU threshold.',
+              'Detectors are designed to suggest many possible boxes. NMS keeps the best-scoring box for each object and removes others that overlap it by more than an IoU threshold.',
           },
         },
       ],
@@ -285,8 +285,8 @@ print(round(iou((0, 0, 10, 10), (5, 5, 15, 15)), 3))   # 0.143`,
       module: 'computer-vision',
       level: 'intermediate',
       minutes: 8,
-      summary: 'Reusing pretrained representations, and how the transformer arrived in vision.',
-      why: 'Transfer learning is the single most useful technique in applied deep learning: it turns "I need a million labelled images" into "I need a few thousand". It is also the exact mental model for fine-tuning an LLM.',
+      summary: 'Reusing what pretrained models already know, and how the transformer arrived in vision.',
+      why: 'Transfer learning is the single most useful technique in applied deep learning. It turns \'I need a million labelled images\' into \'I need a few thousand\'. It is also exactly how to think about fine-tuning a language model.',
       prerequisites: ['cnn-architectures'],
       outcomes: [
         'Choose between feature extraction and full fine-tuning',
@@ -299,15 +299,15 @@ print(round(iou((0, 0, 10, 10), (5, 5, 15, 15)), 3))   # 0.143`,
           kind: 'table',
           head: ['Strategy', 'What trains', 'Use when'],
           rows: [
-            ['Feature extraction', 'A new head only; backbone frozen', 'Few hundred images; similar domain'],
+            ['Feature extraction', 'Train only a new head, and keep the backbone frozen', 'Few hundred images; similar domain'],
             ['Partial fine-tuning', 'Head + last block(s)', 'A few thousand images'],
-            ['Full fine-tuning', 'Everything, low learning rate', 'Tens of thousands of images, or a domain shift (x-rays, satellite)'],
+            ['Full fine-tuning', 'Everything, low learning rate', 'Tens of thousands of images, or very different images from normal photos (x-rays, satellite)'],
           ],
         },
         {
           kind: 'code',
           lang: 'python',
-          caption: 'Feature extraction with a pretrained ResNet',
+          caption: 'Feature extraction using a pretrained ResNet',
           code: `import torch
 from torch import nn
 from torchvision import models
@@ -324,13 +324,13 @@ optimiser = torch.optim.AdamW(backbone.fc.parameters(), lr=1e-3)`,
         { kind: 'heading', text: 'Vision transformers' },
         {
           kind: 'text',
-          body: 'A ViT cuts the image into fixed patches (16x16 is common), flattens each into a vector, adds a positional embedding, and feeds the sequence to a standard transformer encoder. There is no convolution and no built-in locality bias, so ViTs need more data than CNNs, and given that data they scale further.',
+          body: 'A ViT cuts the image into fixed squares (16x16 is common), flattens each one into a vector, adds a position embedding, and feeds the sequence into a standard transformer encoder. There is no convolution and no built-in sense of which pixels are near each other, so ViTs need more data than CNNs. Given that data, they keep improving for longer.',
         },
         {
           kind: 'note',
           tone: 'tip',
           title: 'CLIP and joint embedding spaces',
-          body: 'Contrastively trained image/text models place pictures and captions in one vector space, which makes zero-shot classification and text-to-image search possible without task-specific training. This is also the mechanism behind multimodal LLM inputs.',
+          body: 'Image and text models trained together place pictures and captions in one shared space. That makes it possible to classify images and search images by text without any task-specific training. It is also how multimodal language models take in images.',
         },
         {
           kind: 'quiz',
@@ -339,13 +339,13 @@ optimiser = torch.optim.AdamW(backbone.fc.parameters(), lr=1e-3)`,
             prompt: 'You have 800 labelled product photos. Best approach?',
             options: [
               'Train a CNN from scratch',
-              'Freeze a pretrained backbone and train a new classification head',
+              'Freeze a pretrained backbone and train a new classification head on top',
               'Train a ViT from scratch',
               'Use k-means on raw pixels',
             ],
             answer: 1,
             explanation:
-              '800 images is far too few to learn visual features from nothing. A pretrained backbone already has them; you only need to learn the mapping from those features to your classes.',
+              '800 images is far too few to learn visual features from scratch. A pretrained backbone already has them, so you only need to learn how those features map to your classes.',
           },
         },
       ],
