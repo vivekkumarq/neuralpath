@@ -6,7 +6,7 @@ export const llmEngineeringModule: Module = {
   short: 'LLM',
   stage: 11,
   level: 'advanced',
-  tagline: 'Tokens, context, sampling parameters, embeddings and prompt infrastructure.',
+  tagline: 'Tokens, context, sampling settings, embeddings, and how to manage prompts.',
   description:
     'LLM engineering is the discipline of building dependable systems on top of a stochastic ' +
     'component. That means knowing exactly what a token is, what each sampling parameter does to ' +
@@ -19,43 +19,43 @@ export const llmEngineeringModule: Module = {
       module: 'llm-engineering',
       level: 'intermediate',
       minutes: 9,
-      summary: 'The unit of computation and billing, and how the context window is actually spent.',
-      why: 'Tokens are the currency of the entire LLM stack: latency, price and the hard limit on how much the model can see are all measured in them.',
+      summary: 'The unit that models work and charge in, and how the context window really gets used up.',
+      why: 'Tokens are the currency of everything to do with language models. Speed, price and the hard limit on how much the model can see are all measured in them.',
       prerequisites: ['text-preprocessing', 'transformer-architecture'],
       outcomes: [
-        'Estimate token counts for a given input',
-        'Budget a context window across system prompt, history and retrieval',
-        'Explain why long context is not free even when it fits',
+        'Estimate how many tokens an input will use',
+        'Share a context window between the system prompt, chat history and retrieved text',
+        'Explain why a long context still costs you even when it fits',
       ],
       tags: ['tokens', 'context window', 'cost'],
       blocks: [
         { kind: 'flow', id: 'tokens-and-context' },
         {
           kind: 'text',
-          body: 'A token is a subword piece. For ordinary English, roughly **0.75 words per token**: about four characters. Code, JSON, non-Latin scripts and rare names consume considerably more tokens per character, which is why a payload that looks small can be expensive.',
+          body: 'A token is a piece of a word. For ordinary English it is about **0.75 words per token**, or roughly four characters. Code, JSON, non-Latin scripts and unusual names use a lot more tokens per character, which is why a request that looks small can be expensive.',
         },
-        { kind: 'visual', id: 'tokenizer', caption: 'Tokenise some text and see the count.' },
+        { kind: 'visual', id: 'tokenizer', caption: 'Tokenise some text and see how many tokens it uses.' },
         {
           kind: 'table',
           head: ['Context consumer', 'Typical share', 'How to reduce it'],
           rows: [
-            ['System prompt', 'Fixed, every call', 'Trim once, carefully; cache it if the provider supports it'],
-            ['Conversation history', 'Grows without limit', 'Window it, or summarise older turns'],
-            ['Retrieved context', 'Largest variable part', 'Rerank and keep the top few chunks, not the top twenty'],
-            ['Tool definitions', 'Fixed per call', 'Register only the tools relevant to the current step'],
-            ['Output', 'Reserved, not optional', 'Set max tokens deliberately; leave room or generation truncates'],
+            ['System prompt', 'Fixed, every call', 'Trim it once, carefully, and cache it if the provider supports that'],
+            ['Conversation history', 'Grows without limit', 'Keep only the recent turns, or summarise the older ones'],
+            ['Retrieved context', 'Largest variable part', 'Rerank and keep the best few chunks, not the top twenty'],
+            ['Tool definitions', 'Fixed per call', 'Only offer the tools that matter for the current step'],
+            ['Output', 'Reserved, not optional', 'Set the maximum output length on purpose. Leave room, or the answer gets cut off'],
           ],
         },
         {
           kind: 'note',
           tone: 'warn',
-          title: '"It fits in the window" is not a design',
-          body: 'Cost is roughly linear in input tokens and attention cost is quadratic in sequence length, so a 100k-token prompt is slow and expensive on every call. Retrieval quality beats context quantity: relevance in the first few thousand tokens outperforms everything dumped in.',
+          title: '\'It fits in the window\' is not a design',
+          body: 'Cost rises roughly in step with input tokens, and attention cost rises with the square of the length, so a 100k-token prompt is slow and expensive on every call. Good retrieval beats a big context: the right text in the first few thousand tokens does better than everything dumped in.',
         },
         {
           kind: 'code',
           lang: 'python',
-          caption: 'Budgeting a request before sending it',
+          caption: 'Working out a request\'s budget before sending it',
           code: `MAX_CONTEXT = 128_000
 RESERVED_OUTPUT = 2_000
 
@@ -91,7 +91,7 @@ def build_messages(system: str, history: list[dict], chunks: list[str]) -> list[
             options: ['About 1,000', 'About 5,300', 'About 40,000', 'About 400'],
             answer: 1,
             explanation:
-              '4,000 words / 0.75 ≈ 5,333 tokens. Useful as a mental check when deciding whether a document needs chunking.',
+              '4,000 words / 0.75 ≈ 5,333 tokens. A handy mental check when deciding whether a document needs to be split into chunks.',
           },
         },
       ],
@@ -107,28 +107,28 @@ def build_messages(system: str, history: list[dict], chunks: list[str]) -> list[
       module: 'llm-engineering',
       level: 'intermediate',
       minutes: 8,
-      summary: 'How sampling turns a probability distribution into text, and which dial to turn.',
-      why: 'These parameters control the determinism of your system. Getting them wrong produces either robotic repetition or unusable variance, and the defaults are rarely right for a specific task.',
+      summary: 'How sampling turns a list of probabilities into text, and which setting to change.',
+      why: 'These settings decide how predictable your system is. Get them wrong and you get either robotic repetition or answers that vary too much to use, and the defaults are rarely right for a particular task.',
       prerequisites: ['tokens-and-context'],
       outcomes: [
-        'Explain what temperature does to the distribution',
-        'Choose between top-k and top-p and set a sensible value',
-        'Pick parameters appropriate to the task',
+        'Explain what temperature does to the probabilities',
+        'Choose between top-k and top-p, and pick a sensible value',
+        'Pick settings that suit the task',
       ],
       tags: ['temperature', 'sampling', 'top-p', 'inference'],
       blocks: [
         {
           kind: 'text',
-          body: 'At each step the model produces a probability for every token in its vocabulary. Sampling parameters reshape that distribution before one token is drawn.',
+          body: 'At every step the model gives a probability to every token in its vocabulary. Sampling settings reshape those probabilities before one token is picked.',
         },
-        { kind: 'visual', id: 'sampling', caption: 'Move temperature and top-p and watch the distribution change.' },
+        { kind: 'visual', id: 'sampling', caption: 'Move temperature and top-p and watch the probabilities change.' },
         {
           kind: 'table',
           head: ['Parameter', 'Effect', 'Typical'],
           rows: [
-            ['Temperature', 'Divides the logits: low sharpens towards the top token, high flattens', '0 for extraction, 0.7 for prose'],
+            ['Temperature', 'Divides the raw scores. Low values favour the top token more, high values even things out', '0 for pulling out data, 0.7 for writing'],
             ['Top-k', 'Keeps only the k most likely tokens', '20–50, or unused'],
-            ['Top-p (nucleus)', 'Keeps the smallest set whose probabilities sum to p', '0.9–0.95'],
+            ['Top-p (nucleus)', 'Keeps the smallest group of tokens whose probabilities add up to p', '0.9–0.95'],
             ['Frequency / presence penalty', 'Discourages repeating tokens already produced', 'Small, for long generation'],
             ['Max tokens', 'Hard cap on output length', 'Always set it'],
             ['Stop sequences', 'Ends generation at a marker', 'Useful for structured output'],
@@ -138,14 +138,14 @@ def build_messages(system: str, history: list[dict], chunks: list[str]) -> list[
           kind: 'note',
           tone: 'tip',
           title: 'Adjust one, not both',
-          body: 'Temperature and top-p both control randomness and interact confusingly. The usual practice is to fix top-p around 0.95 and tune temperature, or set temperature to 0 when you want the most deterministic behaviour available.',
+          body: 'Temperature and top-p both control randomness, and they affect each other in confusing ways. The usual approach is to leave top-p at about 0.95 and adjust temperature, or to set temperature to 0 when you want the most predictable behaviour possible.',
         },
         {
           kind: 'table',
           head: ['Task', 'Temperature', 'Why'],
           rows: [
-            ['Classification, extraction, routing', '0', 'One correct answer; variance is pure risk'],
-            ['Code generation', '0–0.2', 'Slight variety helps, incorrectness does not'],
+            ['Classification, extraction, routing', '0', 'There is one correct answer, so any variation is pure risk'],
+            ['Code generation', '0–0.2', 'A little variety helps, but wrong answers do not'],
             ['Summarisation', '0.3', 'Mild phrasing freedom'],
             ['Chat and explanation', '0.7', 'Natural, non-repetitive prose'],
             ['Brainstorming, creative drafts', '0.9–1.0', 'Diversity is the point'],
@@ -154,8 +154,8 @@ def build_messages(system: str, history: list[dict], chunks: list[str]) -> list[
         {
           kind: 'note',
           tone: 'warn',
-          title: 'Temperature 0 is not a guarantee of identical output',
-          body: 'Batching, hardware and floating-point non-determinism can still change a token, and that one token can change everything after it. If you need exact reproducibility, cache the response rather than assuming the model will repeat itself.',
+          title: 'Temperature 0 does not guarantee the same output every time',
+          body: 'Batching, hardware and tiny rounding differences can still change one token, and that one token can change everything after it. If you need exactly the same answer again, cache the response instead of assuming the model will repeat itself.',
         },
         {
           kind: 'quiz',
@@ -163,14 +163,14 @@ def build_messages(system: str, history: list[dict], chunks: list[str]) -> list[
             id: 'samp-1',
             prompt: 'An invoice extraction service returns slightly different field values on identical documents. First fix?',
             options: [
-              'Raise the temperature for more variety',
-              'Set temperature to 0 and constrain the output to a schema',
+              'Raise the temperature to get more variety',
+              'Set temperature to 0 and force the output to follow a schema',
               'Use a larger model',
               'Increase max tokens',
             ],
             answer: 1,
             explanation:
-              'Extraction has one right answer. Sampling randomness is only a liability, and schema-constrained decoding removes the remaining format variance.',
+              'Extraction has one right answer. Randomness only hurts here, and forcing the output into a schema removes the remaining variation in format.',
           },
         },
       ],
@@ -186,21 +186,21 @@ def build_messages(system: str, history: list[dict], chunks: list[str]) -> list[
       module: 'llm-engineering',
       level: 'intermediate',
       minutes: 10,
-      summary: 'Text → vector → similarity search, and the decisions that determine retrieval quality.',
-      why: 'Embeddings are the bridge between language and search. Every RAG system, semantic search feature, deduplication job and clustering of user feedback runs on them.',
+      summary: 'Text, then vector, then similarity search, and the choices that decide how good retrieval is.',
+      why: 'Embeddings connect language and search. Every RAG system, semantic search feature, duplicate finder and grouping of user feedback runs on them.',
       prerequisites: ['word-embeddings', 'vectors-and-matrices'],
       outcomes: [
-        'Explain what an embedding model produces and how to compare two vectors',
-        'Choose an embedding model on the axes that matter',
+        'Explain what an embedding model produces, and how to compare two vectors',
+        'Choose an embedding model based on the things that really matter',
         'Avoid the three most common embedding mistakes',
       ],
       tags: ['embeddings', 'cosine similarity', 'retrieval'],
       blocks: [
         {
           kind: 'text',
-          body: 'An embedding model maps a piece of text to a fixed-length vector (commonly 384 to 3,072 dimensions) positioned so that semantically similar texts are close together. Unlike Word2Vec, the vector depends on the whole input, so "bank" in two different sentences lands in two different places.',
+          body: 'An embedding model turns a piece of text into a fixed-length list of numbers (usually 384 to 3,072 of them), placed so that texts with similar meaning end up close together. Unlike Word2Vec, the vector depends on the whole input, so \'bank\' in two different sentences lands in two different places.',
         },
-        { kind: 'visual', id: 'embeddings', caption: 'Query this projected space and see the nearest neighbours.' },
+        { kind: 'visual', id: 'embeddings', caption: 'Search this flattened view of the space and see the nearest neighbours.' },
         {
           kind: 'code',
           lang: 'python',
@@ -232,19 +232,19 @@ for rank in np.argsort(scores)[::-1]:
           kind: 'table',
           head: ['Choice', 'What to weigh'],
           rows: [
-            ['Dimensions', 'Higher can be more expressive but costs storage and search time; 384–1024 covers most needs'],
-            ['Max input length', 'Text beyond the limit is truncated silently: match it to your chunk size'],
-            ['Domain', 'General models handle general text; code, legal and biomedical benefit from specialised ones'],
-            ['Multilingual', 'Needed if queries and documents are in different languages'],
-            ['Hosted vs local', 'Hosted is simpler; local removes per-call cost and keeps data in your network'],
-            ['Asymmetric support', 'Some models embed short queries and long passages differently, which improves retrieval'],
+            ['Dimensions', 'More dimensions can capture more, but cost storage and search time. 384–1024 covers most needs'],
+            ['Max input length', 'Text past the limit is cut off without warning, so match the limit to your chunk size'],
+            ['Domain', 'General models handle everyday text. Code, legal and medical text do better with specialist models'],
+            ['Multilingual', 'Needed if questions and documents are in different languages'],
+            ['Hosted vs local', 'Hosted is simpler. Running it yourself removes per-call costs and keeps data inside your network'],
+            ['Asymmetric support', 'Some models embed short questions and long passages differently, which improves retrieval'],
           ],
         },
         {
           kind: 'note',
           tone: 'warn',
           title: 'Three mistakes that quietly ruin retrieval',
-          body: 'Embedding queries with one model and documents with another. The spaces are unrelated. Changing the embedding model without re-indexing everything. Silently truncating chunks longer than the model’s input limit, so the tail of every chunk is invisible to search.',
+          body: 'Embedding questions with one model and documents with another, when the two spaces have nothing to do with each other. Changing the embedding model without re-indexing everything. And quietly cutting off chunks longer than the model\'s input limit, so the end of every chunk is invisible to search.',
         },
         {
           kind: 'quiz',
@@ -253,13 +253,13 @@ for rank in np.argsort(scores)[::-1]:
             prompt: 'You upgrade your embedding model. What must happen to the existing index?',
             options: [
               'Nothing, vectors are compatible',
-              'Every document must be re-embedded and re-indexed',
+              'Every document has to be embedded and indexed again',
               'Only new documents use the new model',
               'Re-embed the queries only',
             ],
             answer: 1,
             explanation:
-              'Each model defines its own space. Comparing a new query vector against old document vectors produces meaningless distances, so a model change is a full re-index.',
+              'Each model has its own space. Comparing a new question vector with old document vectors gives meaningless distances, so changing models means a full re-index.',
           },
         },
       ],
@@ -271,24 +271,24 @@ for rank in np.argsort(scores)[::-1]:
     },
     {
       slug: 'prompt-infrastructure',
-      title: 'Prompt infrastructure: templates, versions and caching',
+      title: 'Managing prompts: templates, versions and caching',
       module: 'llm-engineering',
       level: 'advanced',
       minutes: 8,
-      summary: 'Treating prompts as versioned artefacts with tests, and exploiting prefix caching.',
-      why: 'The gap between a prototype and a product is largely operational: where prompts live, how they are changed safely, and how repeated prefixes are paid for once instead of every call.',
+      summary: 'Treating prompts as versioned files with tests, and making use of prefix caching.',
+      why: 'The gap between a prototype and a product is mostly about running it: where prompts live, how they are changed safely, and how repeated starting text is paid for once instead of on every call.',
       prerequisites: ['prompt-engineering', 'llm-apis-and-parameters'],
       outcomes: [
-        'Store prompts as versioned templates outside application logic',
-        'Structure requests so a cached prefix is reused',
-        'Roll a prompt change out without a blind deploy',
+        'Keep prompts as versioned templates, separate from the application code',
+        'Arrange requests so a cached starting section gets reused',
+        'Roll out a prompt change without deploying it blindly',
       ],
       tags: ['prompts', 'templates', 'caching', 'versioning'],
       blocks: [
         {
           kind: 'code',
           lang: 'python',
-          caption: 'A registry, so a prompt change is a reviewable diff',
+          caption: 'A registry, so a prompt change shows up as a diff you can review',
           code: `from dataclasses import dataclass
 from string import Template
 
@@ -322,21 +322,21 @@ spec = REGISTRY["support.answer"]
         { kind: 'heading', text: 'Prefix caching' },
         {
           kind: 'text',
-          body: 'Providers can cache the processed prefix of a prompt, so repeated system instructions, tool definitions and few-shot examples are not recomputed on every request. That means **ordering matters**: put everything stable first and everything per-request last. Getting this right can cut both cost and time-to-first-token substantially on high-volume endpoints.',
+          body: 'Providers can cache the processed start of a prompt, so repeated system instructions, tool definitions and examples are not processed again on every request. That means **order matters**: put everything that stays the same first and everything that changes per request last. Getting this right can cut both cost and the wait for the first token a lot on busy endpoints.',
         },
         {
           kind: 'list',
           items: [
-            '**Stable prefix**: system prompt, tool definitions, few-shot examples, long reference documents.',
-            '**Then**: conversation history, oldest to newest.',
-            '**Last**: the retrieved context and the current question.',
+            '**The fixed start**: system prompt, tool definitions, examples and long reference documents.',
+            '**Then**: the conversation history, from oldest to newest.',
+            '**Last**: the retrieved text and the current question.',
           ],
         },
         {
           kind: 'note',
           tone: 'tip',
-          title: 'Ship prompt changes like code changes',
-          body: 'Run the evaluation suite, deploy to a fraction of traffic, compare the metrics you defined, then roll forward. A prompt edit can change behaviour more than a model swap, and it is far easier to do accidentally.',
+          title: 'Ship prompt changes the way you ship code changes',
+          body: 'Run the evaluation suite, send the change to a small share of traffic, compare the numbers you chose in advance, then roll it out further. A prompt edit can change behaviour more than switching models, and it is much easier to do by accident.',
         },
         {
           kind: 'quiz',
@@ -345,13 +345,13 @@ spec = REGISTRY["support.answer"]
             prompt: 'Why put retrieved context at the end of the prompt rather than the beginning?',
             options: [
               'Models read backwards',
-              'It keeps the stable prefix cacheable, since the retrieved part changes every request',
+              'It keeps the fixed start cacheable, since the retrieved part changes with every request',
               'It reduces hallucination',
               'It lowers the token count',
             ],
             answer: 1,
             explanation:
-              'Prefix caching only helps up to the first byte that differs. Per-request content at the front invalidates the cache for the entire prompt.',
+              'Prefix caching only helps up to the first character that differs. Putting per-request content at the front breaks the cache for the whole prompt.',
           },
         },
       ],
@@ -363,29 +363,29 @@ spec = REGISTRY["support.answer"]
     },
     {
       slug: 'hugging-face-ecosystem',
-      title: 'Hugging Face and running open models',
+      title: 'Hugging Face, and running open models yourself',
       module: 'llm-engineering',
       level: 'intermediate',
       minutes: 9,
       summary:
         'Pipelines, tokenizers and AutoModel, the model hub, and what changes when the model runs on your own hardware.',
-      why: 'Open weights are the alternative to a metered API: no per-token cost, no data leaving your network, and full control of the version. The price is that serving, memory and throughput become your problem, and Hugging Face is where almost all of it starts.',
+      why: 'Open-weight models are the alternative to a pay-per-use API: no cost per token, no data leaving your network, and full control over the version. The price is that serving, memory and speed become your problem, and Hugging Face is where almost all of that starts.',
       prerequisites: ['pytorch-and-frameworks', 'tokens-and-context'],
       outcomes: [
-        'Run a model three ways: pipeline, AutoModel, and a local server',
-        'Read a model card and judge whether a model fits your constraints',
-        'Estimate the memory a given model needs before downloading it',
+        'Run a model three ways: with pipeline, with AutoModel, and as a local server',
+        'Read a model card and judge whether a model fits your needs',
+        'Estimate how much memory a model needs before you download it',
       ],
       tags: ['hugging face', 'transformers', 'ollama', 'open models'],
       blocks: [
         {
           kind: 'text',
-          body: 'The library has three levels, and picking the right one saves a lot of code. **`pipeline`** is one line for a standard task. **`AutoTokenizer` + `AutoModel`** gives you the tensors when you need control. A **served endpoint** (vLLM, TGI, Ollama) is what you use when the model has to answer many requests rather than run in a script.',
+          body: 'The library works at three levels, and picking the right one saves a lot of code. **`pipeline`** is one line for a standard task. **`AutoTokenizer` + `AutoModel`** gives you the raw tensors when you need control. A **served endpoint** (vLLM, TGI, Ollama) is what you use when the model has to answer many requests instead of running inside one script.',
         },
         {
           kind: 'code',
           lang: 'python',
-          caption: 'The same model, three levels of control',
+          caption: 'The same model, with three levels of control',
           code: `from transformers import AutoModelForSequenceClassification, AutoTokenizer, pipeline
 
 # 1. Pipeline: tokenisation, batching and decoding handled for you.
@@ -405,7 +405,7 @@ print(logits.softmax(-1).round(decimals=3))`,
         {
           kind: 'code',
           lang: 'bash',
-          caption: '3. A local server, for anything that serves traffic',
+          caption: '3. A local server, for anything that handles real traffic',
           code: `# Ollama: simplest path to a local chat model
 ollama pull llama3.2
 ollama run llama3.2 "Summarise this changelog in three bullets"
@@ -421,7 +421,7 @@ curl http://localhost:8000/v1/chat/completions \\
         {
           kind: 'visual',
           id: 'quantisation',
-          caption: 'Fewer bits means a coarser grid of representable weights.',
+          caption: 'Fewer bits means fewer possible values for each weight, so the weights get rounded more roughly.',
         },
         { kind: 'heading', text: 'Will it fit?' },
         {
@@ -433,19 +433,19 @@ curl http://localhost:8000/v1/chat/completions \\
             ['8-bit', '1', '~7 GB', '~70 GB'],
             ['4-bit', '0.5', '~3.5 GB', '~35 GB'],
           ],
-          caption: 'Weights only. Add the KV cache, which grows with context length and concurrency, and headroom for activations.',
+          caption: 'This is the weights only. Add the KV cache, which grows with context length and the number of users at once, plus spare room for the working memory.',
         },
         {
           kind: 'note',
           tone: 'tip',
           title: 'Read the model card before the benchmark table',
-          body: 'The card carries the licence, the training data description, the intended use and the known limitations. A model that benchmarks well and forbids commercial use is not a candidate, and finding that out after integration is an expensive way to learn it.',
+          body: 'The model card tells you the licence, what data it was trained on, what it is meant for and its known weaknesses. A model that scores well but forbids commercial use is not an option, and finding that out after you have built it in is an expensive lesson.',
         },
         {
           kind: 'note',
           tone: 'warn',
-          title: 'A downloaded model is executable content',
-          body: 'Prefer `safetensors` over pickle-based checkpoints, which can run arbitrary code on load. Pin revisions rather than tracking `main`, so a model you audited is the model you serve.',
+          title: 'A downloaded model can run code',
+          body: 'Prefer `safetensors` files over pickle-based checkpoints, which can run any code when loaded. Pin a specific revision instead of following `main`, so the model you checked is the model you serve.',
         },
         {
           kind: 'quiz',
@@ -454,13 +454,13 @@ curl http://localhost:8000/v1/chat/completions \\
             prompt: 'You have a 24 GB GPU and want to serve a 70B model. What is the realistic option?',
             options: [
               'Load it in fp16',
-              'Quantise to 4-bit and accept a quality trade-off, or use a smaller model',
+              'Shrink it to 4-bit and accept some loss of quality, or use a smaller model',
               'Increase the batch size',
               'Use a longer context window',
             ],
             answer: 1,
             explanation:
-              '70B at fp16 needs roughly 140 GB for weights alone. Even at 4-bit it is about 35 GB, still beyond one 24 GB card, so it is multi-GPU, a smaller model, or a hosted API.',
+              'A 70B model at fp16 needs about 140 GB just for the weights. Even at 4-bit it is about 35 GB, still more than one 24 GB card, so the options are several GPUs, a smaller model, or a hosted API.',
           },
         },
       ],
@@ -473,29 +473,29 @@ curl http://localhost:8000/v1/chat/completions \\
     },
     {
       slug: 'model-selection-and-cost',
-      title: 'Choosing a model: quality, latency and cost',
+      title: 'Choosing a model: quality, speed and cost',
       module: 'llm-engineering',
       level: 'advanced',
       minutes: 11,
       summary:
-        'Frontier against open weights, benchmarks against your own evaluation, and the arithmetic that decides.',
-      why: 'Model choice is the single biggest lever on both quality and the bill, and it is usually made on a leaderboard screenshot. The decision is a measurement on your own task, against your own latency and cost budget.',
+        'Top hosted models versus open-weight ones, public benchmarks versus your own tests, and the sums that decide it.',
+      why: 'Which model you choose is the biggest single factor in both quality and the bill, and it is usually chosen from a screenshot of a leaderboard. The real decision is a measurement on your own task, within your own speed and cost budget.',
       prerequisites: ['genai-evaluation', 'llm-apis-and-parameters'],
       outcomes: [
-        'Run a fair bake-off between candidate models',
-        'Read a public benchmark without over-trusting it',
-        'Compute the break-even point between a hosted API and self-hosting',
+        'Run a fair head-to-head test between candidate models',
+        'Read a public benchmark without trusting it too much',
+        'Work out the point where running a model yourself becomes cheaper than a hosted API',
       ],
       tags: ['model selection', 'benchmarks', 'cost', 'routing'],
       blocks: [
 
         {
           kind: 'text',
-          body: 'Choosing a model is a procurement decision with engineering consequences, and the instinct to reach for the largest available one is usually wrong. The right question is not which model is best, but which is the cheapest that passes your evaluation.',
+          body: 'Choosing a model is a buying decision with engineering consequences, and the urge to grab the biggest one available is usually wrong. The right question is not which model is best, but which is the cheapest one that passes your tests.',
         },
         {
           kind: 'text',
-          body: 'That phrasing matters because it forces the evaluation to exist first. Without one, every comparison collapses into vibes and benchmark scores that were measured on something other than your task.',
+          body: 'Putting it that way matters, because it forces you to build the tests first. Without them, every comparison falls back on gut feeling and benchmark scores measured on something other than your task.',
         },
         {
           kind: 'heading',
@@ -504,26 +504,26 @@ curl http://localhost:8000/v1/chat/completions \\
         {
           kind: 'list',
           items: [
-            '**Capability** on *your* task, measured on your own cases. Public leaderboards correlate loosely and are contaminated by training on the benchmarks.',
-            '**Context window**, which decides how much you can put in a prompt, though usable quality often degrades well before the stated limit.',
-            '**Latency**, which is frequently the deciding factor for anything interactive.',
-            '**Price**, remembering that output tokens usually cost several times input tokens.',
-            '**Where it runs.** A hosted API is fastest to start; an open-weights model you serve yourself is the answer when data cannot leave, or at volumes where per-token pricing stops making sense.',
+            '**Ability** on *your* task, measured on your own examples. Public leaderboards only roughly match, and they are skewed because models get trained on the benchmark questions.',
+            '**Context window**, which decides how much fits in a prompt, although quality often drops well before the stated limit.',
+            '**Speed**, which is often what decides it for anything interactive.',
+            '**Price**, remembering that output tokens usually cost several times more than input tokens.',
+            '**Where it runs.** A hosted API is the quickest way to start. A self-served open-weight model is the answer when data cannot leave your network, or at volumes where paying per token stops making sense.',
           ],
         },
         {
           kind: 'heading',
-          text: 'The pattern that saves the most money',
+          text: 'The approach that saves the most money',
         },
         {
           kind: 'text',
-          body: 'Most workloads are not uniform: a large majority of requests are easy and a small minority are hard. Routing the easy ones to a small cheap model and escalating only on low confidence or an explicit check typically cuts cost by a large factor while leaving quality on the hard cases intact. It is more engineering than picking one model for everything, and it is almost always worth it at volume.',
+          body: 'Most workloads are uneven: most requests are easy and a few are hard. Sending the easy ones to a small, cheap model, and passing a request up only when confidence is low or a check fails, usually cuts costs many times over while keeping quality on the hard cases. It takes more engineering than using one model for everything, and at high volume it is almost always worth it.',
         },
         {
           kind: 'note',
           tone: 'warn',
           title: 'Assume you will switch',
-          body: 'This field moves fast enough that today best choice will not be next year. Keep provider-specific calls behind one interface, keep prompts in files rather than scattered through code, and keep the evaluation suite runnable against any model. Switching should be a configuration change and an evaluation run, not a rewrite.',
+          body: 'This field moves so fast that today\'s best choice will not be next year\'s. Keep calls to any one provider behind a single interface, keep prompts in files instead of scattered through the code, and keep your test suite able to run against any model. Switching should mean changing a setting and running the tests, not a rewrite.',
         },
         {
           kind: 'table',
@@ -537,20 +537,20 @@ curl http://localhost:8000/v1/chat/completions \\
             ['Operational load', 'None', 'Low', 'Real: GPUs, upgrades, scaling'],
           ],
         },
-        { kind: 'heading', text: 'Benchmarks are a filter, not a decision' },
+        { kind: 'heading', text: 'Benchmarks help you shortlist. They do not make the decision' },
         {
           kind: 'list',
           items: [
-            '**Contamination**: public benchmark items leak into training data, so scores drift upward without capability changing.',
-            '**Distribution**: a model strong on competition mathematics may be mediocre at your extraction schema.',
-            '**Aggregation**: a single headline number hides the subtask you actually care about.',
-            '**Use them to shortlist** three candidates, then decide on your own eval set. That set is the deliverable; the leaderboard is a hint.',
+            '**Leakage**: public benchmark questions end up in training data, so scores creep up without the model really getting better.',
+            '**Fit**: a model that is great at competition maths may be average at filling in your extraction schema.',
+            '**Averaging**: one headline number hides the specific sub-task you actually care about.',
+            '**Use them to shortlist** three candidates, then decide using your own test set. That test set is what matters. The leaderboard is only a hint.',
           ],
         },
         {
           kind: 'code',
           lang: 'python',
-          caption: 'A bake-off that produces a decision table',
+          caption: 'A head-to-head test that ends in a decision table',
           code: `import time
 
 CANDIDATES = ["small-fast", "large-capable", "open-8b-local"]
@@ -574,13 +574,13 @@ def bake_off(cases):
         {
           kind: 'math',
           expr: 'break-even monthly tokens ≈ (GPU hours × hourly rate) / API price per token',
-          note: 'Include engineering time and on-call in the GPU side. Self-hosting usually wins on steady high volume and loses on spiky low volume.',
+          note: 'Count engineering time and on-call work on the GPU side. Running it yourself usually wins at steady high volume and loses when traffic is low and spiky.',
         },
         {
           kind: 'note',
           tone: 'tip',
           title: 'Route rather than choose',
-          body: 'Most products do not need one model. Classification, routing and extraction go to a small fast model; analysis and generation go to a capable one. That split is typically a larger saving than any provider negotiation, and it needs the same eval set to keep honest.',
+          body: 'Most products do not need just one model. Classification, routing and extraction go to a small fast model, while analysis and writing go to a stronger one. That split usually saves more than any deal with a provider, and it needs the same test set to keep it honest.',
         },
         {
           kind: 'quiz',
@@ -588,14 +588,14 @@ def bake_off(cases):
             id: 'sel-1',
             prompt: 'A model tops the leaderboard but scores worse than a smaller one on your 40-case eval set. What do you ship?',
             options: [
-              'The leaderboard leader: the benchmark covers more ground',
-              'The one that wins on your eval set, because it measures your actual task',
+              'The leaderboard leader, because the benchmark covers more ground',
+              'The one that wins on your own test set, because that measures your actual task',
               'Both, alternating',
-              'Neither; wait for the next release',
+              'Neither, wait for the next release',
             ],
             answer: 1,
             explanation:
-              'A benchmark measures an average over tasks that are not yours. Your eval set is the only measurement of the job you are paying the model to do.',
+              'A benchmark measures an average over tasks that are not yours. Your own test set is the only measurement of the job you are paying the model to do.',
           },
         },
       ],
