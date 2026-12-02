@@ -63,7 +63,7 @@ export const orientationModule: Module = {
           kind: 'note',
           tone: 'info',
           title: 'So what is a "model"?',
-          body: 'A model is the thing that comes out of the learning process. A file full of numbers that turns an input into an output. That is genuinely all it is. "Training a model" means adjusting those numbers until the outputs are good. "Running a model" means feeding it a new input and reading the output.',
+          body: 'A model is what comes out of the learning process: a file full of numbers that turns an input into an output. That really is all it is. \'Training a model\' means adjusting those numbers until the outputs are good. \'Running a model\' means giving it a new input and reading the output.',
         },
         { kind: 'heading', text: 'The one real difference from ordinary software' },
         {
@@ -72,7 +72,7 @@ export const orientationModule: Module = {
         },
         {
           kind: 'text',
-          body: 'In machine learning, nobody writes that rule. You show the computer a large pile of emails already labelled spam or not spam, and it finds the patterns itself. Those patterns are usually too subtle and too numerous for a person to have written down, which is the entire point, and also why a model can be wrong in ways nobody can fully explain.',
+          body: 'In machine learning, nobody writes that rule. You show the computer a big pile of emails already labelled spam or not spam, and it finds the patterns itself. Those patterns are usually too subtle and too many for a person to write down, which is the whole point. It is also why a model can be wrong in ways nobody can fully explain.',
         },
         {
           kind: 'note',
@@ -130,7 +130,7 @@ export const orientationModule: Module = {
           items: [
             {
               title: 'Guess',
-              body: 'The computer starts with a rule pulled out of thin air, say, "price = size x 100". It is almost certainly wrong.',
+              body: 'The computer starts with a made-up rule, say \'price = size x 100\'. It is almost certainly wrong.',
             },
             {
               title: 'Measure the error',
@@ -150,7 +150,7 @@ export const orientationModule: Module = {
             },
           ],
         },
-        { kind: 'visual', id: 'gradient-descent', caption: 'That loop, drawn. The ball rolls downhill towards the least-wrong rule: press play and move the step size.' },
+        { kind: 'visual', id: 'gradient-descent', caption: 'That loop, drawn. The ball rolls downhill towards the least wrong rule. Press play and change the step size.' },
         {
           kind: 'text',
           body: 'Real models do this with millions of numbers instead of one, and the inputs can be pixels or words rather than a single size. The loop does not change. When you later read about gradient descent, loss functions and backpropagation, they are the precise machinery of these five steps.',
@@ -158,13 +158,13 @@ export const orientationModule: Module = {
         { kind: 'heading', text: 'Why a perfect score can mean nothing' },
         {
           kind: 'text',
-          body: 'A model could memorise every flat in your list and score perfectly on it, while being useless on a flat it has not seen. The same way memorising past exam answers does not mean you understand the subject. This is called **overfitting**, and guarding against it is why you always hold some examples back and test on those instead.',
+          body: 'A model could memorise every flat in your list and score perfectly on it, yet be useless on a flat it has not seen, just as memorising past exam answers does not mean you understand the subject. This is called **overfitting**, and guarding against it is why you always keep some examples back and test on those instead.',
         },
         {
           kind: 'note',
           tone: 'tip',
           title: 'The data matters more than the algorithm',
-          body: 'Beginners assume the clever part is the algorithm. In practice, teams spend most of their time on the examples: collecting them, correcting them, and checking they represent the real situation. A simple method on good data beats a sophisticated one on bad data, essentially always.',
+          body: 'Beginners assume the clever part is the algorithm. In practice, teams spend most of their time on the examples: collecting them, correcting them, and checking they match the real situation. A simple method on good data beats a clever one on bad data almost every time.',
         },
         {
           kind: 'quiz',
@@ -213,7 +213,7 @@ export const orientationModule: Module = {
         },
         {
           kind: 'text',
-          body: 'Nearly every deployed system is one of a small number of shapes. **Classification** picks a label: spam or not, which category, which language. **Regression** predicts a number: delivery time, price, demand. **Ranking** orders a list: search results, a feed, recommendations. **Detection** finds things inside something larger. A face in a photo, a defect on a production line. **Generation** produces new content. If you can state your problem as one of those, there is a well-trodden path; if you cannot, that is a signal worth taking seriously.',
+          body: 'Nearly every system in use fits one of a few shapes. **Classification** picks a label: spam or not, which category, which language. **Regression** predicts a number: delivery time, price, demand. **Ranking** puts a list in order: search results, a feed, recommendations. **Detection** finds things inside something bigger, like a face in a photo or a fault on a production line. **Generation** makes new content. If you can describe your problem as one of these, there is a well-worn path. If you cannot, take that as a warning sign.',
         },
         {
           kind: 'heading',
@@ -221,13 +221,13 @@ export const orientationModule: Module = {
         },
         {
           kind: 'text',
-          body: 'The model is a small fraction of the work. A project runs roughly: decide what decision the prediction will change; find out whether the data to support it exists; build a baseline so you know what "good" means; get data into usable shape; train something; evaluate it against the baseline and against the cost of being wrong; ship it behind something that can be turned off; then watch it, because the world moves and the model does not.',
+          body: 'The model is a small part of the work. A project goes roughly like this. Decide which decision the prediction will change. Find out whether the data to support it exists. Build a simple baseline so you know what \'good\' means. Get the data into usable shape. Train something. Compare it with the baseline and with the cost of being wrong. Ship it behind a switch that can turn it off. Then keep watching it, because the world changes and the model does not.',
         },
         {
           kind: 'note',
           tone: 'tip',
           title: 'The question that saves the most time',
-          body: 'What decision changes because of this prediction? If nobody can answer, the project has no value regardless of accuracy. A dashboard nobody acts on is a cost centre. This one question kills more bad projects earlier than any technical review.',
+          body: 'What decision changes because of this prediction? If nobody can answer, the project has no value, however accurate it is. A dashboard nobody acts on is just a cost. This one question stops more bad projects early than any technical review.',
         },
         {
           kind: 'heading',
@@ -235,7 +235,7 @@ export const orientationModule: Module = {
         },
         {
           kind: 'text',
-          body: 'Problems with a known rule (tax calculation, VAT, a business policy) should be coded, not learned; a learned approximation of a rule you already have is strictly worse. Problems with no examples cannot be trained. Problems where a wrong answer is unacceptable and unreviewable need a different design, because the error rate is never zero. And problems where you could not explain a decision to the person affected may be legally unusable regardless of accuracy.',
+          body: 'Problems with a known rule (tax calculation, VAT, a business policy) should be coded, not learned, because a learned copy of a rule you already have can only be worse. Problems with no examples cannot be trained. Problems where a wrong answer is unacceptable and nobody can check it need a different design, because the error rate is never zero. And if you could not explain a decision to the person it affects, the model may be legally unusable, however accurate it is.',
         },
         {
           kind: 'table',
