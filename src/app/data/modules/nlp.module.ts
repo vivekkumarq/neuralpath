@@ -6,7 +6,7 @@ export const nlpModule: Module = {
   short: 'NLP',
   stage: 8,
   level: 'intermediate',
-  tagline: 'From tokenisation and TF-IDF to embeddings and sequence models.',
+  tagline: 'From splitting text into tokens and TF-IDF, through embeddings, to sequence models.',
   description:
     'This stage is the direct run-up to transformers. Each step exists because the previous one ' +
     'hit a wall: counts lose word order, embeddings lose context, recurrence loses long-range ' +
@@ -19,13 +19,13 @@ export const nlpModule: Module = {
       module: 'nlp',
       level: 'beginner',
       minutes: 8,
-      summary: 'Splitting text into units, normalising it, and where stemming and stop words still apply.',
-      why: 'Tokenisation is the boundary between human text and model input. It decides vocabulary size, sequence length, how unknown words are handled, and, in the LLM era, what you pay per request.',
+      summary: 'Splitting text into pieces, cleaning it up, and where stemming and stop words still help.',
+      why: 'Tokenisation is where human text turns into model input. It decides how big the vocabulary is, how long sequences are, how unknown words are handled, and, with modern language models, how much you pay per request.',
       prerequisites: ['python-for-ml'],
       outcomes: [
-        'Explain word, character and subword tokenisation',
-        'Say when lowercasing or stop-word removal helps and when it destroys signal',
-        'Describe how BPE handles a word it has never seen',
+        'Explain tokenising by word, by character and by subword',
+        'Say when lowercasing or removing stop words helps, and when it throws away useful information',
+        'Describe how BPE handles a word it has never seen before',
       ],
       tags: ['tokenisation', 'preprocessing', 'bpe'],
       blocks: [
@@ -34,25 +34,25 @@ export const nlpModule: Module = {
           kind: 'table',
           head: ['Level', 'Vocabulary', 'Unknown words', 'Used by'],
           rows: [
-            ['Word', 'Large (100k+)', 'Become <UNK>, so information is lost', 'Classical NLP, word2vec'],
+            ['Word', 'Large (100k+)', 'Turn into <UNK>, so the information is lost', 'Classical NLP, word2vec'],
             ['Character', 'Tiny (~100)', 'Never unknown', 'Some specialised models'],
             ['Subword (BPE, WordPiece)', 'Moderate (30k–100k)', 'Split into known pieces', 'Every modern LLM'],
           ],
         },
         {
           kind: 'text',
-          body: 'Byte-pair encoding starts from characters and repeatedly merges the most frequent adjacent pair. Common words end up as single tokens; rare ones decompose. "tokenisation" might become `token` + `isation`, and a nonsense string still encodes without ever hitting an unknown token.',
+          body: 'Byte-pair encoding starts from single characters and keeps merging the pair that appears together most often. Common words end up as one token, and rare ones get split into pieces. \'tokenisation\' might become `token` + `isation`, and even a nonsense string can be encoded without ever needing an \'unknown\' token.',
         },
-        { kind: 'visual', id: 'tokenizer', caption: 'Type text and see how subword tokenisation splits it.' },
-        { kind: 'heading', text: 'Classical normalisation, and when it hurts' },
+        { kind: 'visual', id: 'tokenizer', caption: 'Type some text and see how subword tokenisation splits it up.' },
+        { kind: 'heading', text: 'Traditional text clean-up, and when it hurts' },
         {
           kind: 'list',
           items: [
-            '**Lowercasing**: helps bag-of-words models; destroys the difference between "Apple" and "apple" in named-entity work.',
-            '**Stop-word removal**: useful for TF-IDF retrieval; harmful for sentiment, where "not" is doing the work.',
-            '**Stemming**: crude suffix chopping (`running → run`, `studies → studi`). Fast, produces non-words.',
-            '**Lemmatisation**: dictionary-based reduction to a real base form (`better → good`). Slower, linguistically correct.',
-            '**For transformers**: do almost none of this. The pretrained tokenizer expects raw text, casing and punctuation included.',
+            '**Lowercasing**: helps bag-of-words models, but wipes out the difference between \'Apple\' and \'apple\' when you need to spot names.',
+            '**Removing stop words**: useful for TF-IDF search, but harmful for sentiment, where a word like \'not\' does all the work.',
+            '**Stemming**: roughly chops off word endings (`running → run`, `studies → studi`). Fast, but produces things that are not real words.',
+            '**Lemmatisation**: uses a dictionary to reduce a word to its real base form (`better → good`). Slower, but linguistically correct.',
+            '**For transformers**: do almost none of this. The pretrained tokenizer expects raw text, including capitals and punctuation.',
           ],
         },
         {
@@ -85,13 +85,13 @@ print(classical("The Model is Learning the Patterns of Language"))
             prompt: 'Why do modern LLMs use subword tokenisation?',
             options: [
               'It is faster to compute',
-              'It keeps the vocabulary manageable while never failing on an unseen word',
-              'It removes the need for embeddings',
-              'It makes sequences shorter than character-level',
+              'It keeps the vocabulary a manageable size and never fails on a word it has not seen',
+              'It means you no longer need embeddings',
+              'It makes sequences shorter than splitting by character',
             ],
             answer: 1,
             explanation:
-              'Word vocabularies explode and still hit unknown tokens; character sequences are too long to model efficiently. Subwords sit between: a bounded vocabulary with full coverage of any input string.',
+              'Word-level vocabularies grow huge and still run into unknown words. Character-level sequences are too long to model efficiently. Subwords sit in between: a vocabulary of fixed size that can still cover any text at all.',
           },
         },
       ],
@@ -107,29 +107,29 @@ print(classical("The Model is Learning the Patterns of Language"))
       module: 'nlp',
       level: 'beginner',
       minutes: 7,
-      summary: 'Counting words into vectors, weighting them by rarity, and what that representation cannot do.',
-      why: 'TF-IDF remains a genuinely strong baseline for classification and keyword retrieval, and it is one half of the hybrid search used in production RAG systems. It is also the clearest illustration of what embeddings fixed.',
+      summary: 'Turning word counts into vectors, weighting words by how rare they are, and what this approach cannot do.',
+      why: 'TF-IDF is still a really strong starting point for classification and keyword search, and it is one half of the hybrid search used in production RAG systems. It is also the clearest way to see what embeddings fixed.',
       prerequisites: ['text-preprocessing'],
       outcomes: [
-        'Build a TF-IDF representation and use it for classification',
-        'Explain the IDF term and why it matters',
-        'State the three things bag-of-words loses',
+        'Build a TF-IDF representation and use it to classify text',
+        'Explain the IDF part and why it matters',
+        'Name the three things that bag-of-words throws away',
       ],
       tags: ['tf-idf', 'bm25', 'bag of words'],
       blocks: [
         {
           kind: 'text',
-          body: 'Bag of words turns a document into a vector of word counts over a fixed vocabulary. Order is discarded entirely: "the dog bit the man" and "the man bit the dog" are identical vectors.',
+          body: 'Bag of words turns a document into a list of word counts over a fixed vocabulary. Word order is thrown away completely: \'the dog bit the man\' and \'the man bit the dog\' give exactly the same vector.',
         },
         {
           kind: 'math',
           expr: 'tfidf(t, d) = tf(t, d) · log(N / df(t))',
-          note: 'Frequent in this document, rare across the corpus, scores highest. Words appearing everywhere are weighted towards zero automatically.',
+          note: 'Words that are common in this document but rare across the whole collection score highest. Words that appear everywhere automatically get a weight close to zero.',
         },
         {
           kind: 'code',
           lang: 'python',
-          caption: 'The top TF-IDF terms per document',
+          caption: 'The highest-scoring TF-IDF words for each document',
           code: `import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 
@@ -154,16 +154,16 @@ for i, row in enumerate(X.toarray()):
         {
           kind: 'list',
           items: [
-            '**Order is gone**: negation and syntax disappear. N-grams recover a little of it at the cost of a much larger vocabulary.',
-            '**Meaning is gone**: "car" and "automobile" are as unrelated as "car" and "banana".',
-            '**Vectors are huge and sparse**: tens of thousands of dimensions, almost all zeros.',
+            '**Order is lost**: negation and sentence structure disappear. N-grams (short runs of words) win a little of it back, at the cost of a much bigger vocabulary.',
+            '**Meaning is lost**: \'car\' and \'automobile\' are as unrelated as \'car\' and \'banana\'.',
+            '**The vectors are huge and mostly empty**: tens of thousands of dimensions, almost all of them zero.',
           ],
         },
         {
           kind: 'note',
           tone: 'tip',
           title: 'BM25 is TF-IDF grown up',
-          body: 'BM25 adds term-frequency saturation and document-length normalisation. It is the lexical scorer inside Elasticsearch and OpenSearch, and the keyword half of hybrid retrieval: still the best tool for exact identifiers, error codes and product numbers that embeddings blur together.',
+          body: 'BM25 improves on TF-IDF by limiting how much repeated words count and by adjusting for document length. It is the keyword scorer inside Elasticsearch and OpenSearch, and the keyword half of hybrid search. It is still the best tool for exact IDs, error codes and product numbers, which embeddings tend to blur together.',
         },
         {
           kind: 'quiz',
@@ -172,13 +172,13 @@ for i, row in enumerate(X.toarray()):
             prompt: 'A user searches "error code E-4021". Which retriever handles this better?',
             options: [
               'Dense embeddings: they capture meaning',
-              'BM25 / lexical search: exact rare tokens are its strength',
+              'BM25 or keyword search, because matching exact rare tokens is what it does best',
               'Neither',
               'Both identically',
             ],
             answer: 1,
             explanation:
-              'Embeddings map rare identifiers to a fuzzy neighbourhood of similar-looking codes. Lexical scoring rewards exactly the rare token, which is why serious RAG systems run both and fuse the results.',
+              'Embeddings place rare IDs in a fuzzy area near other codes that look similar. Keyword scoring rewards exactly the rare token, which is why serious RAG systems run both kinds of search and combine the results.',
           },
         },
       ],
@@ -193,24 +193,24 @@ for i, row in enumerate(X.toarray()):
       module: 'nlp',
       level: 'intermediate',
       minutes: 10,
-      summary: 'Word2Vec, GloVe and the idea that meaning is a direction in space.',
-      why: 'Embeddings replaced sparse counts with dense vectors where distance means similarity. Everything in the modern stack (semantic search, RAG retrieval, recommendation) rests on this idea.',
+      summary: 'Word2Vec, GloVe, and the idea that meaning can be a direction in space.',
+      why: 'Embeddings replaced sparse word counts with dense vectors where distance means similarity. Everything in the modern toolkit, including semantic search, RAG retrieval and recommendations, rests on this idea.',
       prerequisites: ['bag-of-words-and-tfidf', 'vectors-and-matrices'],
       outcomes: [
         'Explain the distributional hypothesis',
         'Describe skip-gram training in one paragraph',
-        'State the limitation that contextual models fixed',
+        'Name the limitation that context-aware models fixed',
       ],
       tags: ['word2vec', 'glove', 'embeddings'],
       blocks: [
 
         {
           kind: 'text',
-          body: 'Bag of words gives every term its own column, so "excellent" and "superb" are as unrelated as "excellent" and "tractor". The vocabulary is also enormous and almost entirely zeros. Embeddings fix both: every word becomes a few hundred dense numbers, and words used in similar contexts end up near each other.',
+          body: 'Bag of words gives every word its own column, so \'excellent\' and \'superb\' are as unrelated as \'excellent\' and \'tractor\'. The vocabulary is also enormous and almost entirely zeros. Embeddings fix both: every word becomes a few hundred dense numbers, and words used in similar situations end up close together.',
         },
         {
           kind: 'text',
-          body: 'The insight they are built on is old and simple. A word is characterised by the company it keeps. If two words appear in the same contexts, they are probably similar, and you can learn that from raw text with no labels at all. **Word2Vec** turns it into a prediction task: given a word, predict its neighbours (skip-gram), or given the neighbours, predict the word (CBOW). The model is thrown away afterwards; the weights it learned *are* the embeddings.',
+          body: 'The idea behind them is old and simple: you can tell a word by the company it keeps. If two words show up in the same contexts, they are probably similar, and you can learn this from raw text with no labels at all. **Word2Vec** turns it into a prediction game: given a word, guess its neighbours (skip-gram), or given the neighbours, guess the word (CBOW). The model itself is thrown away afterwards. The weights it learned *are* the embeddings.',
         },
         {
           kind: 'heading',
@@ -218,7 +218,7 @@ for i, row in enumerate(X.toarray()):
         },
         {
           kind: 'text',
-          body: 'The famous result is that `king − man + woman` lands near `queen`. It works because the training objective pushes words that share contexts together, and relationships that are consistent across many word pairs (gender, tense, plurality, capital-of) end up encoded as roughly consistent directions in the space. The analogies are a visible consequence of that, not a feature anyone designed, and they are less reliable than the famous examples suggest.',
+          body: 'The famous result is that `king − man + woman` lands near `queen`. It works because training pulls together words that share contexts, so relationships that hold across many word pairs (gender, tense, plural, capital city) end up as roughly consistent directions in the space. Nobody designed the analogies. They are a side effect of training, and they are less reliable than the famous examples make them look.',
         },
         {
           kind: 'heading',
@@ -226,23 +226,23 @@ for i, row in enumerate(X.toarray()):
         },
         {
           kind: 'text',
-          body: 'A Word2Vec vector is **static**: "bank" has one vector that averages the river and the financial sense, and no context can change it. That single limitation is what motivated contextual embeddings and, eventually, transformers, where a token representation is computed from the sentence it appears in, so the two banks get different vectors. Everything in the transformer and LLM stages follows from this problem.',
+          body: 'A Word2Vec vector is **static**: \'bank\' has one vector that blends the river bank and the money bank, and no context can change it. That one limitation is what led to context-aware embeddings and, in the end, to transformers, where a token\'s vector is worked out from the sentence it is in, so the two banks get different vectors. Everything in the transformer and LLM stages follows from this problem.',
         },
         {
           kind: 'note',
           tone: 'warn',
-          title: 'They learn the bias in the corpus',
-          body: 'Embeddings trained on human text reproduce human associations, including the ones you do not want, occupation vectors align with gender, name vectors with ethnicity. These are not incidental; they are the same statistical regularity that makes the model useful. If embeddings feed a decision about people, this needs measuring rather than assuming.',
+          title: 'They learn the bias in the text they were trained on',
+          body: 'Embeddings trained on human writing pick up human associations, including the ones you do not want: job words line up with gender, and names line up with ethnicity. These are not accidents. They come from the same statistical patterns that make the model useful. If embeddings feed into decisions about people, you need to measure this rather than assume it is fine.',
         },
         {
           kind: 'text',
-          body: 'The distributional hypothesis: words that appear in similar contexts have similar meanings. Word2Vec operationalises it by training a small network to predict a word’s neighbours (skip-gram) or a word from its neighbours (CBOW). The prediction task is thrown away; the hidden weights are the embeddings.',
+          body: 'The core idea: words that appear in similar contexts have similar meanings. Word2Vec puts this into practice by training a small network to guess a word\'s neighbours (skip-gram), or a word from its neighbours (CBOW). The guessing task is then thrown away, and the hidden weights are the embeddings.',
         },
         {
           kind: 'text',
-          body: 'Because similar contexts produce nearby vectors, relationships appear as consistent directions: `king − man + woman ≈ queen`. These analogies are a real property of the geometry, not a party trick, though they are noisier than the famous examples suggest.',
+          body: 'Because similar contexts give nearby vectors, relationships show up as consistent directions: `king − man + woman ≈ queen`. These analogies are a real property of the space, not a party trick, though they are noisier than the famous examples suggest.',
         },
-        { kind: 'visual', id: 'embeddings', caption: 'A 2-D projection of an embedding space, search it by nearest neighbour.' },
+        { kind: 'visual', id: 'embeddings', caption: 'A 2-D view of an embedding space. Search it to find a word\'s nearest neighbours.' },
         {
           kind: 'table',
           head: ['Model', 'Trained on', 'Character'],
@@ -257,7 +257,7 @@ for i, row in enumerate(X.toarray()):
           kind: 'note',
           tone: 'warn',
           title: 'One vector per word is the fatal limit',
-          body: 'Word2Vec gives "bank" a single vector averaging riverbank and financial institution. Context cannot change it. That is precisely the problem contextual embeddings, and therefore transformers, exist to solve.',
+          body: 'Word2Vec gives \'bank\' a single vector that averages the riverbank and the financial bank. Context cannot change it. That is exactly the problem context-aware embeddings, and therefore transformers, were built to solve.',
         },
         {
           kind: 'quiz',
@@ -266,13 +266,13 @@ for i, row in enumerate(X.toarray()):
             prompt: 'Why can Word2Vec not distinguish "river bank" from "savings bank"?',
             options: [
               'It was trained on too little data',
-              'It assigns one fixed vector per word, independent of context',
+              'It gives every word one fixed vector, whatever the context',
               'It ignores rare words',
               'Its vectors are too short',
             ],
             answer: 1,
             explanation:
-              'The embedding is a static lookup table. Contextual models compute a different vector for the same word in each sentence, which is the central capability attention provides.',
+              'The embedding is a fixed lookup table. Context-aware models work out a different vector for the same word in each sentence, and that is the main thing attention makes possible.',
           },
         },
       ],
@@ -285,46 +285,46 @@ for i, row in enumerate(X.toarray()):
     },
     {
       slug: 'sequence-models',
-      title: 'RNNs, LSTMs and the road to attention',
+      title: 'RNNs, LSTMs, and the road to attention',
       module: 'nlp',
       level: 'advanced',
       minutes: 9,
-      summary: 'Recurrence, gating, the bottleneck it could not escape, and the fix that replaced it.',
-      why: 'Attention was invented to patch a specific failure of recurrent encoder-decoders. Understanding that failure is the cleanest possible motivation for the transformer.',
+      summary: 'How recurrence and gates work, the bottleneck they could not escape, and the fix that replaced them.',
+      why: 'Attention was invented to patch one specific failure of recurrent encoder-decoder models. Understanding that failure is the clearest way to see why the transformer was needed.',
       prerequisites: ['word-embeddings', 'backpropagation'],
       outcomes: [
-        'Explain how an RNN carries state across time steps',
-        'Say what LSTM gates fixed and what they did not',
+        'Explain how an RNN carries its state from one step to the next',
+        'Say what LSTM gates fixed, and what they did not',
         'Describe the two limits that made transformers inevitable',
       ],
       tags: ['rnn', 'lstm', 'gru', 'attention'],
       blocks: [
         {
           kind: 'text',
-          body: 'An RNN processes a sequence one step at a time, carrying a hidden state forward: `h_t = f(h_{t-1}, x_t)`. In principle that state summarises everything so far. In practice, backpropagating through many steps multiplies the same weights repeatedly, so the gradient vanishes and dependencies beyond a dozen or so steps are not learned.',
+          body: 'An RNN reads a sequence one step at a time and carries a hidden state forward: `h_t = f(h_{t-1}, x_t)`. In theory that state sums up everything so far. In practice, training through many steps multiplies by the same weights again and again, so the gradient fades away and links more than a dozen or so steps apart are never learned.',
         },
         {
           kind: 'visual',
           id: 'rnn-unroll',
-          caption: 'Play it through: the state carries forward, then watch the gradient decay on the way back.',
+          caption: 'Play it through: the state moves forward, then watch the gradient shrink on the way back.',
         },
         {
           kind: 'text',
-          body: '**LSTMs** add a cell state with input, forget and output gates, giving the network a learned choice about what to keep and what to discard. **GRUs** simplify this to two gates with similar performance. Both push the usable range out considerably, and neither removes the two structural problems.',
+          body: '**LSTMs** add a separate memory (the cell state) with input, forget and output gates, so the network learns what to keep and what to throw away. **GRUs** simplify this to two gates and perform about as well. Both stretch the usable range a long way, but neither removes the two basic problems.',
         },
         {
           kind: 'table',
           head: ['Limit', 'Consequence'],
           rows: [
-            ['Sequential computation', 'Step t needs step t−1, so the sequence cannot be parallelised across time: training is slow and does not scale with GPUs'],
-            ['Fixed-size bottleneck', 'An encoder compresses a whole sentence into one vector; long inputs lose detail'],
+            ['Sequential computation', 'Step t needs step t−1 first, so the work cannot be split across time steps. Training is slow and does not get faster with more GPUs'],
+            ['Fixed-size bottleneck', 'An encoder squeezes a whole sentence into one vector, so long inputs lose detail'],
           ],
         },
         {
           kind: 'note',
           tone: 'tip',
           title: 'Attention as the fix',
-          body: 'Instead of forcing the decoder to read one summary vector, let it look back at every encoder state and weight them per output token. That is attention. Once you have it, recurrence turns out to be unnecessary, which is the entire argument of "Attention Is All You Need".',
+          body: 'Instead of making the decoder read one summary vector, let it look back at every encoder state and weight them differently for each output word. That is attention. Once you have it, recurrence turns out not to be needed at all, which is the whole argument of \'Attention Is All You Need\'.',
         },
         {
           kind: 'quiz',
@@ -333,13 +333,13 @@ for i, row in enumerate(X.toarray()):
             prompt: 'What made transformers train so much faster than LSTMs on the same hardware?',
             options: [
               'Fewer parameters',
-              'All positions are processed in parallel instead of step by step',
+              'All positions are handled at the same time instead of one step after another',
               'They need no embeddings',
               'Smaller vocabularies',
             ],
             answer: 1,
             explanation:
-              'Self-attention computes all pairwise interactions in one batched matrix multiplication, so a 512-token sequence is one parallel operation rather than 512 dependent ones. That is what let model and data scale together.',
+              'Self-attention works out every pair of interactions in one big matrix multiplication, so a 512-token sequence is one parallel operation instead of 512 that wait on each other. That is what let models and datasets grow together.',
           },
         },
       ],
@@ -351,18 +351,18 @@ for i, row in enumerate(X.toarray()):
     },
     {
       slug: 'classical-nlp-tasks',
-      title: 'Classical NLP tasks: tagging, entities and topics',
+      title: 'Traditional NLP tasks: tagging, names and topics',
       module: 'nlp',
       level: 'intermediate',
       minutes: 9,
       summary:
-        'Part-of-speech tagging, named-entity recognition, sentiment and topic modelling. The tasks still solved without a language model.',
-      why: 'Not every text problem needs an LLM. Extracting company names from ten million filings, or discovering what a support backlog is about, is faster, cheaper and more predictable with a purpose-built pipeline, and these tasks are the vocabulary of most NLP job descriptions.',
+        'Part-of-speech tagging, finding names, sentiment and topic modelling: the tasks still solved without a language model.',
+      why: 'Not every text problem needs a large language model. Pulling company names out of ten million filings, or finding out what a support backlog is about, is faster, cheaper and more predictable with a purpose-built pipeline. These tasks also make up the vocabulary of most NLP job adverts.',
       prerequisites: ['text-preprocessing', 'bag-of-words-and-tfidf'],
       outcomes: [
-        'Run POS tagging and named-entity recognition over real text',
-        'Choose between a classical pipeline and an LLM for a given task',
-        'Discover themes in an unlabelled corpus with topic modelling',
+        'Run part-of-speech tagging and named-entity recognition on real text',
+        'Choose between a traditional pipeline and an LLM for a given task',
+        'Find themes in a collection of unlabelled text with topic modelling',
       ],
       tags: ['spacy', 'ner', 'topic modelling', 'sentiment'],
       blocks: [
@@ -371,20 +371,20 @@ for i, row in enumerate(X.toarray()):
           head: ['Task', 'Output', 'Classical tool', 'When an LLM wins'],
           rows: [
             ['POS tagging', 'A grammatical tag per token', 'spaCy, NLTK', 'Almost never. This is solved'],
-            ['Named-entity recognition', 'Spans labelled person, org, place, date', 'spaCy, Stanza', 'Rare or domain-specific entity types with no training data'],
-            ['Sentiment', 'Polarity, or a label per aspect', 'Fine-tuned classifier, VADER', 'Sarcasm, mixed opinions, aspect-level nuance'],
-            ['Topic modelling', 'Clusters of co-occurring terms', 'LDA, NMF, BERTopic', 'You need named themes rather than word clusters'],
+            ['Named-entity recognition', 'Pieces of text labelled as a person, organisation, place or date', 'spaCy, Stanza', 'Rare or specialist kinds of names with no training data'],
+            ['Sentiment', 'Positive or negative, or a label for each aspect', 'Fine-tuned classifier, VADER', 'Sarcasm, mixed opinions, aspect-level nuance'],
+            ['Topic modelling', 'Clusters of co-occurring terms', 'LDA, NMF, BERTopic', 'You need themes with names, not just clusters of words'],
             ['Summarisation', 'Shorter text', 'Extractive sentence scoring', 'Almost always. This is what LLMs are good at'],
           ],
         },
         {
           kind: 'text',
-          body: 'The rule of thumb: **a task with a fixed, well-defined output space and high volume belongs to a classical pipeline**. A task needing world knowledge, tone or open-ended generation belongs to a language model. A tagger processes thousands of documents a second on a laptop; an LLM call takes a second and costs money.',
+          body: 'The rule of thumb: **a task with a fixed, clearly defined set of outputs and a huge volume belongs to a traditional pipeline**. A task that needs world knowledge, tone or free-form writing belongs to a language model. A tagger handles thousands of documents a second on a laptop, while an LLM call takes a second and costs money.',
         },
         {
           kind: 'code',
           lang: 'python',
-          caption: 'Tagging and entity extraction with spaCy',
+          caption: 'Tagging and extracting names with spaCy',
           code: `import spacy
 
 nlp = spacy.load("en_core_web_sm")
@@ -408,12 +408,12 @@ for ent in doc.ents:
         { kind: 'heading', text: 'Topic modelling' },
         {
           kind: 'text',
-          body: 'Topic modelling finds groups of words that co-occur across documents. **LDA** treats each document as a mixture of topics and each topic as a distribution over words. **BERTopic** clusters sentence embeddings instead, which usually produces more coherent topics on short text. Neither names the topics for you. You read the top terms and decide what they mean, which is where the work is.',
+          body: 'Topic modelling finds groups of words that tend to appear together across documents. **LDA** treats each document as a mix of topics and each topic as a mix of words. **BERTopic** clusters sentence embeddings instead, which usually gives clearer topics on short text. Neither one names the topics for you. You read the top words and decide what they mean, and that is where the real work is.',
         },
         {
           kind: 'code',
           lang: 'python',
-          caption: 'Themes in a support backlog, without labels',
+          caption: 'Themes in a support backlog, found without any labels',
           code: `from sklearn.decomposition import LatentDirichletAllocation
 from sklearn.feature_extraction.text import CountVectorizer
 
@@ -433,14 +433,14 @@ for i, topic in enumerate(lda.components_):
         {
           kind: 'note',
           tone: 'warn',
-          title: 'Topic count is a judgement, not a result',
-          body: 'LDA returns exactly the number of topics you ask for, on any corpus, including noise. Try several, read the top terms, and keep the one a domain expert recognises. Coherence scores help rank candidates but do not settle it.',
+          title: 'The number of topics is a judgement call, not a result',
+          body: 'LDA returns exactly the number of topics you ask for, on any text, even pure noise. Try several numbers, read the top words, and keep the version a subject expert recognises. Coherence scores help rank the options but do not decide for you.',
         },
         {
           kind: 'note',
           tone: 'tip',
           title: 'The hybrid that usually wins',
-          body: 'Use a classical pipeline to filter and route at volume, then spend LLM calls only on what survives. Extract entities with spaCy, cluster with embeddings, and ask a model to name the clusters. One call instead of a million.',
+          body: 'Use a traditional pipeline to filter and sort at high volume, then spend LLM calls only on what is left. Pull out names with spaCy, cluster with embeddings, and ask a model to name the clusters: one call instead of a million.',
         },
         {
           kind: 'quiz',
@@ -449,13 +449,13 @@ for i, topic in enumerate(lda.components_):
             prompt: 'You must extract organisation names from 40 million filings, nightly. Which approach?',
             options: [
               'An LLM call per document',
-              'A named-entity recognition model, with an LLM only for the cases it flags as uncertain',
+              'A named-entity recognition model, using an LLM only for the cases it marks as uncertain',
               'Regular expressions',
               'Topic modelling',
             ],
             answer: 1,
             explanation:
-              'At that volume, per-document LLM calls are unaffordable and slow. NER is purpose-built, runs locally at thousands of documents a second, and reserves the expensive model for the hard remainder.',
+              'At that volume, an LLM call for every document is too slow and too expensive. NER is built for the job, runs locally at thousands of documents a second, and leaves only the hard leftovers for the expensive model.',
           },
         },
       ],
