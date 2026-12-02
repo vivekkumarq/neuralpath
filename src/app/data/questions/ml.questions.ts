@@ -9,10 +9,10 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'beginner',
     kind: 'conceptual',
     answer:
-      'Bias is error from an over-simple model that cannot represent the pattern; variance is error from a model so flexible it fits noise. Adding capacity lowers bias and raises variance, and total error is minimised somewhere between.',
+      'Bias is error from a model too simple to capture the pattern. Variance is error from a model so flexible that it fits the noise. More capacity lowers bias and raises variance, and total error is lowest somewhere in between.',
     explanation:
-      'Diagnose with two numbers: low training and low validation score means high bias; high training with much lower validation means high variance.',
-    mistake: 'Describing it as a property of the dataset rather than of the model’s capacity relative to the data.',
+      'Two numbers tell you which: low training and low validation scores mean high bias, and a high training score with a much lower validation score means high variance.',
+    mistake: 'Describing it as a property of the dataset, instead of how much capacity the model has compared with the data.',
     followUps: ['Where do ensembles sit on this trade-off?', 'Does more data reduce bias or variance?'],
   },
   {
@@ -22,8 +22,8 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'scenario',
     answer:
-      'Check for a split problem first (leakage, duplicates, grouping). Then reduce capacity or add regularisation, add data or augmentation, and use early stopping. Cross-validate so you are not chasing one unlucky split.',
-    mistake: 'Jumping straight to a bigger model or more epochs, which widens the gap.',
+      'First check the split for problems (leakage, duplicates, groups split across sides). Then make the model simpler or add regularisation, add data or augmentation, and use early stopping. Use cross-validation so you are not chasing one unlucky split.',
+    mistake: 'Jumping straight to a bigger model or more epochs, which makes the gap wider.',
     followUps: ['Which regularisers would you try first for a tree ensemble?', 'How would you detect duplicate leakage?'],
   },
   {
@@ -33,9 +33,9 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'mathematical',
     answer:
-      'L1 penalises the absolute value of weights and drives some exactly to zero, giving feature selection. L2 penalises squared magnitude and shrinks all weights smoothly without eliminating any.',
+      'L1 penalises the size of each weight and pushes some all the way to zero, so it picks features. L2 penalises the squared weights and shrinks all of them smoothly without removing any.',
     explanation:
-      'Geometrically, the L1 constraint region has corners on the axes, which is why optima land at zero for some coefficients.',
+      'Drawn as a shape, the L1 limit has sharp corners on the axes, which is why the best solution often lands at zero for some weights.',
     followUps: ['What is elastic net for?', 'Why must features be scaled before regularising?'],
   },
   {
@@ -45,11 +45,11 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'conceptual',
     answer:
-      'Bagging trains models independently on bootstrap samples and averages them, reducing variance. Boosting trains models sequentially, each fitting the previous ensemble’s errors, reducing bias.',
+      'Bagging trains models separately on random resamples of the data and averages them, which reduces variance. Boosting trains models one after another, each fixing the errors of the ones before, which reduces bias.',
     explanation:
-      'Hence forests use deep trees (high variance, averaged away) and boosting uses shallow ones (high bias, corrected by the sequence).',
-    mistake: 'Saying boosting cannot overfit. Too many rounds or too high a learning rate will.',
-    followUps: ['Why is bagging parallelisable and boosting not?', 'How does early stopping fit in?'],
+      'That is why forests use deep trees (high variance, averaged away) and boosting uses shallow ones (high bias, corrected step by step).',
+    mistake: 'Saying boosting cannot overfit. Too many rounds or too high a learning rate will make it overfit.',
+    followUps: ['Why can bagging run in parallel when boosting cannot?', 'How does early stopping fit in?'],
   },
   {
     id: 'ml-imbalance',
@@ -58,8 +58,8 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'scenario',
     answer:
-      'Change the metric first: precision, recall, PR-AUC instead of accuracy. Then class weights in the loss, threshold tuning on a validation set, and resampling (SMOTE or undersampling) if needed. Reframing as ranking or anomaly detection is sometimes better than classification.',
-    mistake: 'Oversampling before the split, which duplicates the same rows into train and validation and inflates the score.',
+      'Change the metric first: precision, recall and PR-AUC instead of accuracy. Then add class weights to the loss, tune the threshold on a validation set, and resample (SMOTE or undersampling) if needed. Sometimes treating it as ranking or anomaly detection works better than classification.',
+    mistake: 'Oversampling before the split, which copies the same rows into both training and validation and inflates the score.',
     followUps: ['Why is PR-AUC preferred over ROC-AUC here?', 'What does SMOTE actually do?'],
   },
   {
@@ -69,10 +69,10 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'conceptual',
     answer:
-      'No. It reports what the model used to reduce loss, which reflects correlation, feature encoding and cardinality. Split-based importance is biased towards high-cardinality features.',
+      'No. It reports what the model used to reduce the loss, which reflects correlation, how features were encoded and how many distinct values they have. Importance based on splits is biased towards features with many distinct values.',
     explanation:
-      'Permutation importance and SHAP are better behaved, but still describe the model rather than the world.',
-    followUps: ['How do correlated features split importance?', 'What would you need for a causal claim?'],
+      'Permutation importance and SHAP behave better, but they still describe the model, not the real world.',
+    followUps: ['How do related features share out the importance between them?', 'What would you need for a causal claim?'],
   },
   {
     id: 'ml-kmeans-k',
@@ -81,8 +81,8 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'conceptual',
     answer:
-      'Elbow curve on within-cluster sum of squares, silhouette score across candidate k values, and, decisively, whether the resulting clusters mean something to a domain expert.',
-    mistake: 'Treating the elbow as objective. It is frequently ambiguous, which is why silhouette and interpretability matter.',
+      'An elbow curve of how tight the clusters are, silhouette scores across several values of k, and most importantly, whether the clusters mean something to a subject expert.',
+    mistake: 'Treating the elbow as objective. It is often unclear, which is why silhouette scores and whether the clusters make sense matter.',
     followUps: ['When would DBSCAN be better?', 'Why scale features before k-means?'],
   },
   {
@@ -92,7 +92,7 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'conceptual',
     answer:
-      'A discriminative model learns P(y | x). The boundary. A generative model learns P(x, y), so it can also sample new data. Logistic regression is discriminative; Naive Bayes and language models are generative.',
+      'A discriminative model learns P(y | x), the boundary between classes. A generative model learns P(x, y), so it can also produce new data. Logistic regression is discriminative, while Naive Bayes and language models are generative.',
     followUps: ['Why does Naive Bayes work well with little data?', 'Is an LLM generative or discriminative?'],
   },
   {
@@ -102,8 +102,8 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'beginner',
     kind: 'scenario',
     answer:
-      'Spam filtering favours precision: a legitimate email in the spam folder is worse than a spam message in the inbox. Screening favours recall. A missed diagnosis is far costlier than an extra follow-up test.',
-    explanation: 'The metric follows the asymmetry of the two error costs, which is a business question, not a modelling one.',
+      'Spam filtering favours precision: a real email in the spam folder is worse than a spam message in the inbox. Screening favours recall: a missed diagnosis costs far more than an extra follow-up test.',
+    explanation: 'The metric follows which mistake costs more, and that is a business question, not a modelling one.',
     followUps: ['How would you set the threshold in each case?', 'What is F-beta for?'],
   },
   {
@@ -113,8 +113,8 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'conceptual',
     answer:
-      'On heavily imbalanced data. The false positive rate has the large negative class in its denominator, so thousands of false positives barely move it. PR-AUC (average precision) exposes that directly.',
-    mistake: 'Reporting 0.95 ROC-AUC on a 1%-positive problem as strong evidence.',
+      'When one class is very rare. The false positive rate divides by the huge negative class, so thousands of false positives barely move it. PR-AUC (average precision) shows that problem directly.',
+    mistake: 'Presenting 0.95 ROC-AUC on a problem with only 1% positives as strong evidence.',
     followUps: ['What does average precision measure?', 'Is ROC-AUC threshold dependent?'],
   },
   {
@@ -124,8 +124,8 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'conceptual',
     answer:
-      'Random folds put future observations in the training set and past ones in validation, so the model uses information that would not exist at prediction time. Use a forward-chaining split.',
-    followUps: ['How do you handle seasonality in the split?', 'What is a gap or embargo period?'],
+      'Random folds put later data in the training set and earlier data in validation, so the model uses information that would not exist at prediction time. Use a split that only moves forward in time.',
+    followUps: ['How do you handle seasonal patterns in the split?', 'What is a gap or embargo period?'],
   },
   {
     id: 'eval-metric-vs-loss',
@@ -134,7 +134,7 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'conceptual',
     answer:
-      'The loss must be differentiable for gradient descent; F1 is a step function of thresholded counts and is not. Cross-entropy is a differentiable surrogate that correlates with what you care about, and the threshold is tuned afterwards.',
+      'Gradient descent needs a smooth loss. F1 jumps in steps as counts change, so it cannot be used. Cross-entropy is a smooth stand-in that tracks what you care about, and the threshold is tuned afterwards.',
     followUps: ['How would you optimise for recall at fixed precision?', 'What does class weighting do to the loss?'],
   },
   {
@@ -144,9 +144,9 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'conceptual',
     answer:
-      'Among predictions of 0.7, roughly 70% should be positive. Check with a reliability diagram or Brier score; fix with Platt scaling or isotonic regression on a held-out set.',
+      'Out of all predictions of 0.7, about 70% should turn out positive. Check with a reliability diagram or Brier score, and fix it with Platt scaling or isotonic regression on held-back data.',
     explanation:
-      'It matters whenever the probability feeds a decision rule or expected-value calculation rather than just a ranking.',
+      'It matters whenever the probability feeds into a decision rule or an expected-value calculation, rather than just a ranking.',
     followUps: ['Are boosted trees well calibrated?', 'Does calibration change ranking metrics?'],
   },
   {
@@ -156,8 +156,8 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'conceptual',
     answer:
-      'Saturating activations have derivatives below 1, and backpropagation multiplies them across layers, so the signal reaching early layers approaches zero. Fixes: ReLU/GELU, residual connections, normalisation layers, and careful initialisation.',
-    explanation: 'Sigmoid’s derivative peaks at 0.25, so ten layers scale the gradient by at most about 1e-6.',
+      'Activations that flatten out have slopes below 1, and backpropagation multiplies those slopes across layers, so the signal reaching the early layers shrinks to almost nothing. Fixes: ReLU or GELU, residual connections, normalisation layers, and careful starting weights.',
+    explanation: 'Sigmoid\'s slope is at most 0.25, so ten layers shrink the gradient by a factor of about a million or more.',
     followUps: ['What is the opposite failure and how is it handled?', 'Why do residuals help specifically?'],
   },
   {
@@ -167,7 +167,7 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'conceptual',
     answer:
-      'Batch norm normalises each feature across the batch, so it depends on batch size and needs running statistics at inference. Layer norm normalises across features within each example, so it is batch independent, which is why transformers use it.',
+      'Batch norm normalises each feature across the batch, so it depends on batch size and needs running averages at prediction time. Layer norm normalises across the features of each example, so batch size does not matter, which is why transformers use it.',
     followUps: ['What breaks with batch norm at batch size 1?', 'What is pre-norm versus post-norm?'],
   },
   {
@@ -177,7 +177,7 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'debugging',
     answer:
-      'Dropout stays active and batch norm keeps using batch statistics, so predictions are noisy, batch-size dependent and worse than they should be, with no error raised.',
+      'Dropout stays switched on and batch norm keeps using batch averages, so predictions are noisy, depend on batch size, and are worse than they should be, with no error shown.',
     followUps: ['What does `torch.no_grad()` do differently?', 'How would you detect this in production?'],
   },
   {
@@ -187,7 +187,7 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'debugging',
     answer:
-      'Too high: the loss oscillates, plateaus at a poor value, or diverges to NaN. Too low: it decreases smoothly but far too slowly, or stalls early. A learning-rate range test finds a usable band quickly.',
+      'Too high: the loss bounces around, levels off at a poor value, or blows up to NaN. Too low: it falls smoothly but far too slowly, or stalls early. A learning-rate range test quickly finds values that work.',
     followUps: ['What does warmup fix?', 'How does batch size interact with the learning rate?'],
   },
   {
@@ -198,8 +198,8 @@ export const mlQuestions: InterviewQuestion[] = [
     kind: 'mathematical',
     answer:
       '(784x256 + 256) + (256x128 + 128) + (128x10 + 10) = 200,960 + 32,896 + 1,290 = 235,146.',
-    explanation: 'Worth being able to do quickly: it is how you estimate memory before launching a run.',
-    followUps: ['How much memory does that need in fp32 during training?', 'Where do most parameters sit in a transformer?'],
+    explanation: 'Worth being able to do quickly, because it is how you estimate memory before starting a run.',
+    followUps: ['How much memory does that need in fp32 while training?', 'Where do most parameters sit in a transformer?'],
   },
   {
     id: 'dl-augmentation',
@@ -208,8 +208,8 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'scenario',
     answer:
-      'Transfer learning from a pretrained backbone with the early layers frozen, aggressive but label-preserving augmentation, strong regularisation, and early stopping. Training from scratch at that scale is not viable.',
-    mistake: 'Adding layers to "learn more" from 2,000 images.',
+      'Transfer learning from a pretrained base with the early layers frozen, strong augmentation that keeps the labels true, strong regularisation, and early stopping. Training from scratch with that little data will not work.',
+    mistake: 'Adding more layers to \'learn more\' from 2,000 images.',
     followUps: ['Which augmentations would be wrong for medical imaging?', 'When would you unfreeze the backbone?'],
   },
   {
@@ -219,8 +219,8 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'conceptual',
     answer:
-      'Convolution encodes locality and reuses the same kernel across positions, so parameter count depends on kernel size rather than image size and a learned feature generalises across the image. A dense layer on 224x224x3 needs 150,528 weights per unit and learns each position separately.',
-    followUps: ['What is translation equivariance?', 'Why do ViTs work without this bias?'],
+      'Convolution looks at small local areas and reuses the same filter everywhere, so the parameter count depends on the filter size, not the image size, and a learned feature works anywhere in the image. A dense layer on a 224x224x3 image needs 150,528 weights for each unit, and learns every position separately.',
+    followUps: ['What is translation equivariance?', 'Why do ViTs work without this built-in assumption?'],
   },
   {
     id: 'cv-output-size',
@@ -238,7 +238,7 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'intermediate',
     kind: 'conceptual',
     answer:
-      'Detectors emit many overlapping candidate boxes per object. NMS keeps the highest-scoring box and removes others overlapping it above an IoU threshold, leaving one box per object.',
+      'Detectors produce many overlapping boxes for each object. NMS keeps the box with the highest score and removes the others that overlap it by more than a threshold, leaving one box per object.',
     followUps: ['What does the IoU threshold trade off?', 'What is soft-NMS?'],
   },
   {
@@ -248,8 +248,8 @@ export const mlQuestions: InterviewQuestion[] = [
     difficulty: 'advanced',
     kind: 'scenario',
     answer:
-      'Fine-tune, at a low learning rate, if you have enough data. Satellite imagery differs substantially from the natural photographs of the pretraining set, so the later layers’ features transfer poorly even though the early edge detectors still help.',
-    explanation: 'The rule of thumb: the larger the domain shift, the deeper you need to retrain.',
-    followUps: ['What learning rate would you use relative to a new head?', 'What is discriminative learning rate scheduling?'],
+      'Fine-tune it at a low learning rate, if you have enough data. Satellite images are very different from the everyday photos used in pretraining, so the later layers\' features carry over poorly, even though the early edge detectors still help.',
+    explanation: 'The rule of thumb: the more different the new images are, the deeper you need to retrain.',
+    followUps: ['What learning rate would you use relative to a new head?', 'What does it mean to use different learning rates for different layers?'],
   },
 ];
