@@ -143,7 +143,7 @@ x - col[:, None]     # applied to each COLUMN, usually what was meant`,
     difficulty: 'intermediate',
     kind: 'coding',
     answer:
-      'Use `groupby(...).transform(...)` — it returns a series aligned to the original index, so no merge is needed.',
+      'Use `groupby(...).transform(...)`. It returns a series aligned to the original index, so no merge is needed.',
     code: {
       lang: 'python',
       code: `df["cust_avg_spend"] = df.groupby("customer_id")["spend"].transform("mean")

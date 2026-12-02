@@ -254,7 +254,7 @@ export class ConfusionMatrixVisual {
     if (positives === 0) return 'No actual positives at all: recall is undefined and accuracy is meaningless.';
     if (tp === 0) return `This model finds nothing, and still scores ${fmt(accuracy)} accuracy. That is the imbalance trap in one number.`;
     if (positives / total < 0.05 && accuracy > 0.9 && recall < 0.6)
-      return `Accuracy ${fmt(accuracy)} looks strong, but recall is only ${fmt(recall)} — on rare positives, accuracy measures the base rate rather than the model.`;
+      return `Accuracy ${fmt(accuracy)} looks strong, but recall is only ${fmt(recall)}. On rare positives, accuracy measures the base rate rather than the model.`;
     if (precision > 0.9 && recall < 0.5)
       return 'High precision, low recall: almost every alert is real, and most real cases are missed. Lower the threshold if misses cost more than false alarms.';
     if (recall > 0.9 && precision < 0.5)

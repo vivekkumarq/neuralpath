@@ -215,7 +215,7 @@ export class DecompositionVisual {
       <text x="6" y="12" font-size="9" font-weight="600" fill="var(--ink)">time →</text>
 
       @if (mode() === 'kfold') {
-        <text x="6" y="34" font-size="9" font-weight="600" fill="var(--danger)">Random k-fold — invalid here</text>
+        <text x="6" y="34" font-size="9" font-weight="600" fill="var(--danger)">Random k-fold: invalid here</text>
         @for (fold of kfold; track $index; let f = $index) {
           <text x="6" [attr.y]="56 + f * 28" font-size="7" fill="var(--ink-3)">fold {{ f + 1 }}</text>
           @for (cell of fold; track $index; let c = $index) {
@@ -230,7 +230,7 @@ export class DecompositionVisual {
           }
         }
       } @else {
-        <text x="6" y="34" font-size="9" font-weight="600" fill="var(--accent)">Walk-forward — every fold trains on its own past</text>
+        <text x="6" y="34" font-size="9" font-weight="600" fill="var(--accent)">Walk-forward: every fold trains on its own past</text>
         @for (fold of walk; track $index; let f = $index) {
           <text x="6" [attr.y]="56 + f * 28" font-size="7" fill="var(--ink-3)">fold {{ f + 1 }}</text>
           @for (cell of fold; track $index; let c = $index) {

@@ -32,7 +32,7 @@ export const computerVisionModule: Module = {
         { kind: 'flow', id: 'images-and-convolution' },
         {
           kind: 'text',
-          body: 'An RGB image is a tensor of shape `(3, H, W)` — three channels of intensity values, usually scaled to [0, 1] or standardised per channel. A batch adds a leading dimension: `(N, 3, H, W)` in PyTorch, `(N, H, W, 3)` in TensorFlow.',
+          body: 'An RGB image is a tensor of shape `(3, H, W)`: three channels of intensity values, usually scaled to [0, 1] or standardised per channel. A batch adds a leading dimension: `(N, 3, H, W)` in PyTorch, `(N, H, W, 3)` in TensorFlow.',
         },
         { kind: 'visual', id: 'convolution', caption: 'Slide the kernel over the input and watch each output value being computed.' },
         {
@@ -286,7 +286,7 @@ print(round(iou((0, 0, 10, 10), (5, 5, 15, 15)), 3))   # 0.143`,
       level: 'intermediate',
       minutes: 8,
       summary: 'Reusing pretrained representations, and how the transformer arrived in vision.',
-      why: 'Transfer learning is the single highest-leverage technique in applied deep learning: it turns "I need a million labelled images" into "I need a few thousand". It is also the exact mental model for fine-tuning an LLM.',
+      why: 'Transfer learning is the single most useful technique in applied deep learning: it turns "I need a million labelled images" into "I need a few thousand". It is also the exact mental model for fine-tuning an LLM.',
       prerequisites: ['cnn-architectures'],
       outcomes: [
         'Choose between feature extraction and full fine-tuning',

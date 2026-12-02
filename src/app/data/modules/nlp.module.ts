@@ -34,7 +34,7 @@ export const nlpModule: Module = {
           kind: 'table',
           head: ['Level', 'Vocabulary', 'Unknown words', 'Used by'],
           rows: [
-            ['Word', 'Large (100k+)', 'Become <UNK> — information lost', 'Classical NLP, word2vec'],
+            ['Word', 'Large (100k+)', 'Become <UNK>, so information is lost', 'Classical NLP, word2vec'],
             ['Character', 'Tiny (~100)', 'Never unknown', 'Some specialised models'],
             ['Subword (BPE, WordPiece)', 'Moderate (30k–100k)', 'Split into known pieces', 'Every modern LLM'],
           ],
