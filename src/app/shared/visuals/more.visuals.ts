@@ -38,7 +38,7 @@ import { StepPlayer } from './step-player';
         <path d="M78 110 V132 H338 V104" fill="none" stroke="var(--warn)" stroke-width="1.6"
           stroke-dasharray="4 3" />
         <text x="208" y="148" font-size="8" fill="var(--warn)" text-anchor="middle">
-          KL penalty — stay close to the supervised model
+          KL penalty: stay close to the supervised model
         </text>
         <text x="208" y="164" font-size="7" fill="var(--ink-3)" text-anchor="middle">
           without it the policy drifts into text that scores well and reads badly

@@ -363,7 +363,7 @@ print(model.score(X_test, y_test))`,
         {
           kind: 'list',
           items: [
-            '**Ratios and differences** — `spend / tenure` or `balance - credit_limit` often carry the signal that neither column has alone.',
+            '**Ratios and differences.** `spend / tenure` or `balance - credit_limit` often carry the signal that neither column has alone.',
             '**Aggregates**: per-customer mean, max and count over history, joined back onto each row.',
             '**Time**: hour of day, day of week, days since last event. Encode cyclic values as sine/cosine so 23:00 and 00:00 sit next to each other.',
             '**Counts and lengths**: number of words, number of prior tickets, number of failed logins.',

@@ -368,7 +368,7 @@ export class IsolationVisual {
       <path d="M30 84 V40 H310 V83" fill="none" stroke-width="2"
         [attr.stroke]="skipLit() ? 'var(--accent)' : 'var(--border-strong)'" />
       <text x="170" y="34" font-size="8" text-anchor="middle"
-        [attr.fill]="skipLit() ? 'var(--accent)' : 'var(--ink-3)'">identity shortcut — no weights</text>
+        [attr.fill]="skipLit() ? 'var(--accent)' : 'var(--ink-3)'">identity shortcut, no weights</text>
 
       @if (back()) {
         <text x="170" y="146" font-size="8" fill="var(--warn)" text-anchor="middle">

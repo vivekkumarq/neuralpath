@@ -200,7 +200,7 @@ export const PATH_PROFILES: PathProfile[] = [
   {
     id: 'developer',
     label: 'Developer moving into AI',
-    description: 'You can already build software. Skip the tooling and go where the leverage is.',
+    description: 'You can already build software. Skip the tooling and go where the payoff is.',
     modules: [
       'generative-ai',
       'llm-engineering',

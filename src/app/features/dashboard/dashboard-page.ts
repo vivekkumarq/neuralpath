@@ -55,7 +55,7 @@ import { Icon } from '../../shared/icon';
             <p class="note note-tip">
               <strong>Every topic complete.</strong>
               <span>
-                Pick an advanced <a routerLink="/projects">project</a> — at this point building
+                Pick an advanced <a routerLink="/projects">project</a>. At this point building
                 teaches more than reading.
               </span>
             </p>

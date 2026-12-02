@@ -49,7 +49,7 @@ interface Command {
             <input
               #box
               type="text"
-              placeholder="Search topics, questions, projects, terms — or run a command"
+              placeholder="Search topics, questions, projects, terms, or run a command"
               [value]="query()"
               (input)="onInput($event)"
               (keydown)="onKey($event)"

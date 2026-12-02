@@ -104,7 +104,7 @@ export const ragModule: Module = {
       module: 'rag',
       level: 'advanced',
       minutes: 9,
-      summary: 'Size, overlap, structure-aware splitting and metadata. The highest-leverage RAG decision.',
+      summary: 'Size, overlap, structure-aware splitting and metadata. The RAG decision that matters most.',
       why: 'The chunk is the unit of retrieval. Split badly and the right answer is never retrievable as a whole, regardless of how good the embedding model or the LLM is.',
       prerequisites: ['rag-pipeline'],
       outcomes: [

@@ -490,7 +490,7 @@ export class TopicPage {
     this.progress.toggle(this.slug());
     this.toasts.show(
       this.done()
-        ? `Marked complete — ${this.progress.completedCount()} topics done`
+        ? `Marked complete. ${this.progress.completedCount()} topics done`
         : 'Marked as not complete',
       'check',
     );

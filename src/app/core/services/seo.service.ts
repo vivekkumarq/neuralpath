@@ -18,7 +18,7 @@ export class SeoService {
   private readonly meta = inject(Meta);
 
   update(pageTitle: string | undefined, description = DEFAULT_DESCRIPTION, path = ''): void {
-    const fullTitle = pageTitle ? `${pageTitle} · ${SITE_NAME}` : `${SITE_NAME} — ${SITE_TAGLINE}`;
+    const fullTitle = pageTitle ? `${pageTitle} · ${SITE_NAME}` : `${SITE_NAME}: ${SITE_TAGLINE}`;
     const url = SITE_URL + path;
 
     this.title.setTitle(fullTitle);

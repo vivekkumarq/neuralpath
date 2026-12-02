@@ -60,7 +60,7 @@ export class Home {
     {
       icon: 'layers',
       title: `${PROJECTS.length} projects, specified not sketched`,
-      body: 'Architecture, implementation steps, suggested stack, expected outcome and extensions — from a first regression model to an internal AI platform.',
+      body: 'Architecture, implementation steps, suggested stack, expected outcome and extensions, from a first regression model to an internal AI platform.',
     },
     {
       icon: 'chart',
