@@ -26,9 +26,7 @@
   align-items: center;
   gap: var(--sp-3);
   padding-inline: var(--sp-3);
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  backdrop-filter: blur(18px) saturate(1.6);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
   box-shadow: 0 1px 0 var(--hi) inset;
 }
@@ -76,9 +74,7 @@
   height: calc(100vh - var(--header-h));
   margin-top: var(--header-h);
   border-right: 1px solid var(--border);
-  background: color-mix(in srgb, var(--bg-soft) 82%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--bg-soft);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
