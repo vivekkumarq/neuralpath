@@ -252,6 +252,10 @@ with mlflow.start_run(run_name="hgb-lr005"):
       blocks: [
         { kind: 'flow', id: 'monitoring-and-drift' },
         {
+          kind: 'text',
+          body: 'A model is a snapshot of the world at the moment its training data was collected. The world keeps moving: prices change, users change their habits, fraudsters adapt, an upstream team renames a field. None of this causes an error message. The model keeps answering confidently, just less correctly each week. Monitoring exists to notice that slow decline before your users or your finance team do.',
+        },
+        {
           kind: 'table',
           head: ['Kind', 'What changed', 'Example'],
           rows: [
@@ -269,6 +273,10 @@ with mlflow.start_run(run_name="hgb-lr005"):
           kind: 'visual',
           id: 'drift',
           caption: 'Eight weeks of one feature\'s values sliding away from what the model was trained on.',
+        },
+        {
+          kind: 'text',
+          body: 'The check below compares two histograms: one feature\'s values at training time, and the same feature\'s values this week. If the shapes have moved apart, the PSI number goes up. It does not tell you that accuracy has dropped, only that the model is now seeing data it was not trained on. That is your cue to look closer.',
         },
         {
           kind: 'code',

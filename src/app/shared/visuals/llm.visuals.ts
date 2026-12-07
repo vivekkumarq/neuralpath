@@ -578,17 +578,17 @@ export class TransformerVisual {
     {
       label: 'Layer norm (pre-norm)',
       detail:
-        'Normalises across the feature dimension of each token independently. Applying it before the sub-layer rather than after trains more reliably at depth, which is why modern models are pre-norm.',
+        'Rescales each token\'s numbers so they stay in a steady range. Doing this before each sub-layer, not after, makes very deep models train more reliably, so modern models do it that way.',
     },
     {
       label: 'Multi-head self-attention',
       detail:
-        'Every token reads every other token (masked to the past in a decoder). Several heads run in parallel on lower-dimensional projections, each learning a different kind of relationship, then concatenate.',
+        'Every token looks at every other token (only earlier ones, in a model that writes text). Several heads do this side by side, each learning a different kind of link between words, and their results are joined.',
     },
     {
       label: '+ residual',
       detail:
-        'The sub-layer output is added back to its input. This gives gradients an unobstructed path to earlier layers and is the reason hundred-layer stacks train at all.',
+        'The layer\'s output is added back onto its input. That gives the training signal a clear path back to the early layers, and it is the reason a stack of a hundred layers can be trained at all.',
     },
     {
       label: 'Layer norm',
@@ -602,7 +602,7 @@ export class TransformerVisual {
     {
       label: '+ residual → next block',
       detail:
-        'Another residual addition, and the result is handed to the next identical block. Stacking dozens of these, with a final projection to vocabulary logits, is the whole architecture.',
+        'Another add-back, then the result goes to the next block, which is built the same way. Stack dozens of these, add a final layer that scores every word in the vocabulary, and that is the whole architecture.',
     },
   ];
 

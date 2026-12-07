@@ -29,6 +29,10 @@ export const ragModule: Module = {
       tags: ['rag', 'retrieval', 'pipeline'],
       blocks: [
         { kind: 'flow', id: 'rag-pipeline' },
+        {
+          kind: 'text',
+          body: 'A language model only knows what was in its training data, and that did not include your company\'s policies, last week\'s tickets or yesterday\'s price list. Retraining it every time something changes would be slow and expensive. Retrieval-augmented generation (RAG) does something simpler: at question time, it finds the relevant passages and puts them into the prompt, so the model answers from text you supply instead of from memory.',
+        },
         { kind: 'visual', id: 'rag-pipeline', caption: 'Click any stage to see what it does and how it fails.' },
         {
           kind: 'text',
@@ -115,6 +119,10 @@ export const ragModule: Module = {
       tags: ['chunking', 'rag', 'preprocessing'],
       blocks: [
         {
+          kind: 'text',
+          body: 'Retrieval does not search whole documents. It searches pieces of them, called **chunks**, because one embedding cannot capture a 40-page manual, and the model\'s context cannot hold one either. How you cut those pieces decides what can be found. If the answer is split across two chunks, or buried in a chunk about something else, the retriever will miss it no matter how good the embeddings are.',
+        },
+        {
           kind: 'table',
           head: ['Strategy', 'How', 'Fits'],
           rows: [
@@ -129,6 +137,10 @@ export const ragModule: Module = {
           kind: 'visual',
           id: 'chunking',
           caption: 'The same document split two ways. Switch modes and watch where the answer lands.',
+        },
+        {
+          kind: 'text',
+          body: 'The rule underneath every strategy: a chunk should make sense on its own. If you handed a person just that chunk, could they tell what it is about? If not, the embedding cannot either.',
         },
         {
           kind: 'text',
@@ -299,6 +311,10 @@ print(rrf([dense, lexical])[:3])
       tags: ['reranking', 'cross-encoder', 'context'],
       blocks: [
         {
+          kind: 'text',
+          body: 'Vector search is fast because each document was embedded once, in advance, without knowing what anyone would ask. That speed costs accuracy: a chunk that shares a topic with the question can rank above the chunk that actually answers it. A reranker fixes this by reading the question and each candidate **together**, and scoring how well that candidate answers this exact question.',
+        },
+        {
           kind: 'table',
           head: ['', 'Bi-encoder (retrieval)', 'Cross-encoder (reranking)'],
           rows: [
@@ -314,6 +330,10 @@ print(rrf([dense, lexical])[:3])
           body: 'The standard shape is **retrieve 20–50, rerank, keep 3–5**. Finding candidates is cheap and ranking them precisely is expensive, so cast a wide net first and narrow it down second.',
         },
         { kind: 'heading', text: 'Building the context block' },
+        {
+          kind: 'text',
+          body: 'After reranking you have the 3 to 5 best chunks. How you present them to the model matters almost as much as which ones you picked.',
+        },
         {
           kind: 'list',
           items: [

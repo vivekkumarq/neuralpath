@@ -69,9 +69,9 @@ export class RlhfPipelineVisual {
   ];
 
   protected readonly captions = [
-    'First, demonstrations teach the shape of an answer. This sets the format, not the quality bar.',
-    'Then humans rank pairs of responses, and a reward model learns to score them. Comparing is reliable; scoring out of ten is not.',
-    'Finally the policy is tuned to score highly, with a KL penalty holding it near the supervised model, or it finds text that games the reward.',
+    'First, people write example answers and the model learns from them. This teaches it what an answer should look like, not yet how good it should be.',
+    'Next, people pick the better of two answers, many times over, and a reward model learns to predict their choice. People agree far more when comparing two answers than when scoring one out of ten.',
+    'Finally the model is tuned to write answers that score highly. A penalty keeps it close to where it started, otherwise it finds odd text that tricks the reward model.',
   ];
 }
 
@@ -142,8 +142,8 @@ export class SigmoidVisual {
 
   protected readonly captions = [
     'A linear model produces an unbounded score. It is not a probability. It can be 7, or −3.',
-    'The sigmoid squashes any score into (0, 1). Now it reads as a probability, and the model is trained on that.',
-    'A class only appears when you pick a threshold. 0.5 is a default, not a law: move it and precision and recall trade off.',
+    'The sigmoid squashes any score into the range 0 to 1, so it can be read as a probability. The model is trained on that probability.',
+    'You only get a class once you pick a threshold. 0.5 is a default, not a rule. Move it and precision and recall trade off against each other.',
   ];
 
   private sigmoid(z: number): number {
@@ -238,8 +238,8 @@ export class MetricSensitivityVisual {
   protected readonly captions = [
     'Ten predictions, all off by a little. MAE and RMSE agree.',
     'One prediction starts to drift. MAE moves a little.',
-    'It drifts further. RMSE is pulling away: squaring weights the large error far more heavily.',
-    'One bad miss now dominates RMSE while MAE barely notices. Which behaviour you want is a property of the problem, not of the metric.',
+    'The point moves further away. RMSE rises much faster than MAE, because squaring makes a big error count far more.',
+    'One bad miss now dominates RMSE, while MAE hardly changes. Which behaviour you want depends on your problem: are rare big misses worse than many small ones?',
   ];
 
   private readonly base = [2, 1, 3, 2, 1, 2, 3, 1, 2];

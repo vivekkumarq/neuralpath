@@ -28,6 +28,10 @@ export const machineLearningModule: Module = {
       ],
       tags: ['fundamentals', 'training', 'loss'],
       blocks: [
+        {
+          kind: 'text',
+          body: 'Ordinary programming means writing rules: if the amount is over ₹50,000 and the card is new, flag it. Machine learning flips that around. You give it examples together with the right answers, and it works out the rules itself. That pays off when the rules are too many or too fuzzy to write by hand, like telling a cat from a dog or spotting a fraudulent payment among millions of honest ones.',
+        },
         { kind: 'flow', id: 'ml-fundamentals' },
         {
           kind: 'table',
@@ -104,9 +108,17 @@ export const machineLearningModule: Module = {
       tags: ['regression', 'classification', 'baseline'],
       blocks: [
         {
+          kind: 'text',
+          body: 'Linear regression is the simplest useful model there is, and it is worth learning well because so much else builds on it. It predicts a number by adding up the features, each multiplied by a weight it has learned. Its big advantage is that you can read the weights directly and explain every prediction.',
+        },
+        {
           kind: 'math',
           expr: 'ŷ = w₁x₁ + w₂x₂ + ... + wₙxₙ + b',
           note: 'Linear regression is a weighted sum. Each weight is how much the prediction changes when that feature goes up by one, with the other features held fixed.',
+        },
+        {
+          kind: 'text',
+          body: 'Take a concrete case: predicting a flat\'s rent from its size and distance to the station. If the model learns +₹40 per square foot and -₹1,500 per kilometre, those two numbers are the whole model. Training means finding the weights that make the predictions as close as possible to the real rents.',
         },
         {
           kind: 'visual',
@@ -139,6 +151,10 @@ probs = model.predict_proba(X_test)[:, 1]   # probabilities, not classes
 preds = (probs > 0.35).astype(int)          # threshold chosen for recall`,
         },
         { kind: 'heading', text: 'Regularisation' },
+        {
+          kind: 'text',
+          body: 'Regularisation adds a penalty for large weights, so the model prefers simpler explanations. Without it, a model with many features will happily give big weights to noise that happened to line up with the target in the training data.',
+        },
         {
           kind: 'table',
           head: ['Penalty', 'Effect', 'Use when'],
@@ -197,7 +213,15 @@ preds = (probs > 0.35).astype(int)          # threshold chosen for recall`,
           kind: 'text',
           body: 'A decision tree asks a series of yes/no questions about thresholds. At each step it picks the feature and cut-off that best separate the target, measured by Gini impurity or entropy for classification, or by how much the spread drops for regression. One deep tree fits the training data almost perfectly and handles new data badly.',
         },
+        {
+          kind: 'text',
+          body: 'Think of a tree as a game of twenty questions. "Is monthly spend above 500?" If yes, "Has the customer been with us under six months?" Each answer narrows things down until a leaf gives the prediction. The trouble is that a tree allowed to keep asking questions will end up with a leaf for nearly every training row, which is memorising, not learning.',
+        },
         { kind: 'visual', id: 'tree-splits', caption: 'A tree cuts the feature space into rectangles, and a group of trees averages many of them.' },
+        {
+          kind: 'text',
+          body: 'The fix is to combine many trees. A **random forest** grows hundreds of deep trees, each on a slightly different random sample of the data, and lets them vote. Their individual mistakes point in different directions and largely cancel out. **Gradient boosting** builds small, simple trees one at a time, where each new tree focuses on the rows the earlier ones got wrong. For tables of business data, boosting is usually the strongest model you can train, and the one to beat.',
+        },
         {
           kind: 'table',
           head: ['', 'Random forest (bagging)', 'Gradient boosting'],
@@ -348,6 +372,10 @@ print(model.predict(["claim your free prize now"]))  # [1]`,
       tags: ['clustering', 'pca', 'unsupervised'],
       blocks: [
         {
+          kind: 'text',
+          body: 'Sometimes you have data but no labels. Nobody has marked which customers belong together or what the "types" of support tickets are. Unsupervised learning looks for structure on its own: groups of similar items (clustering), or a smaller set of directions that capture most of the variation (dimensionality reduction). It is mostly used for exploring data and preparing it, not as a final product.',
+        },
+        {
           kind: 'table',
           head: ['Method', 'Assumes', 'Needs k?', 'Handles noise'],
           rows: [
@@ -356,6 +384,10 @@ print(model.predict(["claim your free prize now"]))  # [1]`,
             ['DBSCAN', 'Clusters are dense regions', 'No (needs eps, min_samples)', 'Yes: labels outliers as noise'],
             ['Gaussian mixture', 'Clusters are Gaussian blobs', 'Yes', 'Soft assignment'],
           ],
+        },
+        {
+          kind: 'text',
+          body: 'Every method makes an assumption about what a "group" looks like, and it will find groups of that kind even when they are not really there. So choose a method whose assumption fits your data\'s shape. When in doubt, plot the data first.',
         },
         {
           kind: 'text',

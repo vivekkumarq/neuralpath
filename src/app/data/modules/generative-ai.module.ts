@@ -251,6 +251,10 @@ Respond as JSON:
       blocks: [
         {
           kind: 'text',
+          body: 'A model writes text. Your program needs data: a field it can store, a number it can compare, a function it can call. Structured output and tool calling are how you get one from the other reliably. They turn the model from something that writes paragraphs into a component that other code can depend on.',
+        },
+        {
+          kind: 'text',
           body: 'Asking nicely for JSON gets you JSON most of the time, and \'most of the time\' means an incident in production. Use the provider\'s structured output or schema mode where possible, which restricts generation so invalid output cannot be produced at all. Where that is not available, check the output and retry.',
         },
         {
@@ -346,6 +350,10 @@ def extract(text: str, attempts: int = 2) -> Extraction:
       tags: ['evaluation', 'hallucination', 'llm judge'],
       blocks: [
         {
+          kind: 'text',
+          body: 'With a normal classifier you compare its output with the right label and count matches. Generated text rarely has one right answer: two very different summaries can both be good, and one fluent paragraph can contain a single fatal error. So evaluating generative AI comes down to deciding which **properties** a good answer must have, then finding the cheapest reliable way to check each one.',
+        },
+        {
           kind: 'table',
           head: ['Method', 'Good for', 'Watch out for'],
           rows: [
@@ -358,6 +366,10 @@ def extract(text: str, attempts: int = 2) -> Extraction:
           ],
         },
         {
+          kind: 'text',
+          body: 'In practice you combine them. Use plain code checks for anything mechanical (is it valid JSON, does it cite an id that exists), and an LLM judge for what code cannot see, such as tone or whether the answer is complete. Every so often, have a person grade a sample to make sure the judge still agrees with people.',
+        },
+        {
           kind: 'steps',
           items: [
             { title: 'Collect real inputs', body: 'Twenty to fifty real cases beat a thousand made-up ones. Include the awkward ones that led to complaints.' },
@@ -366,6 +378,10 @@ def extract(text: str, attempts: int = 2) -> Extraction:
             { title: 'Validate the judge', body: 'Have a person grade a sample of the judge\'s verdicts. If they often disagree, fix the grading rules before trusting any number.' },
             { title: 'Run it in CI', body: 'Every prompt or model change runs the full test set. This is the only thing that catches a quiet regression.' },
           ],
+        },
+        {
+          kind: 'text',
+          body: 'Run this set every time you change the prompt, the model or the retrieval. A change that fixes one complaint often breaks two other cases nobody was watching, and a fixed test set is the only way to notice before your users do.',
         },
         { kind: 'heading', text: 'Hallucination' },
         {

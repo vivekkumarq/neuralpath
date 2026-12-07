@@ -31,6 +31,10 @@ export const nlpModule: Module = {
       blocks: [
         { kind: 'flow', id: 'text-preprocessing' },
         {
+          kind: 'text',
+          body: 'Before any model can work with text, the text has to become numbers. That takes two decisions. First, what counts as one unit: a whole word, a single character, or something in between? Second, how much tidying up to do first, such as lowercasing or removing very common words. Older models needed heavy tidying. Modern LLMs prefer raw text, and their tokenizer handles the rest.',
+        },
+        {
           kind: 'table',
           head: ['Level', 'Vocabulary', 'Unknown words', 'Used by'],
           rows: [
@@ -45,6 +49,10 @@ export const nlpModule: Module = {
         },
         { kind: 'visual', id: 'tokenizer', caption: 'Type some text and see how subword tokenisation splits it up.' },
         { kind: 'heading', text: 'Traditional text clean-up, and when it hurts' },
+        {
+          kind: 'text',
+          body: 'The clean-up steps below come from the era of word-count models, where every variant of a word was a separate feature and noise cost you accuracy. They still help for search and simple classifiers. Do not apply them before a transformer, though: it was pretrained on raw text, and "cleaning" it just removes information the model knows how to use.',
+        },
         {
           kind: 'list',
           items: [
@@ -122,9 +130,17 @@ print(classical("The Model is Learning the Patterns of Language"))
           body: 'Bag of words turns a document into a list of word counts over a fixed vocabulary. Word order is thrown away completely: \'the dog bit the man\' and \'the man bit the dog\' give exactly the same vector.',
         },
         {
+          kind: 'text',
+          body: 'It sounds crude, and it is, but it works surprisingly well for jobs like spam filtering or sorting support tickets into topics, where the words that appear matter much more than their order. It is also fast, needs no GPU, and every number in it can be explained.',
+        },
+        {
           kind: 'math',
           expr: 'tfidf(t, d) = tf(t, d) · log(N / df(t))',
           note: 'Words that are common in this document but rare across the whole collection score highest. Words that appear everywhere automatically get a weight close to zero.',
+        },
+        {
+          kind: 'text',
+          body: 'Raw counts have a problem: "the" and "is" appear in every document, so they swamp the words that actually tell documents apart. TF-IDF fixes this by multiplying each word\'s count by how rare that word is across all documents. "Transformer" in a page about transformers scores high. "The" scores almost nothing everywhere.',
         },
         {
           kind: 'code',

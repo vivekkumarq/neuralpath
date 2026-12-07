@@ -241,6 +241,10 @@ def get_order_status(order_id: str, user_id: str) -> dict:
       tags: ['memory', 'state', 'multi-agent', 'orchestration'],
       blocks: [
         {
+          kind: 'text',
+          body: 'A language model has no memory between calls. Each request starts from nothing, and whatever you send in the context window is all it knows. So when people talk about an agent "remembering", what they really mean is that your code saved something and put it back into a later prompt. The design question is what to save, where, and for how long.',
+        },
+        {
           kind: 'table',
           head: ['Kind', 'Holds', 'Lives in', 'Lifetime'],
           rows: [
@@ -251,12 +255,20 @@ def get_order_status(order_id: str, user_id: str) -> dict:
           ],
         },
         {
+          kind: 'text',
+          body: 'A useful rule: the further down this table you go, the more carefully you must choose what goes in. Working memory can hold everything for one request. Long-term memory should hold only facts worth recalling months later, because every wrong or out-of-date fact saved there will keep being fed back to the model as if it were true.',
+        },
+        {
           kind: 'note',
           tone: 'tip',
           title: 'The context window is not a database',
           body: 'Anything that has to survive a crash, a restart or an audit belongs in permanent storage. The context window should hold only what the current decision needs. This is also what lets you look inside a long-running agent while it works.',
         },
         { kind: 'heading', text: 'Orchestration patterns' },
+        {
+          kind: 'text',
+          body: 'Once one agent works, the next temptation is to add more. Most of the time the answer is not more agents but a better shape: send each request to the right handler, or break the job into fixed steps. The list goes from simplest to most complex, and each step down costs more to debug.',
+        },
         {
           kind: 'list',
           items: [

@@ -110,6 +110,10 @@ print(round(cosine(king, laptop), 3))  # 0.253: unrelated`,
       tags: ['probability', 'statistics', 'bayes'],
       blocks: [
         {
+          kind: 'text',
+          body: 'Machine learning is mostly about making good guesses when you are not sure, and probability is the language for "not sure". You do not need much of it to start, but a handful of ideas come up constantly: the average, how spread out the values are, the shape of a distribution, and how one fact changes the odds of another.',
+        },
+        {
           kind: 'table',
           head: ['Quantity', 'Question it answers', 'Where it shows up'],
           rows: [
@@ -129,6 +133,10 @@ print(round(cosine(king, laptop), 3))  # 0.253: unrelated`,
         {
           kind: 'text',
           body: 'A disease affects 1 in 1,000 people. A test catches 99% of cases but also flags 5% of healthy people. You test positive. The gut answer is \'I am 99% likely to be ill\'. The correct answer is under 2%.',
+        },
+        {
+          kind: 'text',
+          body: 'Why so low? Picture 100,000 people. Only 100 are ill, and the test catches 99 of them. But 5% of the 99,900 healthy people also test positive, which is about 4,995 false alarms. So of roughly 5,094 positive results, only 99 are real. The rare condition is swamped by false alarms from the huge healthy group. That is what "base rates win" means.',
         },
         {
           kind: 'code',
@@ -198,6 +206,10 @@ print(f"{posterior:.1%}")  # 1.9%`,
           kind: 'math',
           expr: 'θ ← θ − η · ∇L(θ)',
           note: 'New parameters = old parameters minus the learning rate times the gradient of the loss. This one line is the engine behind nearly all modern machine learning.',
+        },
+        {
+          kind: 'text',
+          body: 'Read the update rule as: find the direction that makes the loss go up, then step a little the other way. Repeat it millions of times. Every model you will train, from a two-feature regression to a large language model, learns this way. The only differences are how the gradient is computed and how the step is sized.',
         },
         { kind: 'visual', id: 'gradient-descent', caption: 'Change the learning rate and watch the path down to the lowest point.' },
         {

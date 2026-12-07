@@ -640,6 +640,10 @@ htop                     # CPU and RAM`,
           body: 'An HTTP request is a method, a URL, headers and an optional body. A response is a status code, headers and a body. Model APIs are exactly that, with JSON going both ways.',
         },
         {
+          kind: 'text',
+          body: 'In everyday terms: the **method** says what you want to do (GET to read, POST to send something to be processed), the **URL** says where, the **headers** carry details such as your API key and the format you are sending, and the **body** holds the data itself. The response comes back with a three-digit status code saying how it went. Most of the work in a real client is deciding what to do when that code is not 200.',
+        },
+        {
           kind: 'table',
           head: ['Status', 'Meaning', 'What to do'],
           rows: [
@@ -673,6 +677,10 @@ def post_json(url: str, payload: dict, attempts: int = 4) -> dict:
         response.raise_for_status()
 
     raise RuntimeError(f"{url} failed after {attempts} attempts")`,
+        },
+        {
+          kind: 'text',
+          body: 'Notice what the code does not retry. A 400 or 401 means the request itself is wrong, so sending it again gives the same error every time. Only "too busy" (429) and "server failed" (5xx) are worth retrying, and the doubling wait gives a struggling service time to recover instead of piling more load on it.',
         },
         {
           kind: 'note',

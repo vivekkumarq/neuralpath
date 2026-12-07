@@ -86,9 +86,9 @@ export class MdpLoopVisual {
     'It chooses an action from its policy.',
     'The environment moves to a new state and returns a reward: here, nothing.',
     'Another action. Still no reward; nothing says whether this was a good move.',
-    'A penalty arrives. Which earlier action caused it is not stated: that is the credit assignment problem.',
+    'A penalty arrives, but nothing says which earlier move caused it. Working that out is called the credit assignment problem.',
     'More acting. The agent is accumulating experience, not instructions.',
-    'A large reward lands at the end. Learning means spreading its credit back over the actions that led here.',
+    'A big reward arrives at the end. Learning means sharing the credit out among the moves that led here.',
   ];
 
   protected readonly collected = computed(() => Math.min(this.step() + 1, this.rewards.length));
@@ -154,7 +154,7 @@ export class DecompositionVisual {
     'The series as recorded. Rising, but not smoothly. Something repeats inside it.',
     'The trend: the long-run direction once the repetition is averaged out.',
     'The seasonality: a cycle of fixed period, here repeating every twelve points.',
-    'The residual: what is left. If a pattern is still visible here, the model has missed something.',
+    'This is what is left over after the trend and the seasons are removed. If you can still see a pattern here, the model has missed something.',
   ];
 
   private readonly trendValues = Array.from({ length: N }, (_, i) => 8 + i * 0.42);
@@ -266,8 +266,8 @@ export class WalkForwardVisual {
   protected readonly step = signal(0);
 
   protected readonly captions = [
-    'Random k-fold: the validation block lands anywhere, so four of five folds train on data recorded after the data they are scored on.',
-    'Walk-forward: train on a prefix, validate on the window straight after it, then roll forward. No fold ever sees its own future.',
+    'Random k-fold puts the validation block anywhere, so in four of the five folds the model trains on data from after the period it is tested on. That is like being given tomorrow\'s newspaper.',
+    'Walk-forward trains on the past, tests on the period straight after it, then moves forward and repeats. The model never sees the future it is being tested on.',
   ];
 
   protected readonly mode = computed<'kfold' | 'walk'>(() => (this.step() === 0 ? 'kfold' : 'walk'));
