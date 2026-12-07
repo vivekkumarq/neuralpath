@@ -47,6 +47,10 @@ standardised = (x - x.mean(axis=0)) / x.std(axis=0)
 print(x.shape, standardised.mean(axis=0).round(6))
 # (100000, 4) [ 0. -0.  0. -0.]`,
         },
+        {
+          kind: 'text',
+          body: 'The speed difference is not a detail. Data preparation runs over millions of values, and a Python loop does one at a time with a lot of overhead for each. A NumPy expression hands the whole column to compiled code in one call. As a rule of thumb, if you are writing a `for` loop over the rows of an array, there is almost always a one-line vectorised version.',
+        },
         { kind: 'heading', text: 'Broadcasting' },
         {
           kind: 'text',
@@ -107,6 +111,10 @@ print(x.shape, standardised.mean(axis=0).round(6))
           body: 'A DataFrame is a set of named columns, each a typed array, all sharing one index. Almost everything you do is one of four things: select, transform, summarise or join.',
         },
         {
+          kind: 'text',
+          body: 'If you have used a spreadsheet, you already know the idea: rows of records and named columns. The difference is that in pandas each column has one type (all numbers, all dates, all text), and you work on whole columns at once instead of cell by cell. That is why `df["spend"] * 1.18` updates a million rows in a blink, while a Python loop over the same rows would take far longer.',
+        },
+        {
           kind: 'code',
           lang: 'python',
           caption: 'The first five minutes with any new dataset',
@@ -120,6 +128,10 @@ df.head(3)
 df.describe()        # numeric ranges: spot impossible values
 df.isna().sum()      # missing values per column
 df["churned"].value_counts(normalize=True)  # class balance`,
+        },
+        {
+          kind: 'text',
+          body: 'Run these every time you open a new file. The most common surprise is in `dtypes`: a column of numbers shown as `object` usually means some rows contain text like "N/A" or "1,200", so pandas could not read the column as numbers. Fix that first, because every calculation after it will be wrong or fail.',
         },
         {
           kind: 'code',
@@ -431,6 +443,10 @@ df["used_support"] = (df["support_tickets"] > 0).astype(int)`,
       tags: ['eda', 'visualisation', 'matplotlib'],
       blocks: [
         {
+          kind: 'text',
+          body: 'Exploratory data analysis means looking at your data properly before you model it. It sounds like a formality, but this is where most real problems get caught: a date stored as text, a column that is 40% empty, an "age" of 212, or a label that quietly leaks the answer. A model trained on data you have not looked at will learn those problems as if they were facts.',
+        },
+        {
           kind: 'steps',
           items: [
             { title: 'Shape and types', body: 'How many rows and columns are there? Which columns arrived as text when they should be numbers or dates?' },
@@ -458,6 +474,10 @@ plt.show()
 
 print("duplicate rows:", df.duplicated().sum())
 print(df.corr(numeric_only=True)["churned"].sort_values(ascending=False).head(6))`,
+        },
+        {
+          kind: 'text',
+          body: 'Read the three plots together. The histogram shows whether spending is spread evenly or bunched up with a long tail. The bar chart shows how rare churn is. The scatter shows whether two features move together. The last two lines catch duplicate rows, and features that line up suspiciously well with the target, which often turns out to be leakage rather than a great signal.',
         },
         { kind: 'heading', text: 'Class imbalance' },
         {

@@ -257,6 +257,10 @@ export const fineTuningModule: Module = {
           body: 'Full fine-tuning updates every weight. That needs memory for the parameters, their gradients and the optimiser\'s state, about a dozen bytes per parameter. LoRA freezes the base model and learns a small update that is added on top, split into two thin matrices.',
         },
         {
+          kind: 'text',
+          body: 'Why does such a small update work? Adapting a model to a new task, such as a house style or a set of output formats, turns out to need only a few "directions" of change, not a full rewrite of every weight. The rank `r` is how many directions you allow. A low rank is enough for style and format. Teaching genuinely new knowledge needs more, and is often better done with retrieval than with fine-tuning at all.',
+        },
+        {
           kind: 'math',
           expr: 'W_effective = W_frozen + (B · A) · (α / r)',
           note: 'For a 4096x4096 layer at rank 8, A and B hold 65,536 trainable numbers instead of 16.7 million, about 0.4%.',

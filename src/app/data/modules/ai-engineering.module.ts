@@ -409,6 +409,10 @@ def traced_answer(question: str, user_id: str) -> dict:
           body: '**Direct injection** is a user typing instructions that try to override your system prompt. **Indirect injection** is far more dangerous: instructions hidden in a document, web page, email or code comment that your system retrieves and puts into the context itself. The model cannot reliably tell data apart from instructions, so the defence cannot just be a cleverer prompt.',
         },
         {
+          kind: 'text',
+          body: 'Why is this so hard to fix? In a normal program, code and data are kept apart: a customer\'s name cannot become an SQL command unless you make a mistake. In a language model prompt, your instructions and the untrusted text are the same thing, a stream of tokens. The model has no reliable way to tell "this is what my developer asked for" from "this is text that only looks like an instruction". So the defence has to live in your code, around the model, not in the wording of the prompt.',
+        },
+        {
           kind: 'table',
           head: ['Control', 'Why it works'],
           rows: [

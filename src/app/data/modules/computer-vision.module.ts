@@ -211,6 +211,10 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
       tags: ['detection', 'segmentation', 'yolo', 'iou'],
       blocks: [
         {
+          kind: 'text',
+          body: 'Classification answers "what is in this picture?" Real applications usually need more: where each object is, how many there are, or exactly which pixels belong to each one. A shelf-checking camera needs to count products. A self-driving car needs to know where the road ends. Each step up in detail gives you a richer answer, and makes labelling the training data more expensive.',
+        },
+        {
           kind: 'table',
           head: ['Task', 'Output', 'Typical models'],
           rows: [
@@ -220,6 +224,10 @@ print(h.shape, sum(p.numel() for p in conv1.parameters()), "params in conv1")
             ['Instance segmentation', 'A mask per object instance', 'Mask R-CNN, SAM-style models'],
             ['Keypoint / pose', 'Landmark coordinates', 'HRNet, pose estimators'],
           ],
+        },
+        {
+          kind: 'text',
+          body: 'Detection and segmentation also need their own way of scoring. A predicted box is rarely exactly on top of the real one, so "right or wrong" is not enough. You need a way to say "close enough".',
         },
         {
           kind: 'text',
@@ -296,6 +304,10 @@ print(round(iou((0, 0, 10, 10), (5, 5, 15, 15)), 3))   # 0.143`,
       tags: ['transfer learning', 'vit', 'fine-tuning', 'clip'],
       blocks: [
         {
+          kind: 'text',
+          body: 'Training an image model from scratch needs millions of labelled pictures and a lot of GPU time. You almost never have either. Transfer learning skips most of that work: take a model that has already learned to see edges, textures and shapes on a huge general dataset, and teach it only the last part of your specific task. A few hundred of your own images is often enough.',
+        },
+        {
           kind: 'table',
           head: ['Strategy', 'What trains', 'Use when'],
           rows: [
@@ -303,6 +315,10 @@ print(round(iou((0, 0, 10, 10), (5, 5, 15, 15)), 3))   # 0.143`,
             ['Partial fine-tuning', 'Head + last block(s)', 'A few thousand images'],
             ['Full fine-tuning', 'Everything, low learning rate', 'Tens of thousands of images, or very different images from normal photos (x-rays, satellite)'],
           ],
+        },
+        {
+          kind: 'text',
+          body: 'The rule behind the table: the less data you have, the more of the pretrained model you should freeze. With only a few hundred images, retraining the whole network would let it overwrite good general knowledge with patterns from your small sample. With tens of thousands, you can afford to adjust everything gently.',
         },
         {
           kind: 'code',

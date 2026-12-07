@@ -34,6 +34,10 @@ export const llmEngineeringModule: Module = {
           kind: 'text',
           body: 'A token is a piece of a word. For ordinary English it is about **0.75 words per token**, or roughly four characters. Code, JSON, non-Latin scripts and unusual names use a lot more tokens per character, which is why a request that looks small can be expensive.',
         },
+        {
+          kind: 'text',
+          body: 'Tokens matter for three practical reasons. You pay per token, both in and out. Everything you send must fit in the context window. And the more tokens the model reads, the longer it takes before the first word of the reply appears.',
+        },
         { kind: 'visual', id: 'tokenizer', caption: 'Tokenise some text and see how many tokens it uses.' },
         {
           kind: 'table',
@@ -121,6 +125,10 @@ def build_messages(system: str, history: list[dict], chunks: list[str]) -> list[
           kind: 'text',
           body: 'At every step the model gives a probability to every token in its vocabulary. Sampling settings reshape those probabilities before one token is picked.',
         },
+        {
+          kind: 'text',
+          body: 'Here is an example. After "The capital of France is", the model might give " Paris" 92%, " a" 3%, " located" 2%, and thousands of other tokens tiny shares of the rest. Always picking the top token gives safe, repetitive text. Sampling now and then from the lower ones gives variety, along with the risk of a strange word choice. The settings below decide how far down that list the model is allowed to go.',
+        },
         { kind: 'visual', id: 'sampling', caption: 'Move temperature and top-p and watch the probabilities change.' },
         {
           kind: 'table',
@@ -201,6 +209,10 @@ def build_messages(system: str, history: list[dict], chunks: list[str]) -> list[
           body: 'An embedding model turns a piece of text into a fixed-length list of numbers (usually 384 to 3,072 of them), placed so that texts with similar meaning end up close together. Unlike Word2Vec, the vector depends on the whole input, so \'bank\' in two different sentences lands in two different places.',
         },
         { kind: 'visual', id: 'embeddings', caption: 'Search this flattened view of the space and see the nearest neighbours.' },
+        {
+          kind: 'text',
+          body: 'Here is why this is useful. "How do I reset my password?" and "I forgot my login" share almost no words, so keyword search would not match them. Their embeddings, though, sit close together, so a search by meaning finds one from the other. Closeness is usually measured with cosine similarity: 1 means the same direction, around 0 means unrelated.',
+        },
         {
           kind: 'code',
           lang: 'python',
@@ -286,6 +298,10 @@ for rank in np.argsort(scores)[::-1]:
       tags: ['prompts', 'templates', 'caching', 'versioning'],
       blocks: [
         {
+          kind: 'text',
+          body: 'At first a prompt is a string inside your code. That is fine until three people are editing it, a small wording change breaks a feature nobody tested, and nobody can say which version was live when a customer complained. Prompt infrastructure means treating prompts like any other important code: give each one a name and a version, review changes, test them, and record which version produced each answer.',
+        },
+        {
           kind: 'code',
           lang: 'python',
           caption: 'A registry, so a prompt change shows up as a diff you can review',
@@ -318,6 +334,10 @@ REGISTRY = {
 
 spec = REGISTRY["support.answer"]
 # Log name + version with every call, so a bad output traces to an exact prompt.`,
+        },
+        {
+          kind: 'text',
+          body: 'With this in place, every logged response can record `prompt.name` and `prompt.version`. When quality drops, you can see straight away whether a prompt change shipped at that moment, and switch back to the previous version without a code deploy.',
         },
         { kind: 'heading', text: 'Prefix caching' },
         {
@@ -378,6 +398,10 @@ spec = REGISTRY["support.answer"]
       ],
       tags: ['hugging face', 'transformers', 'ollama', 'open models'],
       blocks: [
+        {
+          kind: 'text',
+          body: 'Hugging Face is where most open models live. It hosts hundreds of thousands of models and datasets, and its `transformers` library gives you one consistent way to download and run them. If a paper releases a model, it is usually there within days, with the same few lines of code to load it as any other.',
+        },
         {
           kind: 'text',
           body: 'The library works at three levels, and picking the right one saves a lot of code. **`pipeline`** is one line for a standard task. **`AutoTokenizer` + `AutoModel`** gives you the raw tensors when you need control. A **served endpoint** (vLLM, TGI, Ollama) is what you use when the model has to answer many requests instead of running inside one script.',

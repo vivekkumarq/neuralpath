@@ -33,6 +33,10 @@ export const deepLearningModule: Module = {
           kind: 'text',
           body: 'A neuron takes its inputs, multiplies each by a weight, adds them up with a bias, and passes the result through a non-linear function. A layer is many neurons that share the same inputs. A network is layers joined together, each one feeding the next.',
         },
+        {
+          kind: 'text',
+          body: 'A single neuron is not clever on its own. It is basically a weighted vote followed by a squash. The power comes from stacking them. The first layer picks up simple combinations of the inputs, the next layer combines those, and so on. With enough layers and enough data, the network can learn patterns that nobody could write down as rules.',
+        },
         { kind: 'visual', id: 'perceptron', caption: 'One neuron: inputs, weights, bias and activation.' },
         {
           kind: 'math',
@@ -46,6 +50,10 @@ export const deepLearningModule: Module = {
           body: 'Join two linear layers and you just get another linear function, so stacking layers without activations adds parameters but no extra power. The activation is what lets a network draw curved boundaries between classes.',
         },
         { kind: 'visual', id: 'neural-net', caption: 'A small network. Hover over a layer to see its shape and parameter count.' },
+        {
+          kind: 'text',
+          body: 'Count the parameters and you see where the size of a network comes from: every connection between two layers is one weight. That is also why training needs so much data. Each weight is a number the network has to learn, and with too few examples there are many ways to fit them that work on the training set but not in real use.',
+        },
         {
           kind: 'code',
           lang: 'python',
@@ -107,6 +115,10 @@ print(hidden.shape, probs.round(3).ravel()[:4])`,
       ],
       tags: ['activations', 'relu', 'gelu', 'softmax'],
       blocks: [
+        {
+          kind: 'text',
+          body: 'Without activation functions, a neural network could only ever draw straight lines, however many layers it had. The activation is the small bend applied after each layer that lets the network model curves, thresholds and interactions. Which bend you choose affects how well gradients flow back through the network, and so whether deep layers learn at all.',
+        },
         { kind: 'visual', id: 'activations', caption: 'Pick a function to see its curve and its derivative.' },
         {
           kind: 'table',
@@ -318,6 +330,10 @@ print(round(float(loss), 4), dW.ravel().round(4))   # 0.4741 [-0.3814 -0.7629]`,
       tags: ['optimisers', 'adam', 'learning rate', 'batch size'],
       blocks: [
         {
+          kind: 'text',
+          body: 'Gradient descent tells you which direction to step in. An optimiser decides how big each step is and how it changes over time. Plain gradient descent uses one fixed step size for every weight, which is slow and fragile on deep networks. Modern optimisers keep a running memory of past gradients and use it to take smoother, better-sized steps.',
+        },
+        {
           kind: 'table',
           head: ['Optimiser', 'Idea', 'In practice'],
           rows: [
@@ -331,6 +347,10 @@ print(round(float(loss), 4), dW.ravel().round(4))   # 0.4741 [-0.3814 -0.7629]`,
         {
           kind: 'text',
           body: 'Sensible starting points: **3e-4** for Adam on a network trained from scratch, **1e-5 to 5e-5** when fine-tuning a pretrained transformer, and **0.1** for SGD with momentum on a CNN. Then change it by factors of 3, not by 10%.',
+        },
+        {
+          kind: 'text',
+          body: 'If you only remember one row, make it Adam (or AdamW). It works well across most problems with little tuning, which is why it is the default almost everywhere. SGD with momentum takes more effort to tune, but on some vision tasks it still ends up with models that do slightly better on new data.',
         },
         { kind: 'heading', text: 'Schedules' },
         {
@@ -410,9 +430,17 @@ for epoch in range(epochs):
       tags: ['dropout', 'batch norm', 'layer norm', 'regularisation'],
       blocks: [
         {
+          kind: 'text',
+          body: 'Deep networks have so many weights that they can memorise almost any training set. Regularisation is the name for the tricks that stop them doing that and push them to learn patterns that carry over to new data. You know you need it when training loss keeps falling while validation loss stops falling and starts to rise.',
+        },
+        {
           kind: 'visual',
           id: 'training-curve',
           caption: 'Watch validation loss turn back up while training loss keeps falling.',
+        },
+        {
+          kind: 'text',
+          body: 'Read the curve as a story. At first both lines fall together, because the network is learning real patterns. Then they part: training loss keeps dropping while validation loss turns back up. From that point on, the network is learning details that only exist in the training set. The best moment to stop is where the validation curve is lowest.',
         },
         {
           kind: 'text',

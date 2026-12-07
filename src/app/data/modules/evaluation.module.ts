@@ -52,6 +52,10 @@ export const evaluationModule: Module = {
           ],
         },
         {
+          kind: 'text',
+          body: 'Here is a quick way to keep precision and recall apart. Precision is about the alarms you raised: how many were real? Recall is about the real cases out there: how many did you catch? A spam filter needs high precision, because losing a genuine email is costly. A cancer screening needs high recall, because missing a case is far worse than a false alarm.',
+        },
+        {
           kind: 'visual',
           id: 'threshold',
           caption: 'One dial. Move it and watch precision and recall pull in opposite directions.',
