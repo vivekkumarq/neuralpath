@@ -246,7 +246,7 @@ const KERNELS: Record<string, { label: string; values: number[][]; note: string 
       [-1, 0, 1],
       [-1, 0, 1],
     ],
-    note: 'Positive on the right, negative on the left, responds where brightness changes horizontally.',
+    note: 'Positive weights on the right and negative on the left, so it lights up wherever the image goes from dark to bright, left to right. In other words, it finds vertical edges.',
   },
   sharpen: {
     label: 'Sharpen',

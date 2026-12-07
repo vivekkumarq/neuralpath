@@ -256,10 +256,10 @@ export class ConfusionMatrixVisual {
     if (positives / total < 0.05 && accuracy > 0.9 && recall < 0.6)
       return `Accuracy ${fmt(accuracy)} looks strong, but recall is only ${fmt(recall)}. On rare positives, accuracy measures the base rate rather than the model.`;
     if (precision > 0.9 && recall < 0.5)
-      return 'High precision, low recall: almost every alert is real, and most real cases are missed. Lower the threshold if misses cost more than false alarms.';
+      return 'High precision, low recall: nearly every alert is real, but most real cases slip through. Lower the threshold if a miss costs more than a false alarm.';
     if (recall > 0.9 && precision < 0.5)
-      return 'High recall, low precision: nearly everything is caught, at the cost of a flood of false alarms. Raise the threshold if review capacity is the constraint.';
-    return 'Reasonably balanced. Which side you would rather err on is a business decision, not a modelling one.';
+      return 'High recall, low precision: almost everything is caught, but with a flood of false alarms. Raise the threshold if your team cannot check that many alerts.';
+    return 'Fairly balanced. Which kind of mistake you would rather make is a business decision, not a modelling one.';
   });
 
   protected set(field: 'tp' | 'fp' | 'fn' | 'tn', event: Event): void {
@@ -365,8 +365,9 @@ const POINTS = [
     </svg>
 
     <p class="dim">
-      Each split is a single threshold on one feature, so the regions are always axis-aligned
-      rectangles. A forest averages many such partitions; boosting adds them in sequence.
+      Each split is one cut on one feature, such as "tenure under 12 months", so the regions are
+      always rectangles with straight sides. A forest averages many trees' rectangles. Boosting adds
+      trees one after another, each fixing the last one's mistakes.
     </p>
   `,
   styles: `

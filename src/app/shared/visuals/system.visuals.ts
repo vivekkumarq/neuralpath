@@ -12,54 +12,54 @@ const STAGES: Stage[] = [
     label: 'Documents',
     phase: 'offline',
     what: 'Source material is loaded and parsed, preserving structure: headings, lists, code blocks and tables.',
-    fails: 'A PDF parser that flattens two columns into interleaved lines, or a table turned into unreadable text. Everything downstream inherits this.',
+    fails: 'A PDF reader that mixes two columns into jumbled lines, or turns a table into unreadable text. Every later stage inherits the mess.',
   },
   {
     label: 'Chunking',
     phase: 'offline',
     what: 'Documents are split into retrievable units, typically 400–800 tokens with 10–15% overlap, cut on structure rather than character count.',
-    fails: 'Splits mid-idea, so no single chunk contains a complete answer. The highest-leverage stage to get right.',
+    fails: 'Cuts in the middle of an idea, so no single chunk holds a complete answer. Getting this stage right pays off more than any other.',
   },
   {
     label: 'Embedding',
     phase: 'offline',
-    what: 'Each chunk becomes a vector from one embedding model, with the heading path prepended so it is interpretable alone.',
-    fails: 'Chunks longer than the model’s input limit are silently truncated, or a model change is made without re-indexing.',
+    what: 'Each chunk is turned into a vector by one embedding model, with its heading path added at the start so it makes sense on its own.',
+    fails: 'Chunks longer than the model\'s input limit get cut off without any warning, or the embedding model is changed without re-embedding the old chunks.',
   },
   {
     label: 'Index',
     phase: 'offline',
-    what: 'Vectors are stored with metadata (document id, version, access level) in an ANN index, alongside a lexical index.',
-    fails: 'Filters applied after the search instead of during it, so a filtered query returns nothing despite matches existing.',
+    what: 'Vectors are stored with details about each chunk (document id, version, who may read it) in a vector index, next to an ordinary keyword index.',
+    fails: 'Filters are applied after the search instead of during it, so a filtered search can come back empty even though matching chunks exist.',
   },
   {
     label: 'Retrieval',
     phase: 'online',
-    what: 'The query is embedded and searched against both indexes; 20–50 candidates are fused with reciprocal rank fusion.',
-    fails: 'Dense-only retrieval that cannot find exact identifiers, or a top-k so small the right chunk never makes the shortlist.',
+    what: 'The question is embedded and searched in both indexes. The two result lists are merged into 20 to 50 candidates.',
+    fails: 'Searching by meaning only, which misses exact codes and ids, or keeping so few results that the right chunk never makes the shortlist.',
   },
   {
     label: 'Reranking',
     phase: 'online',
     what: 'A cross-encoder scores each query/chunk pair jointly and the best three to five are kept.',
-    fails: 'Skipping it. The right chunk sits at rank 14 and never reaches the prompt, usually the largest single quality loss.',
+    fails: 'Skipping it. The right chunk sits at position 14 and never reaches the prompt. This is often the biggest single loss in quality.',
   },
   {
     label: 'Context',
     phase: 'online',
-    what: 'Chunks are labelled with citable ids, ordered by relevance, deduplicated and clearly fenced from the instructions.',
-    fails: 'Twenty chunks pasted in, or retrieved text merged with instructions, which is how indirect prompt injection arrives.',
+    what: 'Chunks get ids the model can cite, are sorted best first, have duplicates removed, and are clearly kept apart from the instructions.',
+    fails: 'Twenty chunks pasted in, or retrieved text mixed in with the instructions. That is how hidden instructions in a document get the model to misbehave.',
   },
   {
     label: 'Generation',
     phase: 'online',
-    what: 'The model answers from the supplied context only, cites ids, and is permitted to decline when the answer is absent.',
-    fails: 'No grounding instruction, so the model answers from memory; or no refusal path, so it invents rather than declining.',
+    what: 'The model answers only from the chunks it was given, cites their ids, and is allowed to say it does not know when the answer is not there.',
+    fails: 'Nobody told the model to stick to the chunks, so it answers from memory. Or it was never allowed to say "I don\'t know", so it makes something up.',
   },
   {
     label: 'Answer',
     phase: 'online',
-    what: 'Citations are validated against what was supplied, and the whole request is traced: chunk ids, scores, prompt version, tokens.',
+    what: 'Code checks that every citation points to a chunk that was really supplied, and logs the whole request: chunk ids, scores, prompt version and tokens used.',
     fails: 'No trace, so a bad answer reported three days later cannot be reproduced or explained.',
   },
 ];
@@ -395,7 +395,7 @@ const APPROACHES: Approach[] = [
     cost: 'Moderate, more input tokens per call',
     freshness: 'Re-index and it is current',
     citations: 'Yes, with validated ids',
-    useWhen: 'The gap is knowledge: private documents, changing facts, anything that must be attributable.',
+    useWhen: 'Use this when the model lacks knowledge: private documents, facts that change, or anything where you must show the source.',
   },
   {
     id: 'fine-tuning',
@@ -406,7 +406,7 @@ const APPROACHES: Approach[] = [
     cost: 'Training cost up front, then shorter prompts',
     freshness: 'Stale until you retrain',
     citations: 'No',
-    useWhen: 'The gap is behaviour: a strict output format, a domain voice, or very high volume where prompt length dominates cost.',
+    useWhen: 'Use this when the model needs different behaviour: a strict output format, a particular voice, or such high volume that long prompts become the main cost.',
   },
 ];
 
@@ -511,31 +511,31 @@ interface LoopStep {
 const LOOP: LoopStep[] = [
   {
     label: 'Goal',
-    detail: 'A request enters with the tool definitions and any state the task already has. Step, token, time and spend caps are set here, before anything runs.',
+    detail: 'The task arrives, along with the list of tools the agent may use. Before anything runs, your code sets the limits: how many steps, how many tokens, how much time and money.',
   },
   {
     label: 'Decide',
-    detail: 'The model either answers or emits a structured tool call. This is the only step the model controls, and it is where non-determinism enters the system.',
+    detail: 'The model reads everything so far and either gives an answer or asks for a tool to be run. This is the only step the model controls, and the only one that can turn out differently each time.',
   },
   {
     label: 'Validate',
-    detail: 'Your code checks the arguments against a schema and the requesting user’s authorisation. Tool arguments are untrusted input. The model may have read attacker-controlled text.',
+    detail: 'Your code checks the tool request: are the arguments the right type and range, and is this user allowed to do this? Treat the arguments as untrusted, because the model may have read text written by an attacker.',
   },
   {
     label: 'Execute',
-    detail: 'The function runs in your application, not in the model. Reads can be autonomous; anything irreversible waits for explicit approval.',
+    detail: 'Your code runs the tool, not the model. Looking things up can happen on its own, but anything that cannot be undone, like paying or deleting, waits for a person to approve it.',
   },
   {
     label: 'Observe',
-    detail: 'The result (including the error, with text the model can act on) is appended to the conversation. A bare "failed" invites an identical retry.',
+    detail: 'The result goes back into the conversation, errors included. Make errors specific ("date must be in the future"), because a bare "failed" just makes the model try the same thing again.',
   },
   {
     label: 'Checkpoint',
-    detail: 'Progress and artefacts are written to durable storage, so a crash at step 40 does not restart from step 1 and the run stays auditable.',
+    detail: 'Progress is saved to a database or file, so a crash at step 40 does not mean starting again from step 1, and you can look back later at what happened.',
   },
   {
     label: 'Limit check',
-    detail: 'If a cap is hit, stop and say so plainly. An agent that cannot terminate is not a feature. Otherwise, loop back to Decide.',
+    detail: 'If any limit is reached, stop and say so plainly. An agent that never stops is a bug. Otherwise, go round again to Decide.',
   },
 ];
 
@@ -543,24 +543,46 @@ const LOOP: LoopStep[] = [
   selector: 'app-viz-agent-loop',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <svg viewBox="0 0 300 300" role="img" aria-label="The agent loop">
-      <circle cx="150" cy="150" r="104" fill="none" stroke="var(--border)" stroke-dasharray="4 5" />
+    <svg viewBox="0 0 340 340" role="img" aria-label="The agent loop">
+      <defs>
+        <marker id="al-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--border-strong)" />
+        </marker>
+        <marker id="al-arrow-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+      <text x="170" y="166" font-size="13" font-weight="700" fill="var(--ink-2)" text-anchor="middle">Step {{ active() + 1 }} of {{ loop.length }}</text>
+      <text x="170" y="184" font-size="10.5" fill="var(--ink-3)" text-anchor="middle">click any step</text>
+
+      @for (step of loop; track step.label; let i = $index) {
+        <path
+          [attr.d]="edge(i)"
+          fill="none"
+          [attr.stroke]="(i + 1) % loop.length === active() ? 'var(--accent)' : 'var(--border-strong)'"
+          [attr.stroke-width]="(i + 1) % loop.length === active() ? 2.4 : 1.4"
+          [attr.marker-end]="(i + 1) % loop.length === active() ? 'url(#al-arrow-on)' : 'url(#al-arrow)'"
+        />
+      }
 
       @for (step of loop; track step.label; let i = $index) {
         <g (click)="active.set(i)" style="cursor: pointer">
           <circle
             [attr.cx]="cx(i)"
             [attr.cy]="cy(i)"
-            [attr.r]="active() === i ? 25 : 21"
+            [attr.r]="active() === i ? 36 : 33"
             [attr.fill]="active() === i ? 'var(--accent)' : 'var(--surface-2)'"
             [attr.stroke]="active() === i ? 'var(--accent)' : 'var(--border-strong)'"
-            stroke-width="1.4"
+            stroke-width="1.6"
           />
+          <text [attr.x]="cx(i)" [attr.y]="cy(i) - 6" font-size="10" text-anchor="middle"
+            [attr.fill]="active() === i ? 'var(--accent-ink)' : 'var(--ink-3)'">{{ i + 1 }}</text>
           <text
             [attr.x]="cx(i)"
-            [attr.y]="cy(i) + 3"
-            font-size="8"
-            [attr.fill]="active() === i ? 'var(--accent-ink)' : 'var(--ink-2)'"
+            [attr.y]="cy(i) + 9"
+            font-size="11.5"
+            font-weight="600"
+            [attr.fill]="active() === i ? 'var(--accent-ink)' : 'var(--ink)'"
             text-anchor="middle"
           >
             {{ step.label }}
@@ -588,7 +610,7 @@ const LOOP: LoopStep[] = [
 
     svg {
       width: 100%;
-      max-width: 280px;
+      max-width: 340px;
       height: auto;
       flex: none;
     }
@@ -621,11 +643,20 @@ export class AgentLoopVisual {
   protected readonly current = computed(() => this.loop[this.active()]);
 
   protected cx(index: number): number {
-    return 150 + 104 * Math.cos(this.angle(index));
+    return 170 + 122 * Math.cos(this.angle(index));
   }
 
   protected cy(index: number): number {
-    return 150 + 104 * Math.sin(this.angle(index));
+    return 170 + 122 * Math.sin(this.angle(index));
+  }
+
+  /** Arc along the ring from step i to the next one, trimmed so it starts and ends outside the circles. */
+  protected edge(index: number): string {
+    const trim = 42 / 122;
+    const a1 = this.angle(index) + trim;
+    const a2 = this.angle(index + 1) - trim;
+    const p = (a: number) => `${(170 + 122 * Math.cos(a)).toFixed(1)} ${(170 + 122 * Math.sin(a)).toFixed(1)}`;
+    return `M ${p(a1)} A 122 122 0 0 1 ${p(a2)}`;
   }
 
   protected step(direction: number): void {

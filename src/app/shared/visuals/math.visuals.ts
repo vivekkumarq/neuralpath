@@ -201,7 +201,7 @@ const ACTIVATIONS = [
     label: 'ReLU',
     f: (x: number) => Math.max(0, x),
     d: (x: number) => (x > 0 ? 1 : 0),
-    note: 'Derivative 1 for positive inputs, so gradients pass undamped. Units stuck negative stop learning.',
+    note: 'For positive inputs the slope is exactly 1, so the training signal passes through at full strength. A unit that only ever gets negative inputs has slope 0 and stops learning.',
   },
   {
     id: 'leaky',

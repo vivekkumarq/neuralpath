@@ -103,7 +103,7 @@ export class RnnUnrollVisual {
       (word, i) => `Step ${i + 1}: "${word}" arrives; the state carries everything before it.`,
     ),
     'The loss is measured at the end of the sequence.',
-    'Backpropagation through time: each step multiplies the gradient by roughly the same factor.',
+    'Going backwards through the sequence, each step multiplies the gradient by about the same number. Below 1 it fades away. Above 1 it blows up.',
     'By the first tokens almost nothing is left: long-range dependencies never get learned.',
   ];
 
@@ -297,8 +297,8 @@ export class ChunkingVisual {
 
   protected readonly verdict = computed(() =>
     this.structured()
-      ? 'Splitting on headings keeps every chunk answerable on its own. Prepending the heading path to the text makes it retrievable too.'
-      : 'Chunk 2 ends after the webhook line, so "Overage is billed at the standard rate" is separated from the plan it belongs to. Retrieval can find it and the model still cannot use it.',
+      ? 'Splitting on headings keeps each chunk complete enough to answer a question on its own. Adding the heading path at the start of each chunk also makes it easier to find.'
+      : 'Chunk 2 ends after the webhook line, so "Overage is billed at the standard rate" gets cut off from the plan it belongs to. Search can still find that sentence, but on its own the model cannot tell which plan it is about.',
   );
 
   protected tint(index: number): string {
