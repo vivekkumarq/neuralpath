@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { StepPlayer } from './step-player';
+import { narrowScreen } from './narrow';
 
 /* ---- Autoencoder ---------------------------------------------------------- */
 
@@ -13,6 +14,35 @@ import { StepPlayer } from './step-player';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [StepPlayer],
   template: `
+    @if (narrow()) {
+      <!-- Phone: the layers run top to bottom, so the bottleneck is the narrow waist. -->
+      <svg viewBox="0 0 300 330" role="img" aria-label="An autoencoder compressing an input through a narrow code and reconstructing it">
+        @for (layer of layers; track layer.label; let l = $index) {
+          @if (l > 0) {
+            @for (a of nodeList(layers[l - 1].n); track $index) {
+              @for (b of nodeList(layer.n); track $index) {
+                <line [attr.x1]="phoneX(layers[l - 1].n, a)" [attr.y1]="phoneY(l - 1) + 6"
+                  [attr.x2]="phoneX(layer.n, b)" [attr.y2]="phoneY(l) - 6"
+                  [attr.stroke]="l <= reached() ? 'var(--accent-line)' : 'var(--border)'"
+                  stroke-width="0.6" opacity="0.7" />
+              }
+            }
+          }
+          <text x="4" [attr.y]="phoneY(l) - 1" font-size="11"
+            [attr.fill]="l <= reached() ? 'var(--ink-2)' : 'var(--ink-3)'">{{ layer.label }}</text>
+          <text x="4" [attr.y]="phoneY(l) + 12" font-size="10" fill="var(--ink-3)">{{ layer.n }} numbers</text>
+          @for (node of nodeList(layer.n); track $index; let i = $index) {
+            <circle [attr.cx]="phoneX(layer.n, i)" [attr.cy]="phoneY(l)" r="5.5"
+              [attr.fill]="l <= reached() ? (l === 2 ? 'var(--accent)' : 'var(--accent-soft)') : 'var(--surface-3)'"
+              [attr.stroke]="l <= reached() ? 'var(--accent-line)' : 'var(--border)'" stroke-width="1" />
+          }
+        }
+        <text x="222" [attr.y]="phoneY(2) + 4" font-size="11" font-weight="600" fill="var(--accent)">bottleneck</text>
+        @if (step() >= 4) {
+          <text x="150" y="322" font-size="10.5" fill="var(--warn)" text-anchor="middle">reconstruction error drives training</text>
+        }
+      </svg>
+    } @else {
     <svg viewBox="0 0 420 200" role="img" aria-label="An autoencoder compressing an input through a narrow code and reconstructing it">
       @for (layer of layers; track layer.label; let l = $index) {
         <text [attr.x]="layer.x" y="14" font-size="9.5" text-anchor="middle"
@@ -49,6 +79,7 @@ import { StepPlayer } from './step-player';
         </text>
       }
     </svg>
+    }
 
     <app-step-player
       [steps]="captions.length"
@@ -83,6 +114,17 @@ export class AutoencoderVisual {
   ];
 
   protected readonly reached = computed(() => this.step());
+  protected readonly narrow = narrowScreen();
+
+  /** Phone layout: one row per layer, nodes spread across in proportion to the layer's size. */
+  protected phoneY(layer: number): number {
+    return 22 + layer * 66;
+  }
+
+  protected phoneX(n: number, index: number): number {
+    const gap = 17;
+    return 160 - ((n - 1) * gap) / 2 + index * gap;
+  }
 
   protected nodeList(n: number): number[] {
     return Array.from({ length: n }, (_, i) => i);
@@ -115,6 +157,53 @@ export class AutoencoderVisual {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [StepPlayer],
   template: `
+    @if (narrow()) {
+      <!-- Phone: R and P side by side, Qᵀ underneath, with bigger cells. -->
+      <svg viewBox="0 0 300 352" role="img" aria-label="A sparse ratings matrix factorised into user and item factors">
+        <text x="6" y="15" font-size="12" font-weight="600" fill="var(--ink-2)">ratings R</text>
+        <text x="6" y="31" font-size="10" fill="var(--ink-3)">users × items, mostly empty</text>
+        @for (row of grid; track $index; let r = $index) {
+          @for (cell of row; track $index; let c = $index) {
+            <rect [attr.x]="6 + c * 28" [attr.y]="40 + r * 28" width="25" height="25" rx="4"
+              [attr.fill]="cellFill(r, c)"
+              [attr.stroke]="isTarget(r, c) ? 'var(--accent)' : 'var(--border)'"
+              [attr.stroke-width]="isTarget(r, c) ? 1.8 : 0.8" />
+            @if (cell > 0) {
+              <text [attr.x]="18.5 + c * 28" [attr.y]="57 + r * 28" font-size="11" fill="var(--ink-2)" text-anchor="middle">{{ cell }}</text>
+            }
+            @if (isTarget(r, c) && step() >= 3) {
+              <text [attr.x]="18.5 + c * 28" [attr.y]="57 + r * 28" font-size="10.5" font-weight="700" fill="var(--accent)" text-anchor="middle">{{ predicted }}</text>
+            }
+          }
+        }
+        <text x="182" y="130" font-size="18" fill="var(--ink-3)">≈</text>
+        <text x="206" y="31" font-size="12" font-weight="600" [attr.fill]="step() >= 1 ? 'var(--accent)' : 'var(--ink-3)'">P</text>
+        @if (step() >= 1) {
+          @for (row of users; track $index; let r = $index) {
+            @for (v of row; track $index; let c = $index) {
+              <rect [attr.x]="206 + c * 44" [attr.y]="40 + r * 28" width="40" height="25" rx="4"
+                fill="var(--accent-soft)" stroke="var(--accent-line)" stroke-width="0.8" />
+              <text [attr.x]="226 + c * 44" [attr.y]="57 + r * 28" font-size="10.5" fill="var(--ink-2)" text-anchor="middle">{{ v }}</text>
+            }
+          }
+          <text x="250" y="222" font-size="10" fill="var(--ink-3)" text-anchor="middle">2 factors per user</text>
+        }
+        <text x="6" y="252" font-size="12" font-weight="600" [attr.fill]="step() >= 2 ? 'var(--info)' : 'var(--ink-3)'">× Qᵀ</text>
+        <text x="46" y="252" font-size="10" fill="var(--ink-3)">2 factors per item</text>
+        @if (step() >= 2) {
+          @for (row of items; track $index; let r = $index) {
+            @for (v of row; track $index; let c = $index) {
+              <rect [attr.x]="6 + c * 28" [attr.y]="260 + r * 28" width="25" height="25" rx="4"
+                fill="var(--info-soft)" stroke="var(--border-strong)" stroke-width="0.8" />
+              <text [attr.x]="18.5 + c * 28" [attr.y]="277 + r * 28" font-size="9.5" fill="var(--ink-2)" text-anchor="middle">{{ v }}</text>
+            }
+          }
+        }
+        @if (step() >= 3) {
+          <text x="6" y="342" font-size="10" fill="var(--accent)">empty cell = user row · item column</text>
+        }
+      </svg>
+    } @else {
     <svg viewBox="0 0 420 210" role="img" aria-label="A sparse ratings matrix factorised into user and item factors">
       <text x="14" y="13" font-size="10" font-weight="600" fill="var(--ink-2)">ratings R</text>
       <text x="14" y="27" font-size="8.5" fill="var(--ink-3)">users × items, mostly empty</text>
@@ -175,6 +264,7 @@ export class AutoencoderVisual {
         </text>
       }
     </svg>
+    }
 
     <app-step-player
       [steps]="captions.length"
@@ -192,6 +282,7 @@ export class AutoencoderVisual {
 export class MatrixFactorisationVisual {
   protected readonly step = signal(0);
   protected readonly predicted = '4.1';
+  protected readonly narrow = narrowScreen();
 
   protected readonly captions = [
     'Most of the matrix is empty: a user has touched a tiny fraction of the catalogue.',

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { StepPlayer } from './step-player';
+import { narrowScreen } from './narrow';
 
 /* ---- The reinforcement learning loop -------------------------------------- */
 
@@ -119,6 +120,21 @@ const N = 48;
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [StepPlayer],
   template: `
+    @if (narrow()) {
+      <!-- Phone: each name sits above its own full-width line. -->
+      <svg viewBox="0 0 300 296" role="img" aria-label="A time series split into trend, seasonality and residual">
+        @for (row of rows; track row.label; let r = $index) {
+          <text x="4" [attr.y]="r * 74 + 14" font-size="11" font-weight="600"
+            [attr.fill]="r <= step() ? 'var(--ink-2)' : 'var(--ink-3)'">{{ row.label }}
+            <tspan font-size="10" font-weight="400" fill="var(--ink-3)"> · {{ row.note }}</tspan></text>
+          <line x1="4" [attr.y1]="r * 74 + 64" x2="296" [attr.y2]="r * 74 + 64"
+            stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3" />
+          @if (r <= step()) {
+            <polyline [attr.points]="row.phone" fill="none" stroke-width="1.6" [attr.stroke]="row.colour" />
+          }
+        }
+      </svg>
+    } @else {
     <svg viewBox="0 0 420 232" role="img" aria-label="A time series split into trend, seasonality and residual">
       @for (row of rows; track row.label; let r = $index) {
         <text x="4" [attr.y]="r * 54 + 22" font-size="10" font-weight="600"
@@ -134,6 +150,7 @@ const N = 48;
         }
       }
     </svg>
+    }
 
     <app-step-player
       [steps]="captions.length"
@@ -172,14 +189,20 @@ export class DecompositionVisual {
     { label: 'Trend', note: 'long-run drift', colour: 'var(--accent)', points: '' },
     { label: 'Seasonal', note: 'repeating cycle', colour: 'var(--info)', points: '' },
     { label: 'Residual', note: 'what is left', colour: 'var(--warn)', points: '' },
-  ].map((row, r) => ({ ...row, points: this.series(r) }));
+  ].map((row, r) => ({
+    ...row,
+    points: this.series(r, { x0: 92, width: 320, baseline: r * 54 + 46, height: 32 }),
+    phone: this.series(r, { x0: 4, width: 292, baseline: r * 74 + 64, height: 38 }),
+  }));
+
+  protected readonly narrow = narrowScreen();
 
   /**
    * Each component is scaled to its own band. Sharing one scale would leave the
    * residual as a flat line against the trend, which hides the thing the row
    * exists to show.
    */
-  private series(rowIndex: number): string {
+  private series(rowIndex: number, box: { x0: number; width: number; baseline: number; height: number }): string {
     const values = Array.from({ length: N }, (_, i) => {
       if (rowIndex === 0) {
         return this.trendValues[i] + this.seasonalValues[i] + this.residualValues[i];
@@ -191,12 +214,11 @@ export class DecompositionVisual {
 
     const low = Math.min(...values);
     const span = Math.max(...values) - low || 1;
-    const baseline = rowIndex * 54 + 46;
 
     return values
       .map((value, i) => {
-        const x = 92 + (i / (N - 1)) * 320;
-        const y = baseline - ((value - low) / span) * 32;
+        const x = box.x0 + (i / (N - 1)) * box.width;
+        const y = box.baseline - ((value - low) / span) * box.height;
         return `${x.toFixed(1)},${y.toFixed(1)}`;
       })
       .join(' ');

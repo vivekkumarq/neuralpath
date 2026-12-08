@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { StepPlayer } from './step-player';
+import { narrowScreen } from './narrow';
 
 /* ---- The RLHF pipeline ----------------------------------------------------- */
 
@@ -9,6 +10,28 @@ import { StepPlayer } from './step-player';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [StepPlayer],
   template: `
+    @if (narrow()) {
+      <!-- Phone: the three stages stacked, with the penalty loop down the right-hand side. -->
+      <svg viewBox="0 0 300 290" role="img" aria-label="The three stages of reinforcement learning from human feedback">
+        <text x="4" y="14" font-size="11" font-weight="600" fill="var(--ink-2)">preferences are easy to compare, hard to write</text>
+        @for (stage of stages; track stage.label; let i = $index) {
+          <rect x="4" [attr.y]="28 + i * 70" width="250" height="52" rx="10"
+            [attr.fill]="i <= step() ? 'var(--accent-soft)' : 'var(--surface-2)'"
+            [attr.stroke]="i === step() ? 'var(--accent)' : 'var(--border-strong)'" stroke-width="1.5" />
+          <text x="16" [attr.y]="48 + i * 70" font-size="12" font-weight="600" fill="var(--ink)">{{ stage.label }}</text>
+          <text x="16" [attr.y]="66 + i * 70" font-size="10.5" fill="var(--ink-3)">{{ stage.input }} · {{ stage.output }}</text>
+          @if (i < 2) {
+            <path [attr.d]="'M129 ' + (80 + i * 70) + ' V' + (98 + i * 70)" stroke-width="1.6" fill="none"
+              [attr.stroke]="i < step() ? 'var(--accent)' : 'var(--border)'" />
+          }
+        }
+        @if (step() >= 2) {
+          <path d="M254 194 H284 V54 H254" fill="none" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="4 3" />
+          <text x="4" y="256" font-size="11" fill="var(--warn)">KL penalty: stay close to the supervised model</text>
+          <text x="4" y="276" font-size="10" fill="var(--ink-3)">without it, the model learns to game the scorer</text>
+        }
+      </svg>
+    } @else {
     <svg viewBox="0 0 420 200" role="img" aria-label="The three stages of reinforcement learning from human feedback">
       @for (stage of stages; track stage.label; let i = $index) {
         <rect [attr.x]="22 + i * 130" y="40" width="112" height="58" rx="10"
@@ -45,6 +68,7 @@ import { StepPlayer } from './step-player';
         </text>
       }
     </svg>
+    }
 
     <app-step-player
       [steps]="captions.length"
@@ -61,6 +85,7 @@ import { StepPlayer } from './step-player';
 })
 export class RlhfPipelineVisual {
   protected readonly step = signal(0);
+  protected readonly narrow = narrowScreen();
 
   protected readonly stages = [
     { label: 'Supervised', input: 'from examples', output: 'learns to answer' },
@@ -193,6 +218,26 @@ export class SigmoidVisual {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [StepPlayer],
   template: `
+    @if (narrow()) {
+      <!-- Phone: the ten errors on top, the two scores as full-width bars underneath. -->
+      <svg viewBox="0 0 300 268" role="img" aria-label="RMSE rising faster than MAE as one error grows">
+        @for (e of errors(); track $index; let i = $index) {
+          <rect [attr.x]="14 + i * 28" [attr.y]="130 - e * 5" width="19" [attr.height]="e * 5" rx="2"
+            [attr.fill]="i === 9 ? 'var(--danger)' : 'var(--ink-3)'" [attr.opacity]="i === 9 ? 0.9 : 0.5" />
+        }
+        <line x1="8" y1="130" x2="292" y2="130" stroke="var(--border-strong)" />
+        <text x="8" y="148" font-size="10.5" fill="var(--ink-3)">ten predictions, one drifting</text>
+        <text x="8" y="182" font-size="11" fill="var(--ink-3)">MAE</text>
+        <rect x="52" y="171" width="190" height="14" rx="3" fill="var(--surface-3)" />
+        <rect x="52" y="171" [attr.width]="maeBar() * 190 / 110" height="14" rx="3" fill="var(--info)" />
+        <text x="292" y="183" font-size="11.5" font-weight="700" fill="var(--info)" text-anchor="end" font-family="var(--font-mono)">{{ mae().toFixed(1) }}</text>
+        <text x="8" y="214" font-size="11" fill="var(--ink-3)">RMSE</text>
+        <rect x="52" y="203" width="190" height="14" rx="3" fill="var(--surface-3)" />
+        <rect x="52" y="203" [attr.width]="rmseBar() * 190 / 110" height="14" rx="3" fill="var(--danger)" />
+        <text x="292" y="215" font-size="11.5" font-weight="700" fill="var(--danger)" text-anchor="end" font-family="var(--font-mono)">{{ rmse().toFixed(1) }}</text>
+        <text x="8" y="252" font-size="10.5" fill="var(--ink-3)">squaring makes one big miss dominate</text>
+      </svg>
+    } @else {
     <svg viewBox="0 0 420 200" role="img" aria-label="RMSE rising faster than MAE as one error grows">
       <line x1="40" y1="150" x2="250" y2="150" stroke="var(--border-strong)" />
       <text x="40" y="166" font-size="7" fill="var(--ink-3)">ten predictions, one drifting</text>
@@ -218,6 +263,7 @@ export class SigmoidVisual {
       <text x="286" y="164" font-size="10" fill="var(--ink-3)">squaring makes one</text>
       <text x="286" y="179" font-size="10" fill="var(--ink-3)">big miss dominate</text>
     </svg>
+    }
 
     <app-step-player
       [steps]="captions.length"
@@ -234,6 +280,7 @@ export class SigmoidVisual {
 })
 export class MetricSensitivityVisual {
   protected readonly step = signal(0);
+  protected readonly narrow = narrowScreen();
 
   protected readonly captions = [
     'Ten predictions, all off by a little. MAE and RMSE agree.',
