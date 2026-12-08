@@ -89,8 +89,8 @@ const PATH = [NODES[2], NODES[7], NODES[14], NODES[19]];
           />
         }
 
-        <text x="40" y="208" font-size="7" fill="var(--ink-3)" text-anchor="middle">input</text>
-        <text x="298" y="208" font-size="7" fill="var(--ink-3)" text-anchor="end">output</text>
+        <text x="40" y="208" font-size="9" fill="var(--ink-3)" text-anchor="middle">input</text>
+        <text x="298" y="208" font-size="9" fill="var(--ink-3)" text-anchor="end">output</text>
       </svg>
 
       <dl class="readout">
@@ -179,7 +179,7 @@ const PATH = [NODES[2], NODES[7], NODES[14], NODES[19]];
 
     dt {
       font-family: var(--font-mono);
-      font-size: 0.6rem;
+      font-size: 0.7rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-3);

@@ -14,12 +14,12 @@ import { StepPlayer } from './step-player';
         <rect [attr.x]="22 + i * 130" y="40" width="112" height="58" rx="10"
           [attr.fill]="i <= step() ? 'var(--accent-soft)' : 'var(--surface-2)'"
           [attr.stroke]="i === step() ? 'var(--accent)' : 'var(--border-strong)'" stroke-width="1.5" />
-        <text [attr.x]="78 + i * 130" y="62" font-size="9" font-weight="600"
+        <text [attr.x]="78 + i * 130" y="60" font-size="10" font-weight="600"
           fill="var(--ink)" text-anchor="middle">{{ stage.label }}</text>
-        <text [attr.x]="78 + i * 130" y="76" font-size="6.5" fill="var(--ink-3)" text-anchor="middle">
+        <text [attr.x]="78 + i * 130" y="76" font-size="8.5" fill="var(--ink-3)" text-anchor="middle">
           {{ stage.input }}
         </text>
-        <text [attr.x]="78 + i * 130" y="88" font-size="6.5" fill="var(--ink-3)" text-anchor="middle">
+        <text [attr.x]="78 + i * 130" y="89" font-size="8.5" fill="var(--ink-3)" text-anchor="middle">
           {{ stage.output }}
         </text>
 
@@ -63,9 +63,9 @@ export class RlhfPipelineVisual {
   protected readonly step = signal(0);
 
   protected readonly stages = [
-    { label: 'Supervised', input: 'demonstrations', output: 'answers, not continuations' },
-    { label: 'Reward model', input: 'ranked pairs', output: 'a score for any answer' },
-    { label: 'Policy tuning', input: 'the reward model', output: 'a model that scores well' },
+    { label: 'Supervised', input: 'from examples', output: 'learns to answer' },
+    { label: 'Reward model', input: 'from ranked pairs', output: 'scores any answer' },
+    { label: 'Policy tuning', input: 'uses the scorer', output: 'aims for high scores' },
   ];
 
   protected readonly captions = [
@@ -215,8 +215,8 @@ export class SigmoidVisual {
       <text x="396" y="140" font-size="9" font-weight="700" fill="var(--danger)" text-anchor="end"
         font-family="var(--font-mono)">{{ rmse().toFixed(1) }}</text>
 
-      <text x="286" y="166" font-size="7" fill="var(--ink-3)">squaring makes one</text>
-      <text x="286" y="176" font-size="7" fill="var(--ink-3)">big miss dominate</text>
+      <text x="286" y="164" font-size="10" fill="var(--ink-3)">squaring makes one</text>
+      <text x="286" y="179" font-size="10" fill="var(--ink-3)">big miss dominate</text>
     </svg>
 
     <app-step-player

@@ -261,6 +261,10 @@ export const fineTuningModule: Module = {
           body: 'Why does such a small update work? Adapting a model to a new task, such as a house style or a set of output formats, turns out to need only a few "directions" of change, not a full rewrite of every weight. The rank `r` is how many directions you allow. A low rank is enough for style and format. Teaching genuinely new knowledge needs more, and is often better done with retrieval than with fine-tuning at all.',
         },
         {
+          kind: 'text',
+          body: 'Some rough numbers show why this matters. Fully fine-tuning a 7-billion-parameter model at about 12 bytes per parameter needs over 80 GB of GPU memory, which means several data-centre GPUs. With LoRA at rank 16, a 4096 × 4096 attention matrix gets an update made of two thin matrices holding about 131,000 numbers instead of 16.7 million, so you train well under 1% of the weights. QLoRA goes one step further and stores the frozen base model in 4-bit, roughly 4 GB for 7 billion parameters, so the whole job fits on a single 24 GB card. The adapter you save at the end is often only tens of megabytes, and you can keep several for one base model and swap them per customer or per task.',
+        },
+        {
           kind: 'math',
           expr: 'W_effective = W_frozen + (B · A) · (α / r)',
           note: 'For a 4096x4096 layer at rank 8, A and B hold 65,536 trainable numbers instead of 16.7 million, about 0.4%.',

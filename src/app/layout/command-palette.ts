@@ -203,7 +203,7 @@ interface Command {
 
     .kind {
       font-family: var(--font-mono);
-      font-size: 0.6rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--accent);

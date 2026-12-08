@@ -15,9 +15,9 @@ import { StepPlayer } from './step-player';
   template: `
     <svg viewBox="0 0 420 200" role="img" aria-label="An autoencoder compressing an input through a narrow code and reconstructing it">
       @for (layer of layers; track layer.label; let l = $index) {
-        <text [attr.x]="layer.x" y="18" font-size="7.5" text-anchor="middle"
+        <text [attr.x]="layer.x" y="14" font-size="9.5" text-anchor="middle"
           [attr.fill]="l <= reached() ? 'var(--ink-2)' : 'var(--ink-3)'">{{ layer.label }}</text>
-        <text [attr.x]="layer.x" y="28" font-size="6.5" text-anchor="middle" fill="var(--ink-3)">
+        <text [attr.x]="layer.x" y="27" font-size="8.5" text-anchor="middle" fill="var(--ink-3)">
           {{ layer.n }}d
         </text>
 
@@ -116,8 +116,8 @@ export class AutoencoderVisual {
   imports: [StepPlayer],
   template: `
     <svg viewBox="0 0 420 210" role="img" aria-label="A sparse ratings matrix factorised into user and item factors">
-      <text x="14" y="14" font-size="8" font-weight="600" fill="var(--ink-2)">ratings R</text>
-      <text x="14" y="24" font-size="6.5" fill="var(--ink-3)">users x items, mostly empty</text>
+      <text x="14" y="13" font-size="10" font-weight="600" fill="var(--ink-2)">ratings R</text>
+      <text x="14" y="27" font-size="8.5" fill="var(--ink-3)">users × items, mostly empty</text>
 
       @for (row of grid; track $index; let r = $index) {
         @for (cell of row; track $index; let c = $index) {
@@ -257,16 +257,16 @@ export class MatrixFactorisationVisual {
       <text x="314" y="55" font-size="7.5" fill="var(--ink-2)">outlier</text>
       <rect x="292" y="62" width="110" height="12" rx="3" fill="var(--surface-3)" />
       <rect x="292" y="62" [attr.width]="outlierBar()" height="12" rx="3" fill="var(--danger)" />
-      <text x="396" y="88" font-size="7" fill="var(--ink-3)" text-anchor="end">{{ outlierDepth() }} splits</text>
+      <text x="396" y="88" font-size="9" fill="var(--ink-3)" text-anchor="end">{{ outlierDepth() }} splits</text>
 
       <circle cx="300" cy="112" r="3.2" fill="var(--ink-3)" />
       <text x="314" y="115" font-size="7.5" fill="var(--ink-2)">dense point</text>
       <rect x="292" y="122" width="110" height="12" rx="3" fill="var(--surface-3)" />
       <rect x="292" y="122" [attr.width]="denseBar()" height="12" rx="3" fill="var(--ink-3)" />
-      <text x="396" y="148" font-size="7" fill="var(--ink-3)" text-anchor="end">{{ denseDepth() }} splits</text>
+      <text x="396" y="148" font-size="9" fill="var(--ink-3)" text-anchor="end">{{ denseDepth() }} splits</text>
 
-      <text x="292" y="176" font-size="7" fill="var(--ink-3)">shallow depth</text>
-      <text x="292" y="186" font-size="7" fill="var(--ink-3)">= anomalous</text>
+      <text x="292" y="172" font-size="10" fill="var(--ink-3)">shallow depth</text>
+      <text x="292" y="187" font-size="10" fill="var(--ink-3)">= anomalous</text>
     </svg>
 
     <app-step-player

@@ -33,8 +33,8 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
       <rect x="290" y="65" width="52" height="40" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)" />
       <text x="316" y="89" font-size="9" fill="var(--ink-2)" text-anchor="middle">sigmoid</text>
 
-      <line x1="342" y1="85" x2="376" y2="85" stroke="var(--border-strong)" />
-      <text x="382" y="89" font-size="11" fill="var(--accent)">{{ output().toFixed(3) }}</text>
+      <line x1="342" y1="85" x2="358" y2="85" stroke="var(--border-strong)" />
+      <text x="362" y="89" font-size="11" fill="var(--accent)">{{ output().toFixed(3) }}</text>
     </svg>
 
     <div class="controls">
@@ -379,7 +379,7 @@ const IMAGE = [
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 0.6rem;
+      font-size: 0.7rem;
       color: var(--ink-2);
     }
 

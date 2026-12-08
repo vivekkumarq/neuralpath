@@ -182,7 +182,7 @@ import { MODULES } from '../data/curriculum';
 
     .count {
       font-family: var(--font-mono);
-      font-size: 0.6rem;
+      font-size: 0.7rem;
       color: var(--ink-3);
     }
 
