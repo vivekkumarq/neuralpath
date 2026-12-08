@@ -123,7 +123,11 @@ export class RlhfPipelineVisual {
       @if (step() === 0) {
         <polyline [attr.points]="line" fill="none" stroke="var(--ink-3)" stroke-width="1.6"
           stroke-dasharray="4 3" />
-        <text x="46" y="38" font-size="7" fill="var(--ink-3)">score runs off the scale in both directions</text>
+        @if (narrow()) {
+          <text x="390" y="148" font-size="7" fill="var(--ink-3)" text-anchor="end">runs off the scale both ways</text>
+        } @else {
+          <text x="46" y="38" font-size="7" fill="var(--ink-3)">score runs off the scale in both directions</text>
+        }
       } @else {
         <polyline [attr.points]="curve" fill="none" stroke="var(--accent)" stroke-width="2" />
       }
@@ -155,6 +159,7 @@ export class RlhfPipelineVisual {
     />
   `,
   styles: `
+    @media (max-width: 600px) { svg text { font-size: 15px; } }
     :host { display: block; }
     svg { width: 100%; height: auto; margin-bottom: var(--sp-3); }
     circle { transition: cy var(--dur-slow) var(--ease-out), fill var(--dur) var(--ease); }
@@ -164,6 +169,7 @@ export class RlhfPipelineVisual {
 export class SigmoidVisual {
   protected readonly step = signal(0);
   protected readonly threshold = 0.5;
+  protected readonly narrow = narrowScreen();
 
   protected readonly captions = [
     'A linear model produces an unbounded score. It is not a probability. It can be 7, or −3.',

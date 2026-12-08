@@ -238,6 +238,7 @@ const POINTS: Point[] = [
     </p>
   `,
   styles: `
+    @media (max-width: 600px) { svg text { font-size: 11px; } }
     :host {
       display: block;
     }

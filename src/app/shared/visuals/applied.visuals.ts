@@ -16,6 +16,45 @@ import { narrowScreen } from './narrow';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [StepPlayer],
   template: `
+    @if (narrow()) {
+      <!-- Phone: agent above environment, the action going down and the reward coming back up. -->
+      <svg viewBox="0 0 300 284" role="img" aria-label="An agent acting in an environment and receiving reward">
+        <defs>
+          <marker id="mdp-arrow-phone" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--ink-3)" />
+          </marker>
+        </defs>
+        <rect x="70" y="6" width="160" height="50" rx="10"
+          [attr.fill]="lit('agent') ? 'var(--accent-soft)' : 'var(--surface-2)'"
+          [attr.stroke]="lit('agent') ? 'var(--accent)' : 'var(--border-strong)'" stroke-width="1.5" />
+        <text x="150" y="28" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">Agent</text>
+        <text x="150" y="45" font-size="11" fill="var(--ink-3)" text-anchor="middle">policy π(a|s)</text>
+        <rect x="70" y="126" width="160" height="50" rx="10"
+          [attr.fill]="lit('env') ? 'var(--accent-soft)' : 'var(--surface-2)'"
+          [attr.stroke]="lit('env') ? 'var(--accent)' : 'var(--border-strong)'" stroke-width="1.5" />
+        <text x="150" y="148" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">Environment</text>
+        <text x="150" y="165" font-size="11" fill="var(--ink-3)" text-anchor="middle">transition + reward</text>
+        <path d="M118 56 V126" fill="none" stroke-width="1.8" marker-end="url(#mdp-arrow-phone)"
+          [attr.stroke]="lit('action') ? 'var(--accent)' : 'var(--border)'" />
+        <text x="110" y="95" font-size="11" text-anchor="end"
+          [attr.fill]="lit('action') ? 'var(--accent)' : 'var(--ink-3)'">action a{{ sub }}</text>
+        <path d="M182 126 V56" fill="none" stroke-width="1.8" marker-end="url(#mdp-arrow-phone)"
+          [attr.stroke]="lit('back') ? 'var(--info)' : 'var(--border)'" />
+        <text x="190" y="95" font-size="11"
+          [attr.fill]="lit('back') ? 'var(--info)' : 'var(--ink-3)'">state s′, reward r</text>
+        <text x="4" y="204" font-size="11" fill="var(--ink-3)">reward received each step</text>
+        @for (r of rewards; track $index; let i = $index) {
+          <rect [attr.x]="8 + i * 28" [attr.y]="262 - bar(i)" width="20" rx="3" [attr.height]="bar(i)"
+            [attr.fill]="i < collected() ? (r > 0 ? 'var(--accent)' : 'var(--danger)') : 'var(--surface-3)'"
+            [attr.opacity]="i < collected() ? 1 : 0.5" />
+          <text [attr.x]="18 + i * 28" y="278" font-size="11" fill="var(--ink-3)" text-anchor="middle">
+            {{ i < collected() ? r : '·' }}
+          </text>
+        }
+        <text x="216" y="232" font-size="11" fill="var(--ink-3)">return so far</text>
+        <text x="216" y="260" font-size="22" font-weight="700" fill="var(--accent)" font-family="var(--font-mono)">{{ total() }}</text>
+      </svg>
+    } @else {
     <svg viewBox="0 0 420 210" role="img" aria-label="An agent acting in an environment and receiving reward">
       <rect x="24" y="62" width="110" height="56" rx="10"
         [attr.fill]="lit('agent') ? 'var(--accent-soft)' : 'var(--surface-2)'"
@@ -63,6 +102,7 @@ import { narrowScreen } from './narrow';
       <text x="300" y="186" font-size="18" font-weight="700" fill="var(--accent)"
         font-family="var(--font-mono)">{{ total() }}</text>
     </svg>
+    }
 
     <app-step-player
       [steps]="captions.length"
@@ -79,6 +119,7 @@ import { narrowScreen } from './narrow';
 })
 export class MdpLoopVisual {
   protected readonly sub = '\u209C';
+  protected readonly narrow = narrowScreen();
   protected readonly rewards = [0, 0, -1, 0, 2, 0, 5];
   protected readonly step = signal(0);
 
@@ -233,6 +274,37 @@ export class DecompositionVisual {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [StepPlayer],
   template: `
+    @if (narrow()) {
+      <!-- Phone: smaller cells, and the leak called out under the grid instead of beside it. -->
+      <svg viewBox="0 0 300 232" role="img" aria-label="Random k-fold compared with walk-forward validation">
+        <text x="4" y="14" font-size="11" font-weight="600" fill="var(--ink)">time →</text>
+        @if (mode() === 'kfold') {
+          <text x="4" y="34" font-size="11" font-weight="600" fill="var(--danger)">Random k-fold: invalid here</text>
+        } @else {
+          <text x="4" y="34" font-size="10.5" font-weight="600" fill="var(--accent)">Walk-forward: each fold trains on its past</text>
+        }
+        @for (fold of mode() === 'kfold' ? kfold : walk; track $index; let f = $index) {
+          <text x="4" [attr.y]="60 + f * 28" font-size="11"
+            [attr.fill]="mode() === 'kfold' && leaks[f] ? 'var(--danger)' : 'var(--ink-3)'">fold {{ f + 1 }}</text>
+          @for (cell of fold; track $index; let c = $index) {
+            <rect [attr.x]="48 + c * 25" [attr.y]="47 + f * 28" width="22" height="18" rx="3"
+              [attr.fill]="mode() === 'kfold'
+                ? (cell === 1 ? 'var(--warn)' : 'var(--surface-3)')
+                : (cell === 1 ? 'var(--accent)' : cell === 2 ? 'var(--surface-3)' : 'var(--accent-soft)')"
+              [attr.opacity]="mode() === 'kfold' ? (cell === 1 ? 0.85 : 1) : (cell === 2 ? 0.4 : 1)" />
+          }
+        }
+        @if (mode() === 'kfold') {
+          <text x="4" y="200" font-size="11" fill="var(--danger)">folds 1 to 4 train on the future</text>
+        }
+        <rect x="4" y="213" width="14" height="10" rx="2" fill="var(--accent-soft)" />
+        <text x="22" y="222" font-size="11" fill="var(--ink-3)">train</text>
+        <rect x="70" y="213" width="14" height="10" rx="2" [attr.fill]="mode() === 'kfold' ? 'var(--warn)' : 'var(--accent)'" />
+        <text x="88" y="222" font-size="11" fill="var(--ink-3)">validate</text>
+        <rect x="156" y="213" width="14" height="10" rx="2" fill="var(--surface-3)" opacity="0.4" />
+        <text x="174" y="222" font-size="11" fill="var(--ink-3)">unused</text>
+      </svg>
+    } @else {
     <svg viewBox="0 0 420 208" role="img" aria-label="Random k-fold compared with walk-forward validation">
       <text x="6" y="12" font-size="9" font-weight="600" fill="var(--ink)">time →</text>
 
@@ -270,6 +342,7 @@ export class DecompositionVisual {
       <rect x="180" y="188" width="14" height="10" rx="2" fill="var(--surface-3)" opacity="0.4" />
       <text x="200" y="197" font-size="7" fill="var(--ink-3)">unused</text>
     </svg>
+    }
 
     <app-step-player
       [steps]="captions.length"
@@ -286,6 +359,7 @@ export class DecompositionVisual {
 })
 export class WalkForwardVisual {
   protected readonly step = signal(0);
+  protected readonly narrow = narrowScreen();
 
   protected readonly captions = [
     'Random k-fold puts the validation block anywhere, so in four of the five folds the model trains on data from after the period it is tested on. That is like being given tomorrow\'s newspaper.',
