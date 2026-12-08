@@ -1,10 +1,32 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { narrowScreen } from './narrow';
 
 /** One neuron, with the weights exposed so the reader can move the output. */
 @Component({
   selector: 'app-viz-perceptron',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    @if (narrow()) {
+      <!-- Phone: a tighter drawing, with the output under the sigmoid box. -->
+      <svg viewBox="0 0 300 180" role="img" aria-label="A single neuron computing a weighted sum">
+        @for (input of inputs; track $index; let i = $index) {
+          <line x1="43" [attr.y1]="32 + i * 58" x2="142" y2="90"
+            [attr.stroke]="weights()[i] >= 0 ? 'var(--accent)' : 'var(--danger)'"
+            [attr.stroke-width]="0.8 + Math.abs(weights()[i]) * 2.2" opacity="0.8" />
+          <circle cx="26" [attr.cy]="32 + i * 58" r="17" fill="var(--surface-2)" stroke="var(--border-strong)" />
+          <text x="26" [attr.y]="36 + i * 58" font-size="11.5" fill="var(--ink)" text-anchor="middle">{{ input.value }}</text>
+          <text x="94" [attr.y]="[52, 82, 136][i]" font-size="11" fill="var(--ink-3)" text-anchor="middle">w{{ i + 1 }}={{ weights()[i].toFixed(1) }}</text>
+        }
+        <circle cx="172" cy="90" r="30" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6" />
+        <text x="172" y="86" font-size="11" fill="var(--ink-2)" text-anchor="middle">Σ + b</text>
+        <text x="172" y="101" font-size="11" fill="var(--accent)" text-anchor="middle">{{ sum().toFixed(2) }}</text>
+        <line x1="202" y1="90" x2="216" y2="90" stroke="var(--border-strong)" />
+        <rect x="216" y="70" width="64" height="40" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)" />
+        <text x="248" y="94" font-size="11" fill="var(--ink-2)" text-anchor="middle">sigmoid</text>
+        <line x1="248" y1="110" x2="248" y2="128" stroke="var(--border-strong)" />
+        <text x="248" y="148" font-size="13" font-weight="600" fill="var(--accent)" text-anchor="middle">{{ output().toFixed(3) }}</text>
+      </svg>
+    } @else {
     <svg viewBox="0 0 400 170" role="img" aria-label="A single neuron computing a weighted sum">
       @for (input of inputs; track $index; let i = $index) {
         <circle [attr.cx]="40" [attr.cy]="35 + i * 50" r="15" fill="var(--surface-2)" stroke="var(--border-strong)" />
@@ -36,6 +58,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
       <line x1="342" y1="85" x2="358" y2="85" stroke="var(--border-strong)" />
       <text x="362" y="89" font-size="11" fill="var(--accent)">{{ output().toFixed(3) }}</text>
     </svg>
+    }
 
     <div class="controls">
       @for (input of inputs; track $index; let i = $index) {
@@ -108,6 +131,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 })
 export class PerceptronVisual {
   protected readonly Math = Math;
+  protected readonly narrow = narrowScreen();
   protected readonly inputs = [{ value: 1.0 }, { value: 0.4 }, { value: -0.8 }];
   protected readonly weights = signal([0.9, -0.5, 1.2]);
   protected readonly bias = signal(0.2);
