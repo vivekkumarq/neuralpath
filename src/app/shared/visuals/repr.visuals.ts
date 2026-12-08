@@ -328,6 +328,34 @@ export class MatrixFactorisationVisual {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [StepPlayer],
   template: `
+    @if (narrow()) {
+      <!-- Phone: the scatter on top, the split counts as full-width rows underneath. -->
+      <svg viewBox="0 0 300 312" role="img" aria-label="Random splits isolating an outlier faster than a normal point">
+        <g transform="translate(11 0)">
+          <rect x="14" y="14" width="250" height="180" rx="6" fill="var(--surface-2)" stroke="var(--border)" />
+          @for (cut of visibleCuts(); track $index) {
+            <line [attr.x1]="cut.x1" [attr.y1]="cut.y1" [attr.x2]="cut.x2" [attr.y2]="cut.y2"
+              stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 2" opacity="0.8" />
+          }
+          @for (p of points; track $index) {
+            <circle [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="p.outlier ? 6 : 3.6"
+              [attr.fill]="p.outlier ? 'var(--danger)' : 'var(--ink-3)'" [attr.opacity]="p.outlier ? 1 : 0.65" />
+          }
+        </g>
+        <text x="4" y="222" font-size="11.5" font-weight="600" fill="var(--ink-2)">splits to isolate</text>
+        <circle cx="10" cy="244" r="5" fill="var(--danger)" />
+        <text x="22" y="248" font-size="11" fill="var(--ink-2)">outlier</text>
+        <rect x="104" y="238" width="136" height="12" rx="3" fill="var(--surface-3)" />
+        <rect x="104" y="238" [attr.width]="outlierBar() * 136 / 110" height="12" rx="3" fill="var(--danger)" />
+        <text x="296" y="248" font-size="11" fill="var(--ink-3)" text-anchor="end">{{ outlierDepth() }} splits</text>
+        <circle cx="10" cy="270" r="3.6" fill="var(--ink-3)" />
+        <text x="22" y="274" font-size="11" fill="var(--ink-2)">dense point</text>
+        <rect x="104" y="264" width="136" height="12" rx="3" fill="var(--surface-3)" />
+        <rect x="104" y="264" [attr.width]="denseBar() * 136 / 110" height="12" rx="3" fill="var(--ink-3)" />
+        <text x="296" y="274" font-size="11" fill="var(--ink-3)" text-anchor="end">{{ denseDepth() }} splits</text>
+        <text x="4" y="304" font-size="11" fill="var(--ink-3)">shallow depth = anomalous</text>
+      </svg>
+    } @else {
     <svg viewBox="0 0 420 210" role="img" aria-label="Random splits isolating an outlier faster than a normal point">
       <rect x="14" y="14" width="250" height="180" rx="6" fill="var(--surface-2)" stroke="var(--border)" />
 
@@ -359,6 +387,7 @@ export class MatrixFactorisationVisual {
       <text x="292" y="172" font-size="10" fill="var(--ink-3)">shallow depth</text>
       <text x="292" y="187" font-size="10" fill="var(--ink-3)">= anomalous</text>
     </svg>
+    }
 
     <app-step-player
       [steps]="captions.length"
@@ -375,6 +404,7 @@ export class MatrixFactorisationVisual {
 })
 export class IsolationVisual {
   protected readonly step = signal(0);
+  protected readonly narrow = narrowScreen();
 
   protected readonly captions = [
     'A dense cluster and one point well away from it.',
