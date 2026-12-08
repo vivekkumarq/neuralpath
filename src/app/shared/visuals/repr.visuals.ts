@@ -462,6 +462,32 @@ export class IsolationVisual {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [StepPlayer],
   template: `
+    @if (narrow()) {
+      <!-- Phone: the block runs top to bottom, the shortcut down the right-hand side. -->
+      <svg viewBox="0 0 300 296" role="img" aria-label="A residual block with a skip connection around two weight layers">
+        <path d="M110 36 V52 M110 88 V108 M110 144 V162 M110 190 V218" stroke="var(--border-strong)" stroke-width="1.5" />
+        <path d="M124 22 H182 V176 H124" fill="none" stroke-width="2"
+          [attr.stroke]="skipLit() ? 'var(--accent)' : 'var(--border-strong)'" />
+        <circle cx="110" cy="22" r="14" fill="var(--surface-3)" stroke="var(--border-strong)" />
+        <text x="110" y="26" font-size="12" fill="var(--ink-2)" text-anchor="middle">x</text>
+        @for (y of [52, 108]; track y) {
+          <rect x="50" [attr.y]="y" width="120" height="36" rx="8"
+            [attr.fill]="back() ? 'var(--warn-soft)' : 'var(--surface-2)'" stroke="var(--border-strong)" />
+          <text x="110" [attr.y]="y + 22" font-size="11.5" fill="var(--ink-2)" text-anchor="middle">weight layer</text>
+        }
+        <circle cx="110" cy="176" r="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4" />
+        <text x="110" y="181" font-size="14" fill="var(--accent)" text-anchor="middle">+</text>
+        <circle cx="110" cy="232" r="14" fill="var(--surface-3)" stroke="var(--border-strong)" />
+        <text x="110" y="236" font-size="12" fill="var(--ink-2)" text-anchor="middle">y</text>
+        <text x="132" y="236" font-size="11" fill="var(--ink-3)">y = F(x) + x</text>
+        <text x="190" y="94" font-size="11" [attr.fill]="skipLit() ? 'var(--accent)' : 'var(--ink-3)'">identity shortcut</text>
+        <text x="190" y="109" font-size="11" [attr.fill]="skipLit() ? 'var(--accent)' : 'var(--ink-3)'">no weights</text>
+        @if (back()) {
+          <text x="4" y="270" font-size="11" fill="var(--warn)">gradient shrinks through each layer</text>
+          <text x="4" y="288" font-size="11" fill="var(--accent)">but arrives intact along the shortcut</text>
+        }
+      </svg>
+    } @else {
     <svg viewBox="0 0 420 190" role="img" aria-label="A residual block with a skip connection around two weight layers">
       <circle cx="30" cy="96" r="12" fill="var(--surface-3)" stroke="var(--border-strong)" />
       <text x="30" y="100" font-size="10" fill="var(--ink-2)" text-anchor="middle">x</text>
@@ -502,6 +528,7 @@ export class IsolationVisual {
 
       <text x="378" y="128" font-size="7.5" fill="var(--ink-3)" text-anchor="middle">y = F(x) + x</text>
     </svg>
+    }
 
     <app-step-player
       [steps]="captions.length"
@@ -518,6 +545,7 @@ export class IsolationVisual {
 })
 export class ResidualVisual {
   protected readonly step = signal(0);
+  protected readonly narrow = narrowScreen();
 
   protected readonly captions = [
     'The input passes through two weight layers, as in any network.',

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { StepPlayer } from './step-player';
+import { narrowScreen } from './narrow';
 
 /* ---- RNN unrolling and the vanishing gradient ----------------------------- */
 
@@ -15,6 +16,34 @@ const SENTENCE = ['The', 'model', 'trained', 'on', 'data', 'from', 'last', 'year
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [StepPlayer],
   template: `
+    @if (narrow()) {
+      <!-- Phone: two rows of five steps, the chain wrapping from the end of one row to the start of the next. -->
+      <svg viewBox="0 0 300 286" role="img" aria-label="A recurrent network unrolled over ten time steps">
+        <text x="4" y="16" font-size="11" [attr.fill]="backward() ? 'var(--warn)' : 'var(--accent)'">
+          {{ backward() ? 'gradient travelling back from the loss' : 'hidden state carried forward' }}
+        </text>
+        <path d="M284 51 H294 V110 H6 V171 H16" fill="none" stroke-width="1.4"
+          [attr.stroke]="5 <= step() ? 'var(--accent)' : 'var(--border)'" />
+        @for (word of sentence; track $index; let i = $index) {
+          @if (i % 5 > 0) {
+            <line [attr.x1]="px(i - 1) + 14" [attr.y1]="py(i)" [attr.x2]="px(i) - 14" [attr.y2]="py(i)"
+              [attr.stroke]="i <= step() ? 'var(--accent)' : 'var(--border)'" [attr.stroke-width]="i <= step() ? 1.8 : 1" />
+          }
+          <rect [attr.x]="px(i) - 14" [attr.y]="py(i) - 14" width="28" height="28" rx="6"
+            [attr.fill]="i <= step() ? 'var(--accent-soft)' : 'var(--surface-2)'"
+            [attr.stroke]="i === step() ? 'var(--accent)' : 'var(--border-strong)'" stroke-width="1.4" />
+          <text [attr.x]="px(i)" [attr.y]="py(i) + 4" font-size="11" fill="var(--ink-2)" text-anchor="middle">h{{ i }}</text>
+          <text [attr.x]="px(i)" [attr.y]="py(i) + 32" font-size="11" fill="var(--ink-3)" text-anchor="middle">{{ word }}</text>
+          @if (backward()) {
+            <rect [attr.x]="px(i) - 12" [attr.y]="py(i) + 40" width="24" [attr.height]="Math.max(1.5, gradient(i) * 24)"
+              rx="2" fill="var(--warn)" [attr.opacity]="0.35 + gradient(i) * 0.65" />
+            <text [attr.x]="px(i)" [attr.y]="py(i) + 78" font-size="10.5" fill="var(--ink-3)" text-anchor="middle">
+              {{ (gradient(i) * 100).toFixed(0) }}%
+            </text>
+          }
+        }
+      </svg>
+    } @else {
     <svg viewBox="0 0 420 180" role="img" aria-label="A recurrent network unrolled over ten time steps">
       @for (word of sentence; track $index; let i = $index) {
         @if (i > 0) {
@@ -64,6 +93,7 @@ const SENTENCE = ['The', 'model', 'trained', 'on', 'data', 'from', 'last', 'year
         {{ backward() ? 'gradient travelling back from the loss' : 'hidden state carried forward' }}
       </text>
     </svg>
+    }
 
     <app-step-player
       [steps]="captions.length"
@@ -119,6 +149,17 @@ export class RnnUnrollVisual {
 
   protected x(index: number): number {
     return 28 + index * 40;
+  }
+
+  protected readonly narrow = narrowScreen();
+
+  /** Phone layout: five steps per row. */
+  protected px(index: number): number {
+    return 34 + (index % 5) * 58;
+  }
+
+  protected py(index: number): number {
+    return 51 + Math.floor(index / 5) * 120;
   }
 }
 
@@ -365,6 +406,7 @@ export class ChunkingVisual {
     <p class="dim">{{ verdict() }}</p>
   `,
   styles: `
+    @media (max-width: 600px) { svg text { font-size: 14px; } }
     :host {
       display: block;
     }
