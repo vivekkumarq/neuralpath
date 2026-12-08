@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, input } from '@angular/core';
 import { VisualId } from '../../core/models/content.models';
 import { ActivationsVisual, BiasVarianceVisual, GradientDescentVisual } from './math.visuals';
 import { ConfusionMatrixVisual, TreeSplitsVisual } from './ml.visuals';
@@ -222,6 +222,12 @@ import {
       padding: var(--sp-5);
     }
 
+    @media (max-width: 600px) {
+      .frame {
+        padding: var(--sp-3) var(--sp-2);
+      }
+    }
+
     figcaption {
       margin-top: var(--sp-2);
       font-size: var(--text-xs);
@@ -232,4 +238,79 @@ import {
 export class Visual {
   readonly id = input.required<VisualId>();
   readonly caption = input<string>('');
+
+  constructor() {
+    // Figures are drawn in a fixed viewBox and scaled to fit, so on a phone their labels can
+    // shrink to 5px. Whenever a figure is laid out or redrawn, grow any label that would show
+    // under MIN_PX on screen, up to 1.8x its drawn size so the layout still holds.
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    let queued = false;
+    const fit = () => {
+      queued = false;
+      for (const svg of host.querySelectorAll('svg')) {
+        const vb = svg.viewBox.baseVal;
+        const width = svg.getBoundingClientRect().width;
+        if (!vb || !vb.width || !width) continue;
+        const scale = width / vb.width;
+        const frame = svg.getBoundingClientRect();
+        const ts = [...svg.querySelectorAll<SVGTextElement>('text')].filter((t) => t.textContent?.trim());
+        // Measure every label at its drawn size first, to know which pairs already touch.
+        ts.forEach((t) => (t.style.fontSize = ''));
+        const base = ts.map((t) => parseFloat(getComputedStyle(t).fontSize));
+        const box0 = ts.map(box);
+        const size = base.map((b) => Math.min(b * 1.8, Math.max(b, MIN_PX / scale)));
+        // Grow, then back off any label that now hits a label it was clear of, or leaves the figure.
+        for (let round = 0; round < 6; round++) {
+          ts.forEach((t, i) => (t.style.fontSize = size[i] > base[i] ? `${size[i].toFixed(2)}px` : ''));
+          const now = ts.map(box);
+          let moved = false;
+          now.forEach((a, i) => {
+            if (size[i] <= base[i]) return;
+            const outside = (a.left < frame.left - 1 && box0[i].left >= frame.left - 1) || (a.right > frame.right + 1 && box0[i].right <= frame.right + 1);
+            const hits = outside || now.some((b, j) => j !== i && touch(a, b) && !touch(box0[i], box0[j]));
+            if (hits) {
+              size[i] = round === 5 ? base[i] : base[i] + (size[i] - base[i]) * 0.55;
+              moved = true;
+            }
+          });
+          if (!moved) break;
+        }
+        ts.forEach((t, i) => (t.style.fontSize = size[i] > base[i] ? `${size[i].toFixed(2)}px` : ''));
+      }
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(fit);
+      }
+    };
+    afterNextRender(() => {
+      const resize = new ResizeObserver(queue);
+      resize.observe(host);
+      const redraw = new MutationObserver(queue);
+      redraw.observe(host, { childList: true, subtree: true });
+      queue();
+      this.stop = () => {
+        resize.disconnect();
+        redraw.disconnect();
+      };
+    });
+    inject(DestroyRef).onDestroy(() => this.stop());
+  }
+
+  private stop = () => {};
+}
+
+const MIN_PX = 10;
+
+function box(t: SVGTextElement): DOMRect {
+  try {
+    return t.getBoundingClientRect();
+  } catch {
+    return new DOMRect();
+  }
+}
+
+function touch(a: DOMRect, b: DOMRect): boolean {
+  return a.width > 0 && b.width > 0 && a.x < b.x + b.width - 0.5 && b.x < a.x + a.width - 0.5 && a.y < b.y + b.height - 1 && b.y < a.y + a.height - 1;
 }

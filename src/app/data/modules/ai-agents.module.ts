@@ -34,6 +34,10 @@ export const aiAgentsModule: Module = {
           body: 'An agent gets a goal, decides on an action, carries it out through a tool, looks at the result, and repeats until it thinks the goal is met or a limit stops it. The model makes the decisions. Your code does everything else, and everything else is where reliability comes from.',
         },
         {
+          kind: 'text',
+          body: 'One run makes this less abstract. A customer asks a support agent, "Why was I charged twice in March?" The model\'s first decision is to call the billing tool for that customer\'s March invoices. Two identical charges come back, on the 3rd and the 4th. The model reads that and decides it needs to know whether either was refunded, so it calls the refunds tool. Nothing comes back. Now it has enough to answer: the second charge looks like a duplicate, and it offers to raise a refund. That was three model calls and two tool calls. Nobody wrote "check refunds after invoices" anywhere. The model picked that step because of what the first tool returned, and that choice is the whole difference between an agent and a script.',
+        },
+        {
           kind: 'table',
           head: ['', 'Workflow', 'Agent'],
           rows: [
@@ -78,6 +82,10 @@ def run(goal: str) -> str:
             messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
 
     return "Stopped: step limit reached without a final answer."`,
+        },
+        {
+          kind: 'text',
+          body: 'Both limits are there because of things that really happen. A model that keeps getting the same error back will often try the same call again, and without a step limit it can keep going until something times out, with you paying for every attempt. One long, wandering conversation can cost more than a hundred ordinary ones, and the token budget stops that. Notice too that a failed tool call goes back to the model as a normal result. Hiding the error does not make the problem go away. It just leaves the model guessing about what happened.',
         },
         {
           kind: 'quiz',

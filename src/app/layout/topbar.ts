@@ -209,7 +209,7 @@ import { Logo } from '../shared/logo';
 
     .row .kind {
       font-family: var(--font-mono);
-      font-size: 0.58rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--accent);

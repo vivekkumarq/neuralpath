@@ -121,9 +121,9 @@ const N = 48;
   template: `
     <svg viewBox="0 0 420 232" role="img" aria-label="A time series split into trend, seasonality and residual">
       @for (row of rows; track row.label; let r = $index) {
-        <text x="4" [attr.y]="r * 54 + 22" font-size="8" font-weight="600"
+        <text x="4" [attr.y]="r * 54 + 22" font-size="10" font-weight="600"
           [attr.fill]="r <= step() ? 'var(--ink-2)' : 'var(--ink-3)'">{{ row.label }}</text>
-        <text x="4" [attr.y]="r * 54 + 33" font-size="6.5" fill="var(--ink-3)">{{ row.note }}</text>
+        <text x="4" [attr.y]="r * 54 + 35" font-size="8.5" fill="var(--ink-3)">{{ row.note }}</text>
 
         <line x1="92" [attr.y1]="r * 54 + 46" x2="414" [attr.y2]="r * 54 + 46"
           stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3" />
@@ -168,10 +168,10 @@ export class DecompositionVisual {
   );
 
   protected readonly rows = [
-    { label: 'Observed', note: 'what you measured', colour: 'var(--ink-2)', points: '' },
-    { label: 'Trend', note: 'long-run direction', colour: 'var(--accent)', points: '' },
-    { label: 'Seasonal', note: 'fixed repeating cycle', colour: 'var(--info)', points: '' },
-    { label: 'Residual', note: 'the unexplained part', colour: 'var(--warn)', points: '' },
+    { label: 'Observed', note: 'as measured', colour: 'var(--ink-2)', points: '' },
+    { label: 'Trend', note: 'long-run drift', colour: 'var(--accent)', points: '' },
+    { label: 'Seasonal', note: 'repeating cycle', colour: 'var(--info)', points: '' },
+    { label: 'Residual', note: 'what is left', colour: 'var(--warn)', points: '' },
   ].map((row, r) => ({ ...row, points: this.series(r) }));
 
   /**

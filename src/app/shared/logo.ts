@@ -123,7 +123,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
     .byline {
       font-family: var(--font-mono);
-      font-size: 0.5625rem;
+      font-size: 0.66rem;
       letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--ink-3);

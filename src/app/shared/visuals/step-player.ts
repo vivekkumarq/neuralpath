@@ -103,6 +103,17 @@ import { Icon } from '../icon';
       text-align: right;
       min-width: 0;
     }
+
+    /* On a phone the caption drops under the controls: give it the full line, left-aligned. */
+    @media (max-width: 600px) {
+      .caption {
+        flex-basis: 100%;
+        margin-left: 0;
+        text-align: left;
+        font-size: var(--text-sm);
+        line-height: 1.5;
+      }
+    }
   `,
 })
 export class StepPlayer implements OnDestroy {
